@@ -1,0 +1,23 @@
+# Configuration sensible (mots de passe !)
+config/db.php
+
+# Logs d'erreurs locaux
+*.log
+error.log
+
+# Éditeurs de code (VS Code, PHPStorm...)
+.vscode/
+.idea/
+
+# Système d'exploitation
+.DS_Store
+Thumbs.db
+
+# Fichiers temporaires
+*.tmp
+*.swp
+*.bak
+
+# Bases de données locales
+*.sql
+*.db

@@ -8,7 +8,11 @@
     <title>Page d'acceuil</title>
 </head>
 <?php include 'includes/header.php'; ?>
-<body>
-    
+<body class="body bg-secondary">
+    <div class="divId">
+        <div class="divId" id="Id1">
+            <img src="http://localhost/projet-DevWeb/assets/images/FindIt.-logo.png">
+        </div>
+    </div>
 </body>
 </html>

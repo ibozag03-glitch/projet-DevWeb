@@ -11,17 +11,17 @@
         </button>
         <a class="navbar-brand mx-5" href="#">FindIt</a>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="nav-ul">
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="index.php">Acceuil</a>
+                    <a class="nav-link active" aria-current="page" href="http://localhost/projet-DevWeb/index.php">Acceuil</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="../annonces/index.php">Annonces</a>
+                    <a class="nav-link" href="http://localhost/projet-DevWeb/pages/annonces/index.php">Annonces</a>
                 </li>
             </ul>
             <div class="dropdown-center">
                 <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                     <i class="fa-solid fa-user"></i> Compte
+                    <i class="fa-solid fa-user"></i> Compte
                 </button>
                 <ul class="dropdown-menu">
                     <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/pages/authentification/register.php">Inscription</a></li>
@@ -31,11 +31,3 @@
         </div>
     </div>
 </nav>
-
-<body>
-    <div class="divId">
-        <div class="divId" id="Id1">
-            <img src="http://localhost/projet-DevWeb/assets/images/FindIt.-logo.png">
-        </div>
-    </div>
-</body>

@@ -1,43 +1,56 @@
 /*--CSS Variables--*/
 
 /*-- CSS navBar --*/
-.container-fluid{
-    margin:0px 120px;
+nav .container-fluid{
+    margin:0px 200px 0px 200px;
 }
 /*-- Fin navBar --*/
 
 /*-- CSS pour register & login --*/
-#divLogin, .divRegister{
+#bodyRegister{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background-image: url(http://localhost/projet-DevWeb/assets/images/logo01.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position:left;
+    background-attachment: fixed;
+
+}
+#divLogin{
+    border: 2px solid black;
     margin: auto; margin-top: 70px;
-    padding: auto; width: 555px; height: 737px;
-}
-form{
-    background-color: lightgreen;
-    box-shadow: 5px 5px 18px black, -5px -5px -18px black; 
-}
-/* .label{
-    float:left;
-} */
-.label #prenom{
-    display: block;
-    /* float: right; */
-    margin-left: 7px;
-    margin-top:0px;
+    padding: auto; width: 555px; height: auto;
 }
 .divRegister{
+    width:40%; margin:20px 20px 10px 200px;
+    float: inline-end;
+    background-color: #F2F3EF;
+    box-shadow: 5px 5px 18px black, -5px -5px -18px black; 
+}
+.nomPrenom{
     display:flex;
-    justify-items: center;
+    justify-content:space-between;
+
 }
-.divRegister #exampleFormControlInput1, #exampleFormControlInput2{
-    width:43%;
+.nomPrenom #exampleFormControlInput1, .nomPrenom #exampleFormControlInput2{
+    width:99%;
+    color:antiquewhite;
 }
-.divRegister #exampleFormControlInput1{
-    float: left; margin-top: 10px;
+.nomPrenom #nom, .nomPrenom #prenom{
+    /* border: 2px solid black; */
+    width:50%;
 }
-.divRegister #exampleFormControlInput2{
-    float: right; margin-top: 10px;
+/* #Account{
+    margin-right:50;
+} */
+div img{
+    border: 2px solid black;
+    margin:0px 0px 0px 350px;
+    width:555px;
+    height:100%;
 }
-/*-- fin CSS register & login --*/
 
 /*-- CSS index --*/
 .divId{

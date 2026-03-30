@@ -9,5 +9,4 @@ $dataBaseConnection = mysqli_connect($host, $dataBaseUserName, $dataBasePassword
 if(!$dataBaseConnection){
   die('Erreur, BDD non connecteé : '.mysqli_connect_error($dataBaseConnection));
 }
-echo"BDD connecté";
 ?>

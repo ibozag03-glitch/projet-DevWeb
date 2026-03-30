@@ -1,0 +1,6 @@
+//Ceci vient de pages/authentification:
+if(include 'assets/css/navBar.php' == TRUE){
+    echo "Ok !";
+}else{ echo "Not Ok !"; }
+
+

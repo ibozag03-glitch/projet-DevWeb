@@ -6,7 +6,7 @@ Elle se présente aussi ainsi dans le repository (sur le site de Github).
 # Arboréscence du projet
     projet-DevWeb/
     ├── config/
-    │   └── db.php                 # Connexion à la BDD (partagé à tout les fichié nécéssitant une connexion à la BDD)
+    │   └── dataBase.php                 # Connexion à la BDD (partagé à tout les fichié nécéssitant une connexion à la BDD)
     |
     ├── assets/
     │   ├── css/

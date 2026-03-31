@@ -41,7 +41,7 @@ if(isset($_POST["email"])){
 </head>
 <body class="body bg-secondary" id="bodyRegister">
     <form action="register.php" method="POST" class="divRegister shadow-lg p-5 mb-5 border rounded-4 row g-3">
-        <a class="btn col-3" href="http://localhost/projet-DevWeb/index.php"><i class="fa-regular fa-circle-left"></i> Retour</a>
+        <a class="btn col-3" href="http://localhost/projet-DevWeb/index.php"><i class="fa-regular fa-circle-left"></i> Acceuil</a>
         <h1 class="text-center">Créer un compte</h1>
         <div class="nomPrenom">
             <div id="nom">
@@ -70,11 +70,11 @@ if(isset($_POST["email"])){
             <input class="form-control" id="exampleFormControlInput6" required type="text" name="adresse">
         </div>                
         <div>
-            <input required type="checkbox" id="exampleFormControlInput7"> <label for="exampleFormControlInput7">J'accepte</label> 
+            <input class="text-center" required type="checkbox" id="exampleFormControlInput7"> <label for="exampleFormControlInput7">J'accepte</label> 
             <a href="#">les conditions d'utilisations et politiques de confidentilité</a><br>
         </div>
         <button type="submit" class="btn btn-outline-success col-6 m-auto d-grid">Enregistrer</button>
-        <div class="Account">
+        <div class="text-center">
             <p>Vous avez un compte ? <a href="http://localhost/projet-DevWeb/pages/authentification/login.php">Se connecter</a></p>
         </div>
     </form>

@@ -25,7 +25,7 @@
 }
 .divRegister{
     width:40%; margin:20px 20px 10px 200px;
-    float: inline-end;
+    float: inline-end; border-radius:19px;
     background-color: #F2F3EF;
     box-shadow: 5px 5px 18px black, -5px -5px -18px black; 
 }
@@ -42,24 +42,69 @@
     /* border: 2px solid black; */
     width:50%;
 }
-div img{
+/* .div img{
     border: 2px solid black;
-    margin:0px 0px 0px 350px;
-    width:555px;
+    margin:auto; border-radius: 18px;
+    width:100%; overflow: auto;
     height:100%;
-}
+} */
 /*-- Fin CSS register & login --*/
-/*-- CSS index --*/
-.divId{
+
+/*-- CSS Acceuil --*/
+.divId img{
     display: flex;
+    z-index: 2;
     border: 2px solid black;
-    /* margin:auto; padding:13px; */
-    width: 80em; margin-top: 3em;
-    height: 30em; /*overflow: hidden;*/
+    margin:auto;/* padding:13px; */
+    width: 100px; margin-top: 3em;
+    height:auto; overflow: hidden;
     border-radius: 20px;
 }
-/* .divId #Id1{
-    width:50em; padding:0px;
-    border: 6px solid black;
-    box-shadow: 0px 8px 8px darkblue, 0px -3px 0px darkblue;
-} */
+.Annonces{
+    display:flex;
+    grid-template-columns:200px 200px 200px;
+    grid-template-rows: 200px 200px 200px;
+    grid-template-columns: repeat(auto-fill, 200px);
+    gap:20px; row-gap:30px;
+    justify-content: center;
+    align-items: center;/*overflow: hidden;*/
+    width:100%; height: 555px;
+    padding:0%; margin: auto;
+    border: 3px solid black;
+    border-radius: 12px;
+}
+/*  */
+.Annonces .AnnoncesBox{
+    text-align: center;
+    /* display:flex; */
+    justify-content: space-between;
+    margin:auto; box-sizing: content-box;
+    width: 250px; height: 250px; 
+    border: 1px solid black;
+    border-radius: 20px; overflow: hidden;
+    background-color:#afb1ab;
+    animation-name: muvement;/*Remettre le "o" pour voir l'animation*/
+    animation-iteration-count: infinite;
+    animation-duration: 30s;
+}
+.AnnoncesImg{
+    width:100%; height: auto;
+}
+/*-- Fin CSS Acceuil --*/
+
+/*-- CSS pour Animations --*/
+@keyframes mouvement{
+    100%{ transform:translateX(-1020%) ;}
+    
+}
+/*-- Fin CSS Animations --*/
+
+/*-- Responsive parameters --*/
+@media (max-width: 768px){
+    .Annonces{
+        display: grid;
+    }
+    .Annonces .AnnoncesBox{
+        animation:none;
+    }
+}

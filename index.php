@@ -10,18 +10,9 @@
 <?php include 'includes/header.php'; ?>
 <body class="body bg-secondary">
     <div class="divId">
-        <img src="http://localhost/projet-DevWeb/assets/images/FindIt.-logo.png">
-    </div>
-
-    <di class=divId>
-        <div class="divId"></div>
-        <div class="divId"></div>
-        <div class="divId"></div>
-        <div class="divId"></div>
-        <div class="divId"></div>
-        <div class="divId"></div>
-        <div class="divId"></div>
-        <div class="divId"></div>
+        <div class="divId" id="Id1">
+            <img src="http://localhost/projet-DevWeb/assets/images/FindIt.-logo.png">
+        </div>
     </div>
 </body>
 </html>

@@ -1,20 +1,9 @@
 /*--CSS Variables--*/
 
-/*-- CSS navBar --*/
-
-/*-- Fin navBar --*/
-
-/*-- CSS pour register & login --*/
-#bodyRegister{
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    background-image: url(http://localhost/projet-DevWeb/assets/images/logo.png);
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position:left;
-    background-attachment: fixed;
-
+/**/
+#divRegister, #divLogin {
+    margin: auto; margin-top: 70px;
+    padding: auto; width: 555px; height: 737px;
 }
 #bodyLogin{
     background-image: url(http://localhost/projet-DevWeb/assets/images/logo.png);

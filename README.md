@@ -44,10 +44,10 @@ $conn = mysqli_connect($host, $username, $password, $dbname);
 [projet-DevWeb](http://localhost/projet-DevWeb/)
 
 #### Structure du Projet
-├── config/db.php           # Connexion MySQL
-├── includes/               # Header/footer commun
-├── pages/auth/             # Login/register
-├── pages/annonces/         # CRUD annonces
-├── pages/user/             # Profil/favoris
-└── pages/admin/            # Admin
+    ├── config/db.php           # Connexion MySQL
+    ├── includes/               # Header/footer commun
+    ├── pages/auth/             # Login/register
+    ├── pages/annonces/         # CRUD annonces
+    ├── pages/user/             # Profil/favoris
+    └── pages/admin/            # Admin
 

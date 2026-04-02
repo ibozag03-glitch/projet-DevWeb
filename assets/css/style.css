@@ -49,9 +49,8 @@ div img{
     height:100%;
 }
 /*-- Fin CSS register & login --*/
-
-/*-- CSS Acceuil --*/
-.divId img{
+/*-- CSS index --*/
+.divId{
     display: flex;
     border: 2px solid black;
     /* margin:auto; padding:13px; */
@@ -59,51 +58,8 @@ div img{
     height: 30em; /*overflow: hidden;*/
     border-radius: 20px;
 }
-.Annonces{
-    display:flex;
-    grid-template-columns:200px 200px 200px;
-    grid-template-rows: 200px 200px 200px;
-    grid-template-columns: repeat(auto-fill, 200px);
-    gap:20px; row-gap:30px;
-    justify-content: center;
-    align-items: center;/*overflow: hidden;*/
-    width:100%; height: 555px;
-    padding:0%; margin: auto;
-    border: 3px solid black;
-    border-radius: 12px;
-}
-/*  */
-.Annonces .AnnoncesBox{
-    text-align: center;
-    /* display:flex; */
-    justify-content: space-between;
-    margin:auto; box-sizing: content-box;
-    width: 250px; height: 250px; 
-    border: 1px solid black;
-    border-radius: 20px; overflow: hidden;
-    background-color:#afb1ab;
-    animation-name: muvement;/*Remettre le "o" pour voir l'animation*/
-    animation-iteration-count: infinite;
-    animation-duration: 30s;
-}
-.AnnoncesImg{
-    width:100%; height: auto;
-}
-/*-- Fin CSS Acceuil --*/
-
-/*-- CSS pour Animations --*/
-@keyframes mouvement{
-    100%{ transform:translateX(-1020%) ;}
-    
-}
-/*-- Fin CSS Animations --*/
-
-/*-- Responsive parameters --*/
-@media (max-width: 768px){
-    .Annonces{
-        display: grid;
-    }
-    .Annonces .AnnoncesBox{
-        animation:none;
-    }
-}
+/* .divId #Id1{
+    width:50em; padding:0px;
+    border: 6px solid black;
+    box-shadow: 0px 8px 8px darkblue, 0px -3px 0px darkblue;
+} */

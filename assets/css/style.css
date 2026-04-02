@@ -7,7 +7,7 @@ nav .container-fluid{
 /*-- Fin navBar --*/
 
 /*-- CSS pour register & login --*/
-#bodyRegister{
+#bodyRegiste{
     display: flex;
     justify-content: flex-end;
     align-items: center;

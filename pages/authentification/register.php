@@ -88,8 +88,44 @@ if(isset($_POST["email"])){
             </form>
         </div>
         <div>
-            <label for="exampleFormControlInput3">E-mail</label>
-            <input class="form-control" id="exampleFormControlInput3" required type="email" name="email">
+            <form action="register.php" method="POST" class="divRegister shadow-lg p-5 mb-5 border rounded-4 row g-3">
+            <a class="btn col-3" href="http://localhost/projet-DevWeb/index.php"><i class="fa-regular fa-circle-left"></i> Retour</a>
+                <h1 class="text-center">Créer un compte</h1>
+                <div class="nomPrenom">
+                    <div id="nom">
+                        <label  for="exampleFormControlInput1">Nom</label>
+                        <input class="form-control" id="exampleFormControlInput1" required type="text" name="nom">
+                    </div>
+                    <div id="prenom">
+                        <label for="exampleFormControlInput2">Prénom</label>
+                        <input class="form-control" id="exampleFormControlInput2" required type="text" name="prenom">
+                    </div>
+                </div>
+                <div>
+                    <label for="exampleFormControlInput3">E-mail</label>
+                    <input class="form-control" id="exampleFormControlInput3" required type="email" name="email">
+                </div>
+                <div>
+                    <label for="exampleFormControlInput4">Mot de passe</label>
+                    <input class="form-control" id="exampleFormControlInput4" required type="password" name="mdp">
+                </div>
+                <div>
+                    <label for="exampleFormControlInput5">Confirmation Mot de passe</label>
+                    <input class="form-control" id="exampleFormControlInput5" required type="password" name="mdp_confirm">
+                </div>
+                <div>
+                    <label for="exampleFormControlInput6">Adresse</label>
+                    <input class="form-control" id="exampleFormControlInput6" required type="text" name="adresse">
+                </div>                
+                <div>
+                    <input required type="checkbox" id="exampleFormControlInput7"> <label for="exampleFormControlInput7">J'accepte</label> 
+                    <a href="#">les conditions d'utilisations et politiques de confidentilité</a><br>
+                </div>
+                <button type="submit" class="btn btn-outline-success col-6 m-auto d-grid">Enregistrer</button>
+                <div class="Account">
+                    <p>Vous avez un compte ? <a href="http://localhost/projet-DevWeb/pages/authentification/login.php">Se connecter</a></p>
+                </div>
+            </form>
         </div>
         <div>
             <label for="exampleFormControlInput4">Mot de passe</label>

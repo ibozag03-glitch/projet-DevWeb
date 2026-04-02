@@ -7,7 +7,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page d'acceuil</title>
 </head>
-<body>
+<?php include 'includes/header.php'; ?>
+<body class="body bg-secondary">
+    <div class="divId">
+        <img src="http://localhost/projet-DevWeb/assets/images/FindIt.-logo.png">
+    </div>
 
+    <di class=divId>
+        <div class="divId"></div>
+        <div class="divId"></div>
+        <div class="divId"></div>
+        <div class="divId"></div>
+        <div class="divId"></div>
+        <div class="divId"></div>
+        <div class="divId"></div>
+        <div class="divId"></div>
+    </div>
 </body>
 </html>

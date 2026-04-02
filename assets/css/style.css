@@ -1,9 +1,5 @@
 /*--CSS Variables--*/
 
-/*-- CSS navBar --*/
-
-/*-- Fin navBar --*/
-
 /*-- CSS pour register & login --*/
 #bodyRegister{
     display: flex;
@@ -51,6 +47,15 @@
 /*-- Fin CSS register & login --*/
 
 /*-- CSS Acceuil --*/
+
+/*-- CSS navBar --*/
+nav{
+    padding:0ppx 0px 0px 0px;
+}
+/*-- Fin navBar --*/
+/* #homePage main{
+    padding: 0px 200px 0px 200px;
+} */
 .divId img{
     display: flex;
     z-index: 2;
@@ -61,14 +66,14 @@
     border-radius: 20px;
 }
 .Annonces{
-    display:flex;
+    display:grid;
     grid-template-columns:200px 200px 200px;
     grid-template-rows: 200px 200px 200px;
     grid-template-columns: repeat(auto-fill, 200px);
     gap:20px; row-gap:30px;
     justify-content: center;
     align-items: center;/*overflow: hidden;*/
-    width:100%; height: 555px;
+    width:100%; height: auto;
     padding:0%; margin: auto;
     border: 3px solid black;
     border-radius: 12px;
@@ -93,7 +98,7 @@
 /*-- Fin CSS Acceuil --*/
 
 /*-- CSS pour Animations --*/
-@keyframes mouvement{
+@keyframes mouvement{ /*Animation pour la section Annonces*/
     100%{ transform:translateX(-1020%) ;}
     
 }

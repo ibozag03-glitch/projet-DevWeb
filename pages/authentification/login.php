@@ -1,11 +1,26 @@
 <?php 
 //require_once __DIR__ . '/../../config/dataBase.php';
 session_start();
+$connectionEmail = $_POST["email"];
+$connectionMdp = $_POST["mdp"];
 
-echo"<br>Yoo I'm Here !!!<br> YOOO";
+$sqlSearchUser = mysqli_prepare($dataBaseConnection,"SELECT nom, prenom, email, mdp from users where email = ?");
+mysqli_stmt_bind_param($sqlSearchUser,"s",$connectionEmail);
+mysqli_stmt_execute($sqlSearchUser);
+$SearchUserResult = mysqli_stmt_get_result($sqlSearchUser);
 
+$row = mysqli_fetch_assoc($SearchUserResult);
 
-var_dump($_POST);
+if($row && password_verify($connectionMpd, $row["mdp"]) && $connectionEmail == $row["email"]){
+    $_session["nom"] = $row["nom"];
+    $_session["prenom"] = $row["prenom"];
+    header('location: http://localhost/projet-DevWeb/index.php');
+}elseif($connectionEmail !== $row["email"]){
+    echo"E-mail incorrect !";
+}else{
+    echo"Mot de passe incorrect !";
+}
+
 ?>
 
 <!DOCTYPE html>

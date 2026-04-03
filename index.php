@@ -10,74 +10,53 @@
 <?php include 'includes/header.php'; ?>
 <body class="body bg-secondary">
     <div class="divId">
-        <img src="http://localhost/projet-DevWeb/assets/images/FindIt.-logo.png">
+        <img class="w-3" src="http://localhost/projet-DevWeb/assets/images/FindIt.-logo.png">
     </div>
 <hr>
     <h1 class="text-center">Nos Annonces</h1>
     <p class="text-center">Ici vous verrez toute l'actus des Annonces publiés.</p>
-    <section class="Annonces">
-        <div class="AnnoncesBox" id="box1">
-            <img class="AnnoncesImg" src="http://localhost/projet-DevWeb/assets/images/KitCuisine.webp">
-            box1<br><hr>
-            <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis vero quae quidem. Quae nesciunt praesentium voluptates est iusto accusamus, debitis amet ratione fugiat dolores ullam repellat molestiae totam rerum sequi.
-            </p>
+    <section class="row p-4 gap-4 border m-2">
+        <div class="col-3 card card-hover">
+            <img src="http://localhost/projet-DevWeb/assets/images/KitCuisine.webp" style="width: 100%; height:150px;" class="card-img-top" alt="...">
+            <div class="card-body" >
+                <h5 class="card-title">Card title 1</h5><hr>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+            </div>
         </div>
-        <div class="AnnoncesBox" id="box2">
-            <img class="AnnoncesImg" src="http://localhost/projet-DevWeb/assets/images/KitCuisine2.png ">
-            box2<br><hr>
-            <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Vel cupiditate totam laborum quaerat, sequi illo animi praesentium! Rerum, velit! Assumenda aliquam fuga atque quisquam architecto quidem molestias excepturi, animi corporis?
-            </p>
+        <div class="col-4 card border rounded" id="box2">
+            <img class="AnnoncesImg" src="http://localhost/projet-DevWeb/assets/images/KitCuisine2.png" style="width: 30%;" class="card-img-top">
+            <div class="card-body" >
+                <h5 class="card-title">Card title 2</h5><hr>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+            </div>
         </div>
-        <div class="AnnoncesBox" id="box3">
-            <img class="AnnoncesImg" src="http://localhost/projet-DevWeb/assets/images/KitPlayStation.png">
-            box3<br><hr>
-            <p>
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Saepe aliquam tempore alias veritatis quod molestias voluptatem. Nemo aliquam iure alias eos. Vel odit sit sapiente quaerat nesciunt vero dolor debitis.
-            </p>
+        <div class="col-4 card border rounded" id="box3">
+            <img class="AnnoncesImg" src="http://localhost/projet-DevWeb/assets/images/KitPlayStation.png" style="width: 30%;" class="card-img-top" > 
+            <div class="card-body" >
+                <h5 class="card-title">Card title 3</h5><hr>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+            </div>
         </div>
-        <div class="AnnoncesBox" id="box4">
-            <img class="AnnoncesImg" src="http://localhost/projet-DevWeb/assets/images/KitGaming.png">
-            box4<br><hr>
-            <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit at, sit pariatur provident odit impedit voluptatibus porro, deleniti omnis optio temporibus eos nisi nam vitae fugiat excepturi corrupti dicta minima.
-            </p>
+        <div class="col-4 card border rounded" id="box4">
+            <img class="AnnoncesImg" src="http://localhost/projet-DevWeb/assets/images/KitGaming.png" style="width: 30%;" class="card-img-top">
+            <div class="card-body" >
+                <h5 class="card-title">Card title 4</h5><hr>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+            </div>
         </div>
-        <div class="AnnoncesBox" id="box5">
-            <img class="AnnoncesImg" src="http://localhost/projet-DevWeb/assets/images/KitLaptop.png">
-            box5<br><hr>
-            <p>
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eos corporis temporibus aut alias impedit hic adipisci sequi necessitatibus dolorum. Enim molestias, iusto repudiandae amet sequi quo illo recusandae. Necessitatibus, impedit.
-            </p>
+        <div class="col-4 card border rounded" id="box5">
+            <img class="AnnoncesImg" src="http://localhost/projet-DevWeb/assets/images/KitLaptop.png" style="width: 30%;" class="card-img-top">
+            <div class="card-body" >
+                <h5 class="card-title">Card title 5</h5><hr>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+            </div>
         </div>
-        <div class="AnnoncesBox" id="box6">
-            <img class="AnnoncesImg" src="http://localhost/projet-DevWeb/assets/images/KitTV.png">
-            box6<br><hr>
-            <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae placeat animi alias odit doloribus ab est quae veritatis ipsam impedit, consequuntur dicta eveniet reiciendis provident omnis! Non, minima provident. Fugiat!
-            </p>
-        </div>
-        <div class="AnnoncesBox" id="box7">
-            <img class="AnnoncesImg" src="http://localhost/projet-DevWeb/assets/images/KitVetement.png">
-            box7<br><hr>
-            <p>
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Vel explicabo enim recusandae impedit consectetur facere, aliquam assumenda tenetur in ipsa, cumque ab consequatur amet praesentium, inventore excepturi adipisci laborum quod?
-            </p>
-        </div>
-        <div class="AnnoncesBox" id="box8">
-            <img class="AnnoncesImg" src="http://localhost/projet-DevWeb/assets/images/KitDonation.png">
-            box8<br><hr>
-            <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus dicta beatae fugit laborum quis quo! Dicta sed consequuntur officiis pariatur laborum unde harum optio nulla vero. Sit neque quos eligendi.
-            </p>
-        </div>
-        <div class="AnnoncesBox" id="box9">
-            <img class="AnnoncesImg" src="http://localhost/projet-DevWeb/assets/images/KitPhone.png">
-            box9<br><hr>
-            <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae porro natus distinctio quibusdam tenetur asperiores eum nesciunt alias nulla odit quisquam, placeat animi voluptas voluptate possimus rem hic! Asperiores, repellat.
-            </p>
+        <div class="col-3 card border rounded" id="box6">
+            <img class="AnnoncesImg" src="http://localhost/projet-DevWeb/assets/images/KitTV.png"  style="width: 30%;" class="card-img-top">
+            <div class="card-body" >
+                <h5 class="card-title">Card title</h5><hr>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+            </div>
         </div>
     </section>
 </body>

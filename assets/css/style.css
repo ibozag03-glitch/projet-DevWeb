@@ -60,33 +60,37 @@
     height:auto; overflow: hidden;
     border-radius: 20px;
 }
-.Annonces{
-    display:flex;
+/* .Annonces{
+    display:grid;
     grid-template-columns:200px 200px 200px;
     grid-template-rows: 200px 200px 200px;
     grid-template-columns: repeat(auto-fill, 200px);
-    gap:20px; row-gap:30px;
+    gap:20px; column-gap:30px;
     justify-content: center;
-    align-items: center;/*overflow: hidden;*/
+    align-items: center;/*overflow: hidden;
     width:100%; height: 555px;
     padding:0%; margin: auto;
     border: 3px solid black;
     border-radius: 12px;
-}
+} */
 /*  */
-.Annonces .AnnoncesBox{
+/* .Annonces .AnnoncesBox{
     text-align: center;
-    /* display:flex; */
+    /* display:flex; 
     justify-content: space-between;
     margin:auto; box-sizing: content-box;
     width: 250px; height: 250px; 
     border: 1px solid black;
     border-radius: 20px; overflow: hidden;
     background-color:#afb1ab;
-    animation-name: muvement;/*Remettre le "o" pour voir l'animation*/
+    animation-name: mouvement;/*Remettre le "o" pour voir l'animation
     animation-iteration-count: infinite;
     animation-duration: 30s;
-}
+} */
+/* section #box1{
+    width: 300px;
+    box-shadow: 5px 5px 18px black, -5px -5px -18px black;
+} */
 .AnnoncesImg{
     width:100%; height: auto;
 }

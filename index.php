@@ -1,4 +1,4 @@
-<?php require_once'config/db.php'; ?>
+<?php require_once 'config/dataBase.php'; ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -8,6 +8,6 @@
     <title>Page d'acceuil</title>
 </head>
 <body>
-    
+
 </body>
 </html>

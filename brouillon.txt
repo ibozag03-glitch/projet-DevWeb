@@ -4,3 +4,8 @@ if(include 'assets/css/navBar.php' == TRUE){
 }else{ echo "Not Ok !"; }
 
 
+/* presentationBox */
+.presentationBox{
+    display:flex;
+    border: 2px solid black;
+}

@@ -5,18 +5,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php include 'includes/header.php';?>
     <title>Page d'acceuil</title>
 </head>
-<?php include 'includes/header.php'; ?>
-<body class="body bg-secondary">
+<body class="body0">
     <div class="divId">
         <img class="w-3" src="http://localhost/projet-DevWeb/assets/images/FindIt.-logo.png">
     </div>
 <hr>
     <h1 class="text-center">Nos Annonces</h1>
     <p class="text-center">Ici vous verrez toute l'actus des Annonces publiés.</p>
-    <section class="row p-4 gap-4 border m-2">
-        <div class="col-3 card card-hover">
+    <section class="row p-4 gap-4 border m-4">
+        <div class="col-3 card border rounded">
             <img src="http://localhost/projet-DevWeb/assets/images/KitCuisine.webp" style="width: 100%; height:150px;" class="card-img-top" alt="...">
             <div class="card-body" >
                 <h5 class="card-title">Card title 1</h5><hr>

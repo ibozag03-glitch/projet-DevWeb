@@ -6,7 +6,7 @@ ini_set('display_errors', 1);
 
 <?php
 session_start();
-require_once 'includes/functions.php'; // si tu as des fonctions utiles
+// require_once 'includes/functions.php'; // si tu as des fonctions utiles
 
 // Vérifier si l'utilisateur est connecté
 $isLoggedIn = isset($_SESSION['user_id']);
@@ -18,8 +18,8 @@ $sql = "SELECT a.id_annonce, a.titre, a.prix, a.etat, a.description, a.image, a.
         JOIN users u ON a.id_users = u.id_users
         ORDER BY a.date_creation DESC
         LIMIT 12";
-$result = mysqli_query($conn, $sql);
-$annonces = mysqli_fetch_all($result, MYSQLI_ASSOC);
+// // $result = mysqli_query($conn, $sql);
+// $annonces = mysqli_fetch_all($result, MYSQLI_ASSOC);
 ?>
 
 

@@ -55,11 +55,43 @@
     display: flex;
     z-index: 2;
     border: 2px solid black;
-    margin:auto;/* padding:13px; */
-    width: 100px; margin-top: 3em;
+    /* margin:auto;padding:13px; */
     height:auto; overflow: hidden;
     border-radius: 20px;
 }
+.bodyIndex{
+  background-color: #f8f9fa;
+}
+.hoverElements{
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.hoverElements:hover {
+  transform: translateY(-5px);
+  box-shadow: 0rem 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  background-color: #f8f9fa;
+}
+.divProduit{
+    /* background: linear-gradient(90deg,#e4e7eb, transparent 30%, transparent 70%, #e4e7eb); */
+    inset: 0;
+}
+.produit{
+    animation: loop 30s linear infinite alternate;
+}
+.produit:hover {
+    animation-play-state: paused;
+}
+/* .apropos{
+    display: flex;
+    justify-content:center;
+}
+.apropos span{
+    float:inline-start;
+}
+.apropos .divId{
+    height: 10rem;
+    float:inline-end;
+} */
 /* .Annonces{
     display:grid;
     grid-template-columns:200px 200px 200px;
@@ -97,8 +129,9 @@
 /*-- Fin CSS Acceuil --*/
 
 /*-- CSS pour Animations --*/
-@keyframes mouvement{
-    100%{ transform:translateX(-1020%) ;}
+@keyframes loop{
+    0%{ transform: translateX(9%); }
+    100%{ transform:translateX(-500%);}
     
 }
 /*-- Fin CSS Animations --*/

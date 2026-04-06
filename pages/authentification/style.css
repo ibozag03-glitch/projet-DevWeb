@@ -4,6 +4,7 @@
   padding: 0;
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
+  
 } 
 
 body {
@@ -12,47 +13,51 @@ display: flex;
 justify-content: center;
 align-items: center;
 height: 100vh;
-background: url(FindIt.-logo.png);
+background: url(image-fond1.jpeg);
 background-size: cover;
 background-position: center;
+border-radius: 65px;
 }
 
 section {
 background-color: transparent;
 border: 2px solid rgba(255, 255, 255, 0.2);
 backdrop-filter: blur(20px);
-padding: 30px;
-width: 420px;
-border-radius: 10px;
+padding: 70px;
+width: 600px;
+border-radius: 35px;
 }
 
 section h1 {
 text-align: center;
-font-size: 30px;
-margin-bottom: 20px;
-color: blanchedalmond;
-}
-.inputbox {
-    width: ;
-position: relative;
-margin-bottom: 30px;
+font-size: 40px;
+margin-bottom: 45px;
+color: #fff ;
 }
 
-.inputbox input {
+.input-box {
+    width: 100%;
+position: relative;
+margin-bottom: 25px;
+
+}
+
+.input-box input {
 width: 100%;
-padding: 10px;
-background: transparent;
+padding: 15px;
+background-color: transparent;
 border-radius: 25px;
 border: 2px solid rgba(255, 255, 255, 0.2);
 color: #fff;
 padding-right: 40px;
+outline: none;
 }
 
-.inputbox input :: ::placeholder {
+.input-box input  ::placeholder {
 color: #fff;
 
 }
-.inputbox i {
+.input-box i {
 position: absolute;
 right: 10px;
 top: 50%;
@@ -66,7 +71,7 @@ justify-content: space-between;
 align-items: center;
 margin-bottom: 25px;
 font-size: 14px;
-colore : #fff;
+color : #fff;
 }
 
 .remember a , .register-link a {

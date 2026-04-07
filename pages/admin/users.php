@@ -1,4 +1,5 @@
-<?php echo'Hello world! this is the users_file'?> 
+<?php
+
 session_start();
 include("../includes/db.php");
 

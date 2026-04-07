@@ -1,4 +1,4 @@
-<?php echo'Hello world! this is the dashbord_file'?>
+<?php 
 session_start();
 include("../includes/db.php");
 

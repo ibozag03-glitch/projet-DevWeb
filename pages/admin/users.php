@@ -1,18 +1,24 @@
 <?php
 
 session_start();
+
 include("../includes/db.php");
 
 /* Vérifier admin */
 
-if($_SESSION['role'] != 'admin') {
+if(!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
+
     header("Location: ../index.php");
     exit();
+
 }
+
+/* Requête SQL */
 
 $sql = "SELECT * FROM users";
 
 $stmt = $conn->prepare($sql);
+
 $stmt->execute();
 
 $users = $stmt->fetchAll();
@@ -21,9 +27,11 @@ $users = $stmt->fetchAll();
 
 <!DOCTYPE html>
 
-<html>
+<html lang="fr">
 
 <head>
+
+<meta charset="UTF-8">
 
 <title>Users</title>
 
@@ -63,4 +71,19 @@ href="../bootstrap/css/bootstrap.min.css">
 
 </tr>
 
-<?php endforeach
+<?php endforeach; ?>
+
+</table>
+
+<a href="dashboard.php"
+class="btn btn-primary">
+
+Dashboard
+
+</a>
+
+</div>
+
+</body>
+
+</html>

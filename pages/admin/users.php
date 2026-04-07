@@ -1,8 +1,8 @@
 <?php
 echo"YOOOy";
 session_start();
-
-include "https://projet-DevWeb/config/dataBase.php";
+error_reporting(E_ALL);
+include "../../../config/dataBase.php";
 
 /* Vérifier admin */
 
@@ -17,7 +17,7 @@ if(!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
 
 $sql = "SELECT * FROM users";
 
-$stmt = $conn->prepare($sql);
+$stmt = $$dataBaseConnection = mysqli_connect($host, $dataBaseUserName, $dataBasePassword, $dataBaseName);
 
 $stmt->execute();
 

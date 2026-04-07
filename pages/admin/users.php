@@ -1,8 +1,8 @@
 <?php
-
+echo"YOOOy";
 session_start();
 
-include "../../config/dataBase.php";
+include "https://projet-DevWeb/config/dataBase.php";
 
 /* Vérifier admin */
 

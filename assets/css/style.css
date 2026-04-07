@@ -9,15 +9,13 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    background-image: url(http://localhost/projet-DevWeb/assets/images/logo.png);
-    background-repeat: no-repeat;
+    /* background-repeat: no-repeat;
     background-size: cover;
     background-position:left;
-    background-attachment: fixed;
+    background-attachment: fixed; */
 
 }
 #bodyLogin{
-    background-image: url(http://localhost/projet-DevWeb/assets/images/logo.png);
     background-repeat: no-repeat;
     background-size: cover;
     background-position:left;
@@ -39,7 +37,7 @@
     color:antiquewhite;
 }
 .nomPrenom #nom, .nomPrenom #prenom{
-    /* border: 2px solid black; */
+
     width:50%;
 }
 /* .div img{
@@ -53,7 +51,6 @@
 /*-- CSS Acceuil --*/
 .divId img{
     display: flex;
-    z-index: 2;
     border: 2px solid black;
     /* margin:auto;padding:13px; */
     height:auto; overflow: hidden;
@@ -65,64 +62,19 @@
 .hoverElements{
   transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
-
 .hoverElements:hover {
-  transform: translateY(-5px);
-  box-shadow: 0rem 0.5rem 1rem rgba(0, 0, 0, 0.15);
-  background-color: #f8f9fa;
+    transform: translateY(-5px);
+    box-shadow: 0rem 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    background-color: #f8f9fa;
 }
-.divProduit{
-    /* background: linear-gradient(90deg,#e4e7eb, transparent 30%, transparent 70%, #e4e7eb); */
-    inset: 0;
-}
+
 .produit{
     animation: loop 30s linear infinite alternate;
 }
 .produit:hover {
     animation-play-state: paused;
 }
-/* .apropos{
-    display: flex;
-    justify-content:center;
-}
-.apropos span{
-    float:inline-start;
-}
-.apropos .divId{
-    height: 10rem;
-    float:inline-end;
-} */
-/* .Annonces{
-    display:grid;
-    grid-template-columns:200px 200px 200px;
-    grid-template-rows: 200px 200px 200px;
-    grid-template-columns: repeat(auto-fill, 200px);
-    gap:20px; column-gap:30px;
-    justify-content: center;
-    align-items: center;/*overflow: hidden;
-    width:100%; height: 555px;
-    padding:0%; margin: auto;
-    border: 3px solid black;
-    border-radius: 12px;
-} */
-/*  */
-/* .Annonces .AnnoncesBox{
-    text-align: center;
-    /* display:flex; 
-    justify-content: space-between;
-    margin:auto; box-sizing: content-box;
-    width: 250px; height: 250px; 
-    border: 1px solid black;
-    border-radius: 20px; overflow: hidden;
-    background-color:#afb1ab;
-    animation-name: mouvement;/*Remettre le "o" pour voir l'animation
-    animation-iteration-count: infinite;
-    animation-duration: 30s;
-} */
-/* section #box1{
-    width: 300px;
-    box-shadow: 5px 5px 18px black, -5px -5px -18px black;
-} */
+
 .AnnoncesImg{
     width:100%; height: auto;
 }

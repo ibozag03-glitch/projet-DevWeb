@@ -7,7 +7,7 @@ $sqlRecuperationAnnonce = "SELECT * FROM annonce ORDER BY date_creation DESC";
 $resultRecuperationAnnonce = mysqli_query($dataBaseConnection,$sqlRecuperationAnnonce);
 
 $dbAnnonces = [];
-if($result && mysqli_num_rows($resultRecuperationAnnonce) > 0){
+if($resultRecuperationAnnonce && mysqli_num_rows($resultRecuperationAnnonce) > 0){
     while($row = mysqli_fetch_assoc($resultRecuperationAnnonce)){
         $dbAnnonces[] = $row;
     }
@@ -182,8 +182,18 @@ foreach($allAnnonces as $a){
 }
 
 // 🔥 Récupérer l'annonce via ?id=
-$id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+$id = isset($_GET['id']) ? $_GET['id'] : 0;
 $annonce = $annoncesById[$id] ?? null;
+
+// 🔥 FIX : corriger les annonces non trouvées (string/int mismatch)
+if(!$annonce && isset($_GET['id'])){
+    foreach($allAnnonces as $a){
+        if(strval($a['id_annonce']) === strval($_GET['id'])){
+            $annonce = $a;
+            break;
+        }
+    }
+}
 ?>
 
 <!DOCTYPE html>

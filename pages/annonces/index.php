@@ -187,10 +187,16 @@ $search = isset($_GET['search']) ? strtolower($_GET['search']) : '';
 // 🔥 Fusion BDD + mock
 $allAnnonces = array_merge($dbFormatted, $mockAnnonces);
 
-// 🔥 Filtre par type
+// 🔥 Filtre par type avec correspondance "materiel → matériaux", "service/coiffure → services"
 if($selectedType){
     $annonces = array_filter($allAnnonces, function($a) use ($selectedType){
-        return str_contains($a['categorie'], $selectedType);
+        if($selectedType === 'materiel'){
+            return str_contains($a['categorie'], 'materiel');
+        } elseif($selectedType === 'service'){
+            // Inclut tous les services + coiffure
+            return str_contains($a['categorie'], 'service') || str_contains($a['categorie'], 'coiffure');
+        }
+        return true;
     });
 } else {
     $annonces = $allAnnonces;

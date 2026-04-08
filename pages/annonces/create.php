@@ -1,39 +1,31 @@
 <?php
-// ini_set('display_errors', 1);
-// ini_set('display_startup_errors', 1);ces ligne sont inutile.
-// error_reporting(E_ALL);
-
 session_start();
-// On commente temporairement la vérification de login car tu n'as pas encore la page login
-// if(!isset($_SESSION['user_id'])){
-//     header("Location: ../../login.php");
-//     exit;
-// }
-
 require_once '../../config/dataBase.php';
 
 $errors = [];
 $success = '';
 
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
-    // Récupération des champs du formulaire de création d'annonces
-    $type = $_POST['type'] ?? '';
+    $categorie = $_POST['categorie'] ?? '';
+    $type_transaction = $_POST['type_transaction'] ?? '';
+    $sous_categorie = $_POST['sous_categorie'] ?? '';
     $titre = $_POST['titre'] ?? '';
     $description = $_POST['description'] ?? '';
     $prix = $_POST['prix'] ?? 0;
-    $categorie = $_POST['categorie'] ?? '';
     $etat = $_POST['etat'] ?? '';
     $vendeur = $_POST['vendeur'] ?? '';
-    $type_transaction = $_POST['type_transaction'] ?? '';
     $matiere = $_POST['matiere'] ?? '';
     $niveau = $_POST['niveau'] ?? '';
 
-    // Validation simple
-    if(!$type || !$titre || !$description || !$vendeur){
+    if(!$categorie || !$titre || !$description || !$vendeur){
         $errors[] = "Veuillez remplir tous les champs obligatoires.";
     }
 
-    // Gestion de l'image
+    // Si c'est un don, on force le prix à 0
+    if($type_transaction === 'don'){
+        $prix = 0;
+    }
+
     $imagePath = '';
     if(isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK){
         $uploadDir = '../../assets/uploads/';
@@ -45,28 +37,26 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         }
     }
 
-    // Insertion en BDD si pas d'erreur
     if(empty($errors)){
-        $userId = 1; // Simulation utilisateur connecté
+        $userId = 1;
 
-        $sqlInsertionAnnonces = mysqli_prepare($dataBaseConnection,"INSERT INTO annonce 
+        $sql = mysqli_prepare($dataBaseConnection, "INSERT INTO annonce 
             (titre, description, prix, categorie, image, type_transaction, etat, vendeur, matiere, niveau, id_users, date_creation)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
-        ");
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())");
 
-        mysqli_stmt_bind_param($sqlInsertionAnnonces,
+        mysqli_stmt_bind_param($sql,
             "ssisssssssi", 
             $titre, $description, $prix, $categorie, $imagePath, $type_transaction, $etat, $vendeur, $matiere, $niveau, $userId
         );
 
-        if(mysqli_stmt_execute($sqlInsertionAnnonces)){
-            header("Location: index.php");
+        if(mysqli_stmt_execute($sql)){
+            header("Location: ../../pages/annonces/index.php");
             exit;
         } else {
-            $errors[] = "Erreur lors de l'enregistrement en base de données : " . mysqli_stmt_error($sqlInsertionAnnonces);
+            $errors[] = "Erreur lors de l'enregistrement : " . mysqli_stmt_error($sql);
         }
 
-        mysqli_stmt_close($sqlInsertionAnnonces);
+        mysqli_stmt_close($sql);
     }
 }
 ?>
@@ -78,171 +68,231 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 <?php include '../../includes/header.php'; ?>
 <title>Publier une annonce</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.glass-card {
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    background-color: rgba(17, 25, 40, 0.7);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.37);
+    padding: 2rem;
+    color: #fff;
+}
+
+h2 {
+    color: #ffd700;
+}
+
+label {
+    font-weight: 600;
+    color: #e0e0e0;
+}
+
+.form-control, .form-select {
+    border-radius: 12px;
+    background-color: rgba(255,255,255,0.1);
+    border: none;
+    color: #fff;
+}
+
+.form-control::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.form-select option {
+    color: #000;
+}
+
+.btn-primary {
+    background-color: #1e3c72;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #2a5298;
+}
+
+.btn-outline-secondary {
+    color: #fff;
+    border-color: #fff;
+}
+
+.btn-outline-secondary:hover {
+    background-color: rgba(255,255,255,0.2);
+    border-color: #fff;
+}
+
+.hidden { display: none; }
+</style>
 </head>
-<body class="bg-light">
+<body>
 <div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
 
-    <div class="mb-4">
-        <h2 class="fw-bold">📄 Publier une annonce</h2>
-        <p class="text-muted">Remplissez les informations pour publier votre annonce</p>
+            <div class="glass-card">
+                <h2 class="fw-bold mb-3">📄 Publier une annonce</h2>
+                <p class="text-light mb-4">Remplissez les informations pour publier votre annonce</p>
+
+                <?php if($errors): ?>
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <?php foreach($errors as $e) echo "<div>$e</div>"; ?>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                <?php endif; ?>
+
+                <form method="post" enctype="multipart/form-data">
+
+                    <!-- Catégorie -->
+                    <div class="mb-4">
+                        <label class="form-label">Catégorie</label>
+                        <select name="categorie" class="form-select form-select-lg" id="categorieSelect" required>
+                            <option value="">-- Sélectionner --</option>
+                            <option value="materiel">Matériel</option>
+                            <option value="service">Service</option>
+                        </select>
+                    </div>
+
+                    <!-- Type -->
+                    <div class="mb-4 hidden" id="typeTransactionDiv">
+                        <label class="form-label">Type</label>
+                        <select name="type_transaction" class="form-select form-select-lg" id="typeTransactionSelect">
+                            <option value="">-- Sélectionner --</option>
+                        </select>
+                    </div>
+
+                    <!-- Sous-catégorie (offre/demande) -->
+                    <div class="mb-4 hidden" id="sousCategorieDiv">
+                        <label class="form-label">Offre ou Demande</label>
+                        <select name="sous_categorie" class="form-select form-select-lg" id="sousCategorieSelect">
+                            <option value="">-- Sélectionner --</option>
+                        </select>
+                    </div>
+
+                    <!-- Titre -->
+                    <div class="mb-4">
+                        <label class="form-label">Titre de l'annonce</label>
+                        <input type="text" name="titre" class="form-control form-control-lg" required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-4">
+                        <label class="form-label">Description</label>
+                        <textarea name="description" class="form-control form-control-lg" rows="4" required></textarea>
+                    </div>
+
+                    <!-- Prix / Gratuit -->
+                    <div class="mb-4 hidden" id="prixDiv">
+                        <label class="form-label">Prix (€)</label>
+                        <input type="number" name="prix" class="form-control form-control-lg">
+                        <input type="text" name="prix_gratuit" class="form-control form-control-lg hidden" value="Gratuit" disabled>
+                    </div>
+
+                    <!-- Etat -->
+                    <div class="mb-4 hidden" id="etatDiv">
+                        <label class="form-label">État</label>
+                        <input type="text" name="etat" class="form-control form-control-lg">
+                    </div>
+
+                    <!-- Matière -->
+                    <div class="mb-4 hidden" id="matiereDiv">
+                        <label class="form-label">Matière</label>
+                        <input type="text" name="matiere" class="form-control form-control-lg">
+                    </div>
+
+                    <!-- Niveau -->
+                    <div class="mb-4 hidden" id="niveauDiv">
+                        <label class="form-label">Niveau</label>
+                        <input type="text" name="niveau" class="form-control form-control-lg">
+                    </div>
+
+                    <!-- Nom -->
+                    <div class="mb-4">
+                        <label class="form-label">Votre nom</label>
+                        <input type="text" name="vendeur" class="form-control form-control-lg" required>
+                    </div>
+
+                    <!-- Image -->
+                    <div class="mb-4">
+                        <label class="form-label">Image</label>
+                        <input type="file" name="image" class="form-control form-control-lg">
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg flex-grow-1">Publier l'annonce</button>
+                        <a href="index.php" class="btn btn-outline-secondary btn-lg flex-grow-1">Retour</a>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
     </div>
-
-    <?php if($errors): ?>
-        <div class="alert alert-danger">
-            <?php foreach($errors as $e) echo "<div>$e</div>"; ?>
-        </div>
-    <?php endif; ?>
-
-    <form method="post" enctype="multipart/form-data" class="bg-white p-4 rounded shadow-sm">
-
-        <!-- Type de l'annonce -->
-        <div class="mb-3">
-            <label class="form-label"><strong>Type</strong></label>
-            <select name="type" class="form-select" id="typeSelect" required>
-                <option value="">-- Sélectionner --</option>
-                <option value="materiel">Matériel</option>
-                <option value="service">Service</option>
-                <option value="coiffure">Coiffure</option>
-            </select>
-        </div>
-
-        <!-- Catégorie dynamique -->
-        <div class="mb-3" id="categorieDiv" style="display:none;">
-            <label class="form-label"><strong>Catégorie</strong></label>
-            <select name="categorie" class="form-select" id="categorieSelect">
-                <!-- Options remplies par JS -->
-            </select>
-        </div>
-
-        <!-- Type transaction pour services aide scolaire -->
-        <div class="mb-3" id="typeTransactionDiv" style="display:none;">
-            <label class="form-label"><strong>Type</strong></label>
-            <select name="type_transaction" class="form-select">
-                <option value="">-- Sélectionner --</option>
-                <option value="offre">Offre</option>
-                <option value="demande">Demande</option>
-            </select>
-        </div>
-
-        <!-- Titre -->
-        <div class="mb-3">
-            <label class="form-label"><strong>Titre de l'annonce</strong></label>
-            <input type="text" name="titre" class="form-control" required>
-        </div>
-
-        <!-- Description -->
-        <div class="mb-3">
-            <label class="form-label"><strong>Description</strong></label>
-            <textarea name="description" class="form-control" rows="4" required></textarea>
-        </div>
-
-        <!-- Prix -->
-        <div class="mb-3" id="prixDiv" style="display:none;">
-            <label class="form-label"><strong>Prix (€ par heure si service)</strong></label>
-            <input type="number" name="prix" class="form-control" min="0">
-        </div>
-
-        <!-- Etat -->
-        <div class="mb-3" id="etatDiv" style="display:none;">
-            <label class="form-label"><strong>État</strong></label>
-            <input type="text" name="etat" class="form-control">
-        </div>
-
-        <!-- Matière et niveau (services éducatifs) -->
-        <div class="mb-3" id="matiereDiv" style="display:none;">
-            <label class="form-label"><strong>Matière</strong></label>
-            <input type="text" name="matiere" class="form-control">
-        </div>
-        <div class="mb-3" id="niveauDiv" style="display:none;">
-            <label class="form-label"><strong>Niveau</strong></label>
-            <input type="text" name="niveau" class="form-control">
-        </div>
-
-        <!-- Nom du vendeur -->
-        <div class="mb-3">
-            <label class="form-label"><strong>Votre nom</strong></label>
-            <input type="text" name="vendeur" class="form-control" required>
-        </div>
-
-        <!-- Image -->
-        <div class="mb-3">
-            <label class="form-label"><strong>Image</strong></label>
-            <input type="file" name="image" class="form-control">
-        </div>
-
-        <button type="submit" class="btn btn-dark">Publier l'annonce</button>
-        <a href="index.php" class="btn btn-secondary">Retour</a>
-    </form>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-const typeSelect = document.getElementById('typeSelect');
-const categorieDiv = document.getElementById('categorieDiv');
 const categorieSelect = document.getElementById('categorieSelect');
 const typeTransactionDiv = document.getElementById('typeTransactionDiv');
+const typeTransactionSelect = document.getElementById('typeTransactionSelect');
+const sousCategorieDiv = document.getElementById('sousCategorieDiv');
+const sousCategorieSelect = document.getElementById('sousCategorieSelect');
 const prixDiv = document.getElementById('prixDiv');
 const etatDiv = document.getElementById('etatDiv');
 const matiereDiv = document.getElementById('matiereDiv');
 const niveauDiv = document.getElementById('niveauDiv');
 
-const categories = {
-    materiel: ['vente', 'echange'],
-    service: ['dons', 'cours'], // ici "cours" = aide scolaire
-    coiffure: ['offre', 'demande']
+const types = {
+    materiel: ['vente','echange'],
+    service: ['don','cours','coiffure'],
 };
 
-typeSelect.addEventListener('change', () => {
-    const val = typeSelect.value;
-    if(val){
-        categorieDiv.style.display = 'block';
-        categorieSelect.innerHTML = categories[val].map(c => `<option value="${c}">${c}</option>`).join('');
+const offresDemandes = ['offre','demande'];
 
-        // Affichage dynamique selon type et catégorie
-        if(val === 'materiel'){
-            prixDiv.style.display = 'block';
-            etatDiv.style.display = 'block';
-            matiereDiv.style.display = 'none';
-            niveauDiv.style.display = 'none';
-            typeTransactionDiv.style.display = 'none';
-        } else if(val === 'service'){
-            prixDiv.style.display = 'none'; // par défaut, gratuit pour dons
-            etatDiv.style.display = 'none';
-            matiereDiv.style.display = 'none';
-            niveauDiv.style.display = 'none';
-            typeTransactionDiv.style.display = 'none';
-        } else if(val === 'coiffure'){
-            prixDiv.style.display = 'block';
-            etatDiv.style.display = 'none';
-            matiereDiv.style.display = 'none';
-            niveauDiv.style.display = 'none';
-            typeTransactionDiv.style.display = 'block';
-        }
-    } else {
-        categorieDiv.style.display = 'none';
-        prixDiv.style.display = 'none';
-        etatDiv.style.display = 'none';
-        matiereDiv.style.display = 'none';
-        niveauDiv.style.display = 'none';
-        typeTransactionDiv.style.display = 'none';
+const show = el => el.classList.remove('hidden');
+const hide = el => el.classList.add('hidden');
+
+categorieSelect.addEventListener('change', () => {
+    const cat = categorieSelect.value;
+    hide(typeTransactionDiv); hide(prixDiv); hide(etatDiv); hide(matiereDiv); hide(niveauDiv); hide(sousCategorieDiv);
+    if(cat){
+        typeTransactionSelect.innerHTML = types[cat].map(t => `<option value="${t}">${t.charAt(0).toUpperCase()+t.slice(1)}</option>`).join('');
+        show(typeTransactionDiv);
     }
 });
 
-// Changement selon catégorie pour services
-categorieSelect.addEventListener('change', () => {
+typeTransactionSelect.addEventListener('change', () => {
     const cat = categorieSelect.value;
-    const type = typeSelect.value;
+    const type = typeTransactionSelect.value;
+    hide(prixDiv); hide(etatDiv); hide(matiereDiv); hide(niveauDiv); hide(sousCategorieDiv);
 
-    if(type === 'service'){
-        if(cat === 'dons'){
-            prixDiv.style.display = 'none';
-            matiereDiv.style.display = 'none';
-            niveauDiv.style.display = 'none';
-            typeTransactionDiv.style.display = 'none';
-        } else if(cat === 'cours'){
-            prixDiv.style.display = 'block';
-            matiereDiv.style.display = 'block';
-            niveauDiv.style.display = 'block';
-            typeTransactionDiv.style.display = 'block';
+    if(cat === 'materiel'){
+        show(etatDiv);
+        if(type === 'vente') show(prixDiv);
+        document.querySelector('input[name="prix"]').classList.remove('hidden');
+        document.querySelector('input[name="prix_gratuit"]').classList.add('hidden');
+    }
+    if(cat === 'service'){
+        if(type === 'don'){
+            show(prixDiv);
+            document.querySelector('input[name="prix"]').classList.add('hidden');
+            document.querySelector('input[name="prix_gratuit"]').classList.remove('hidden');
+        } else if(type === 'cours' || type === 'coiffure'){
+            show(prixDiv);
+            document.querySelector('input[name="prix"]').classList.remove('hidden');
+            document.querySelector('input[name="prix_gratuit"]').classList.add('hidden');
+            if(type === 'cours'){ show(matiereDiv); show(niveauDiv); }
+            show(sousCategorieDiv);
+            sousCategorieSelect.innerHTML = offresDemandes.map(o => `<option value="${o}">${o.charAt(0).toUpperCase()+o.slice(1)}</option>`).join('');
         }
     }
 });

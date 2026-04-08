@@ -10,9 +10,9 @@ if(!isset($_GET['id'])){
     exit;
 }
 
-$id_annonce = intval($_GET['id']);// Rappel: c quoi intval() ?
+$id_annonce = intval($_GET['id']); // intval convertit la valeur en entier, pour sécurité contre injection
 
-// Requète de Récupérer de l'annonce créée par l'utilisateur
+// Récupération de l'annonce
 $sqlRecuperationAnnonce = mysqli_prepare($dataBaseConnection,"SELECT * FROM annonce WHERE id_annonce = ?");
 mysqli_stmt_bind_param($sqlRecuperationAnnonce,"i", $id_annonce);
 mysqli_stmt_execute($sqlRecuperationAnnonce);
@@ -22,6 +22,31 @@ $annonce = mysqli_fetch_assoc($resultRecuperationAnnonces);
 if(!$annonce){
     echo "Annonce introuvable.";
     exit;
+}
+
+// Déterminer l'affichage des champs selon type et catégorie
+$showPrix = false;
+$showEtat = false;
+$showMatiere = false;
+$showNiveau = false;
+$showTypeTransaction = false;
+
+$type = $annonce['type'] ?? '';
+$categorie = $annonce['categorie'] ?? '';
+
+if($type === 'materiel'){
+    $showPrix = true;
+    $showEtat = true;
+} elseif($type === 'service'){
+    if($categorie === 'cours' || $categorie === 'educatif'){
+        $showPrix = true;
+        $showMatiere = true;
+        $showNiveau = true;
+        $showTypeTransaction = true;
+    }
+} elseif($type === 'coiffure'){
+    $showPrix = true;
+    $showTypeTransaction = true;
 }
 
 // Gestion de la modification
@@ -55,7 +80,6 @@ if(isset($_POST['delete'])){
     header("Location: index.php");
     exit;
 }
-
 ?>
 
 <!DOCTYPE html>
@@ -85,10 +109,12 @@ if(isset($_POST['delete'])){
             <textarea name="description" class="form-control" rows="4" required><?php echo htmlspecialchars($annonce['description']); ?></textarea>
         </div>
 
+        <?php if($showPrix): ?>
         <div class="mb-3">
             <label class="form-label">Prix (€)</label>
             <input type="number" name="prix" class="form-control" value="<?php echo htmlspecialchars($annonce['prix']); ?>">
         </div>
+        <?php endif; ?>
 
         <div class="mb-3">
             <label class="form-label">Catégorie</label>
@@ -100,6 +126,7 @@ if(isset($_POST['delete'])){
             </select>
         </div>
 
+        <?php if($showTypeTransaction): ?>
         <div class="mb-3">
             <label class="form-label">Type de transaction</label>
             <select name="type_transaction" class="form-select" required>
@@ -110,23 +137,30 @@ if(isset($_POST['delete'])){
                 <option value="don" <?php if($annonce['type_transaction']=='don') echo 'selected'; ?>>Don</option>
             </select>
         </div>
+        <?php endif; ?>
 
+        <?php if($showEtat): ?>
         <div class="mb-3">
             <label class="form-label">État</label>
             <input type="text" name="etat" class="form-control" value="<?php echo htmlspecialchars($annonce['etat']); ?>">
         </div>
+        <?php endif; ?>
 
+        <?php if($showMatiere): ?>
         <div class="mb-3">
             <label class="form-label">Matière (si service éducatif)</label>
             <input type="text" name="matiere" class="form-control" value="<?php echo htmlspecialchars($annonce['matiere']); ?>">
         </div>
+        <?php endif; ?>
 
+        <?php if($showNiveau): ?>
         <div class="mb-3">
             <label class="form-label">Niveau (si service éducatif)</label>
             <input type="text" name="niveau" class="form-control" value="<?php echo htmlspecialchars($annonce['niveau']); ?>">
         </div>
+        <?php endif; ?>
 
-        <!-- Section additionnelle pour styliser l'annonce --> <!--Cette section sert à quoi?-->
+        <!-- Section additionnelle pour styliser l'annonce -->
         <div class="section-add">
             <h5>💡 Section supplémentaire</h5>
             <p>Ajoute ici des bullets, images supplémentaires ou sous-sections si tu veux.</p>

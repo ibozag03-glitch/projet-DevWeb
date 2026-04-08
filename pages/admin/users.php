@@ -67,23 +67,23 @@ $result = mysqli_query($dataBaseConnection, $sql);
             </tr>
             <?php while($user = mysqli_fetch_assoc($result)):?>
                 <tr>
-                    <td><?php echo $user['id']; ?></td>
+                    <td><?php echo $user['id_users']; ?></td>
                     <td><?php echo $user['nom']; ?></td>
                     <td><?php echo $user['email']; ?></td>
                     <td>
                         <form action="update_role.php" method="POST">
-                            <input type="hidden" name="id" value="<?php echo $user['id']; ?>">
+                            <input type="hidden" name="id" value="<?php echo $user['id_users']; ?>">
                             <select name="role" class="form-select">
                                 <option value="user">User</option>
                                 <option value="admin">Admin</option>
                             </select>
-                            <button class="btn btn-warning btn-sm mt-1">
+                            <button  " class="btn btn-warning btn-sm mt-1">
                                 Modifier
                             </button>
                         </form>
                     </td>
                     <td>
-                        <a href="delete.php?id=<?php echo $user['id']; ?>" class="btn btn-danger">
+                        <a href="delete.php?id=<?php echo $user['id_users']; ?>" class="btn btn-danger">
                             Supprimer
                         </a>
                     </td>

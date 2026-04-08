@@ -1,8 +1,13 @@
 <?php
-include 'config/dataBase.php'; 
-include '../projet-DevWeb/includes/header.php';
+
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+include '../../config/dataBase.php';
 
 session_start();
+
+include '../../config/dataBase.php'; 
 
 if(isset($_POST["email"])){
 
@@ -12,19 +17,39 @@ if(isset($_POST["email"])){
     $mdp = $_POST["mdp"];
     $mdp_confirm = $_POST["mdp_confirm"];
     $adresse = $_POST["adresse"];
-    $creation_time = $_POST["creation-time"];
+    $creation_time_recieve = $_POST["creation-time"];
+    $creation_time = date("d/m/y - h:i:s",$creation_time_recieve);
 
     if(strlen($mdp)<8){
-        echo"Mot de passe inférieur à 8 carractère !";
+
+        echo "Mot de passe inférieur à 8 caractères !";
+
     }elseif($mdp !== $mdp_confirm){
-        echo"Mots de passe différent !";
+
+        echo "Mots de passe différents !";
+
     }else{
+
         $mdp_hash = password_hash($mdp, PASSWORD_DEFAULT);
-        $sql_insertionBDD = "INSERT into users ( nom, prenom, email, mdp, adresse, roles,create_at) 
-        values ( '$nom','$prenom','$email','$mdp_hash','$adresse',0,$creation_time )";
-        mysqli_connect($ConnectionDataBase,$sql_insertionBDD);
-        echo"Connection OK !";
+
+        $sql_insertionBDD = $sql = "INSERT INTO users 
+        (nom, prenom, email, mdp, adresse, role, created_at) 
+        VALUES 
+        ('$nom','$prenom','$email','$mdp_hash','$adresse','user','$creation_time')"; 
+        
+
+        if(mysqli_query($dataBaseConnection,$sql_insertionBDD)){
+
+            echo "Utilisateur enregistré !";
+
+        }else{
+
+            echo "Erreur SQL : " . mysqli_error($dataBaseConnection);
+
+        }
+
     }
+
 }
 
 ?>
@@ -59,7 +84,7 @@ if(isset($_POST["email"])){
         <input class="form-control" id="exampleFormControlInput1" required type="text" name="adresse"><br>
         <input required type="checkbox"> J'accepte <a href="#">les termes et conditions de confidentilité</a><br><br>
     <button type="submit" class="btn btn-outline-success col-6 m-auto d-grid">Enregistrer</button>
-    <input type="hidden" name="creation-time" value="<?php time(); ?>">
+    <input type="hidden" name="creation-time" value="<?php echo time(); ?>">
     </form>
   </div>
 </body>

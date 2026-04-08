@@ -64,7 +64,9 @@ if(isset($_POST['delete'])){
 <head>
 <meta charset="UTF-8">
 <title>Modifier l'annonce</title>
+<?php include '../../includes/header.php'; ?>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <style>
     .section-add { margin-top: 1rem; border: 1px dashed #ccc; padding: 1rem; }
 </style>
@@ -138,6 +140,5 @@ if(isset($_POST['delete'])){
         </div>
     </form>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

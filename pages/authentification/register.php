@@ -12,6 +12,7 @@ if(isset($_POST["email"])){
     $mdp_confirm = $_POST["mdp_confirm"];
     $adresse = $_POST["adresse"];
     $creation_time = time();
+    $created_at = date("d/m/y - h:i:s", $creation_time);
 
     if(strlen($mdp)<8){
         echo"Mot de passe inférieur à 8 carractère !";
@@ -19,9 +20,9 @@ if(isset($_POST["email"])){
         echo"<br>Mots de passe différent !";
     }else{
         $mdp_hash = password_hash($mdp, PASSWORD_DEFAULT);
-        $sql_insertionBDD = "INSERT into users ( nom, prenom, email, mdp, adresse, roles,create_at) 
-        values ( '$nom','$prenom','$email','$mdp_hash','$adresse',0,$creation_time )";
-        mysqli_connect($ConnectionDataBase,$sql_insertionBDD);
+        $sql_insertionBDD = "INSERT into users ( nom, prenom, email, mdp, adresse, role ,created_at) 
+        values ( '$nom','$prenom','$email','$mdp_hash','$adresse',0,$created_at )";
+        mysqli_query($dataBaseConnection, $sql_insertionBDD);
     }
 }
 

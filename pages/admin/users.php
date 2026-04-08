@@ -83,8 +83,11 @@ $result = mysqli_query($dataBaseConnection, $sql);
                         </form>
                     </td>
                     <td>
-                        <a href="delete.php?id=<?php echo $user['id_users']; ?>" class="btn btn-danger">
-                            Supprimer
+                        <a href="delete.php?id=<?php echo $user['id_users']; ?>" 
+                        class="btn btn-danger"
+                        onclick="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?');">
+                        Supprimer
+                        </a>
                         </a>
                     </td>
                 </tr>

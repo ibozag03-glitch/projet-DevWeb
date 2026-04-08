@@ -10,14 +10,14 @@ if(!isset($_GET['id'])){
     exit;
 }
 
-$id_annonce = intval($_GET['id']);
+$id_annonce = intval($_GET['id']);// Rappel: c quoi intval() ?
 
-// Récupérer l'annonce depuis la BDD
-$stmt = $dataBaseConnection->prepare("SELECT * FROM annonce WHERE id_annonce = ?");
-$stmt->bind_param("i", $id_annonce);
-$stmt->execute();
-$result = $stmt->get_result();
-$annonce = $result->fetch_assoc();
+// Requète de Récupérer de l'annonce créée par l'utilisateur
+$sqlRecuperationAnnonce = mysqli_prepare($dataBaseConnection,"SELECT * FROM annonce WHERE id_annonce = ?");
+mysqli_stmt_bind_param($sqlRecuperationAnnonce,"i", $id_annonce);
+mysqli_stmt_execute($sqlRecuperationAnnonce);
+$resultRecuperationAnnonces = mysqli_stmt_get_result($sqlRecuperationAnnonce);
+$annonce = mysqli_fetch_assoc($resultRecuperationAnnonces);
 
 if(!$annonce){
     echo "Annonce introuvable.";
@@ -35,13 +35,12 @@ if(isset($_POST['update'])){
     $matiere = $_POST['matiere'] ?? '';
     $niveau = $_POST['niveau'] ?? '';
 
-    $stmt = $dataBaseConnection->prepare("
-        UPDATE annonce 
+    $sqlModification = mysqli_prepare($dataBaseConnection,"UPDATE annonce 
         SET titre=?, description=?, prix=?, categorie=?, type_transaction=?, etat=?, matiere=?, niveau=?
         WHERE id_annonce=?
     ");
-    $stmt->bind_param("ssisssssi", $titre, $description, $prix, $categorie, $type_transaction, $etat, $matiere, $niveau, $id_annonce);
-    $stmt->execute();
+    mysqli_stmt_bind_param($sqlModification,"ssisssssi", $titre, $description, $prix, $categorie, $type_transaction, $etat, $matiere, $niveau, $id_annonce);
+    mysqli_stmt_execute($sqlModification);
 
     header("Location: index.php");
     exit;
@@ -49,9 +48,9 @@ if(isset($_POST['update'])){
 
 // Gestion de la suppression
 if(isset($_POST['delete'])){
-    $stmt = $dataBaseConnection->prepare("DELETE FROM annonce WHERE id_annonce = ?");
-    $stmt->bind_param("i", $id_annonce);
-    $stmt->execute();
+    $sqlSuppression = mysqli_prepare($dataBaseConnection,"DELETE FROM annonce WHERE id_annonce = ?");
+    mysqli_stmt_bind_param($sqlSuppression,"i", $id_annonce);
+    mysqli_stmt_execute($sqlSuppression);
 
     header("Location: index.php");
     exit;
@@ -127,7 +126,7 @@ if(isset($_POST['delete'])){
             <input type="text" name="niveau" class="form-control" value="<?php echo htmlspecialchars($annonce['niveau']); ?>">
         </div>
 
-        <!-- Section additionnelle pour styliser l'annonce -->
+        <!-- Section additionnelle pour styliser l'annonce --> <!--Cette section sert à quoi?-->
         <div class="section-add">
             <h5>💡 Section supplémentaire</h5>
             <p>Ajoute ici des bullets, images supplémentaires ou sous-sections si tu veux.</p>

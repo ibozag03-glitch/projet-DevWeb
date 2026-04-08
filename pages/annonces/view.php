@@ -3,12 +3,12 @@ session_start();
 require_once '../../config/dataBase.php';
 
 // 🔥 Récupération des annonces depuis la BDD
-$sql = "SELECT * FROM annonce ORDER BY date_creation DESC";
-$result = $dataBaseConnection->query($sql);
+$sqlRecuperationAnnonce = "SELECT * FROM annonce ORDER BY date_creation DESC";
+$resultRecuperationAnnonce = mysqli_query($dataBaseConnection,$sqlRecuperationAnnonce);
 
 $dbAnnonces = [];
-if($result && $result->num_rows > 0){
-    while($row = $result->fetch_assoc()){
+if($result && mysqli_num_rows($resultRecuperationAnnonce) > 0){
+    while($row = mysqli_fetch_assoc($resultRecuperationAnnonce)){
         $dbAnnonces[] = $row;
     }
 }

@@ -2,19 +2,19 @@
 session_start();
 require_once '../../config/dataBase.php';
 
-// 🔥 Récupération BDD (mysqli)
-$sql = "SELECT * FROM annonce ORDER BY date_creation DESC";
-$result = $dataBaseConnection->query($sql);
+// Requète pour Récupérer toutes les colonnes de la tables annonces
+$sqlRecuperationAnnonces = "SELECT * FROM annonce ORDER BY date_creation DESC";
+$resultRecuperation = mysqli_query($dataBaseConnection,$sqlRecuperationAnnonces);
 
 $dbAnnonces = [];
 
-if($result && $result->num_rows > 0){
-    while($row = $result->fetch_assoc()){
+if($resultRecuperation && mysqli_num_rows($resultRecuperation) > 0){
+    while($row = mysqli_fetch_assoc($resultRecuperation)){
         $dbAnnonces[] = $row;
     }
 }
 
-// 🔥 Adapter format BDD → format front
+// Adapter format BDD → format front
 $dbFormatted = array_map(function($a){
     return [
         'id_annonce' => $a['id_annonce'],
@@ -213,6 +213,7 @@ if($search){
 <?php include '../../includes/header.php'; ?>
 <title>Annonces</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <style>
 .card-badge { padding: 0.25em 0.5em; font-size: 0.75rem; }
 </style>
@@ -315,7 +316,6 @@ if($search){
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 function toggleLike(btn){
     if(btn.innerText === "♡"){

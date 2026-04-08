@@ -1,7 +1,7 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+// ini_set('display_errors', 1);
+// ini_set('display_startup_errors', 1);ces ligne sont inutile.
+// error_reporting(E_ALL);
 
 session_start();
 // On commente temporairement la vérification de login car tu n'as pas encore la page login
@@ -16,7 +16,7 @@ $errors = [];
 $success = '';
 
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
-    // Récupérer les champs
+    // Récupération des champs du formulaire de création d'annonces
     $type = $_POST['type'] ?? '';
     $titre = $_POST['titre'] ?? '';
     $description = $_POST['description'] ?? '';
@@ -49,25 +49,24 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     if(empty($errors)){
         $userId = 1; // Simulation utilisateur connecté
 
-        $stmt = $dataBaseConnection->prepare("
-            INSERT INTO annonce 
+        $sqlInsertionAnnonces = mysqli_prepare($dataBaseConnection,"INSERT INTO annonce 
             (titre, description, prix, categorie, image, type_transaction, etat, vendeur, matiere, niveau, id_users, date_creation)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
         ");
 
-        $stmt->bind_param(
+        mysqli_stmt_bind_param($sqlInsertionAnnonces,
             "ssisssssssi", 
             $titre, $description, $prix, $categorie, $imagePath, $type_transaction, $etat, $vendeur, $matiere, $niveau, $userId
         );
 
-        if($stmt->execute()){
+        if(mysqli_stmt_execute($sqlInsertionAnnonces)){
             header("Location: index.php");
             exit;
         } else {
-            $errors[] = "Erreur lors de l'enregistrement en base de données : " . $stmt->error;
+            $errors[] = "Erreur lors de l'enregistrement en base de données : " . mysqli_stmt_error($sqlInsertionAnnonces);
         }
 
-        $stmt->close();
+        mysqli_stmt_close($sqlInsertionAnnonces);
     }
 }
 ?>

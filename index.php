@@ -2,6 +2,7 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 ?>
+
 <!-- Tu n'as vraiment pas besoin de ces lignes de detection d'erreur. Je les ais retirer et les erreurs ce sint quand même afficher. -->
 <?php require_once 'config/dataBase.php'; ?>
 

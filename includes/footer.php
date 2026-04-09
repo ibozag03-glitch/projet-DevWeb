@@ -3,9 +3,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="http://localhost/projet-DevWeb/assets/css/style.css">
 
-<?php echo'Hello world! this is a footer_file'?>
-
-<footer class="row p-4 gap-4 m-4 d-grid d-flex justify-content-center">
+<footer class="row p-4 gap-4 d-flex justify-content-center border">
     <div class="border col-4">
         <span><h2 class="display-6">FindIt</h2></span>
         <p class="lead">Search what you want, post what you can.</p>
@@ -31,7 +29,7 @@
         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
     </div>
     <div class="border col-4">
-        <span><h2 class="display-6">Contact</h2></span>
+        <span><h2 class="display-6">contactez-nous</h2></span>
         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
     </div>
 </footer>

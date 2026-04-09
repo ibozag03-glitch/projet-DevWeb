@@ -3,31 +3,46 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="http://localhost/projet-DevWeb/assets/css/style.css">
 
+<!-- <?php session_start(); ?> -->
 
-<nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
-    <div class="container-fluid">
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <a class="navbar-brand mx-5" href="#">FindIt</a>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="nav-ul">
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="http://localhost/projet-DevWeb/index.php">Acceuil</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="http://localhost/projet-DevWeb/pages/annonces/index.php">Annonces</a>
-                </li>
-            </ul>
-            <div class="dropdown-center">
-                <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="fa-solid fa-user"></i> Compte
-                </button>
-                <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/pages/authentification/register.php">Inscription</a></li>
-                    <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/pages/authentification/login.php">Connexion</a></li>
-                </ul>
+<header class="border sticky-top" data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid px-auto">
+            <a class="navbar-brand" href="#">FindIt</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-flex justify-content-evenly" id="navbarSupportedContent">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="http://localhost/projet-DevWeb/index.php">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="http://localhost/projet-DevWeb/pages/annonces/index.php">Annonces</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="http://localhost/projet-DevWeb/pages/messages/index.php">Messages</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Àpropos</a>
+                        </li>
+                    </ul>
+                <form class="d-flex justify-content-center" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+                <div class="dropdown-center text-center mx-5">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-circle-user"></i> <?php  ?>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/pages/user/profil.php">Profil</a></li>
+                        <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/pages/user/mes-favoris.php">Favoris</a></li>
+                        <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/pages/user/mes-annonces.php">Mes annonces</a></li>
+                        <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/logout.php">Déconnexion</a></li>
+                    </ul>
                 </div>
+            </div>
         </div>
-    </div>
-</nav>
+    </nav>
+</header><br>

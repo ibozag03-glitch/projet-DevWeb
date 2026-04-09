@@ -3,7 +3,6 @@ include '../../config/dataBase.php';
 
 session_start();
 
-include '../../config/dataBase.php'; 
 
 if(isset($_POST["email"])){
 
@@ -25,8 +24,12 @@ if(isset($_POST["email"])){
 
         $mdp_hash = password_hash($mdp, PASSWORD_DEFAULT);
         $sql_insertionBDD = "INSERT INTO users ( nom, prenom, email, mdp, adresse, role ,created_at) 
-        VALUES ( '$nom','$prenom','$email','$mdp_hash','$adresse',0,$created_at )";
+        VALUES ( '$nom','$prenom','$email','$mdp_hash','$adresse','user',$created_at )";
         mysqli_query($dataBaseConnection, $sql_insertionBDD);
+
+        $_SESSION['login'] = TRUE;
+
+        header("location: http://localhost/projet-DevWeb/index.php");
     }
 
 }

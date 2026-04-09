@@ -5,33 +5,7 @@ ini_set('display_errors', 1);
 
 <!-- Tu n'as vraiment pas besoin de ces lignes de detection d'erreur. Je les ais retirer et les erreurs ce sint quand même afficher. -->
 <?php require_once 'config/dataBase.php'; ?>
-
-<?php
-session_start();
-// require_once 'includes/functions.php'; // si tu as des fonctions utiles
-// Cette ligne conduit à l'erreur suivante:
-// Warning: require_once(includes/functions.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\projet-DevWeb\index.php on line 9
-
-
-// Vérifier si l'utilisateur est connecté
-$isLoggedIn = isset($_SESSION['user_id']);
-
-// Récupérer les 12 dernières annonces avec info vendeur
-$sql = "SELECT a.id_annonce, a.titre, a.prix, a.etat, a.description, a.image, a.date_creation,
-               u.nom AS vendeur_nom, u.prenom AS vendeur_prenom
-        FROM annonce a
-        JOIN users u ON a.id_users = u.id_users
-        ORDER BY a.date_creation DESC
-        LIMIT 12";
-$result = mysqli_query($conn, $sql);
-//Cette ligne ne s'exécutera pas car la variable "$conn" n'existe pas dans le fichier dataBase.php destiné à la connexion à la BDD.
-$annonces = mysqli_fetch_all($result, MYSQLI_ASSOC);
-//Utilise les noms de variables déjà choisi ensemble, il ne faut pas en invanter en cours de route.
-//Si tu te retrouve à être obligé de créer de nouvelle variables donne leur des noms qui indique ce qu'elles font.
-// Pare exemple ta requète "$sql" pourrait s'appeller "$sqlRecuperationAnnonces"
-?>
-
-
+        
 <!DOCTYPE html>
 <html lang="en">
 <head>

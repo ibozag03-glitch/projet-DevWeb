@@ -8,11 +8,11 @@ $connectionMdp = $_POST["mdp"];
 $sqlSearchUser = mysqli_prepare($dataBaseConnection,"SELECT nom, prenom, email, mdp from users where email = ?");
 mysqli_stmt_bind_param($sqlSearchUser,"s",$connectionEmail);
 mysqli_stmt_execute($sqlSearchUser);
-$SearchUserResult = mysqli_stmt_get_result($sqlSearchUser);
+$searchUserResult = mysqli_stmt_get_result($sqlSearchUser);
 
-$row = mysqli_fetch_assoc($SearchUserResult);
+$row = mysqli_fetch_assoc($searchUserResult); var_dump($row);
 
-if($row && password_verify($connectionMpd, $row["mdp"]) && $connectionEmail == $row["email"]){
+if($row && password_verify($connectionMdp, $row["mdp"]) && $connectionEmail == $row["email"]){
     $_session["nom"] = $row["nom"];
     $_session["prenom"] = $row["prenom"];
     header('location: http://localhost/projet-DevWeb/index.php');
@@ -49,7 +49,7 @@ if($row && password_verify($connectionMpd, $row["mdp"]) && $connectionEmail == $
             <input required type="checkbox" id="remember"> <label for="remember">Se souvenir de moi</label><br><br>
         </div>
         <button type="submit" class="btn btn-outline-primary col-6 m-auto d-grid">Se connecter</button>
-        <div class="Account text-center">
+        <div class="text-center">
             <p>Vous n'avez pas de compte ? <a href="http://localhost/projet-DevWeb/pages/authentification/register.php">S'inscrire</a></p>
         </div>
     </form>

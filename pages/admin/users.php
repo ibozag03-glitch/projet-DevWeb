@@ -1,46 +1,10 @@
 <?php 
-// error_reporting(E_ALL);
-// ini_set('display_errors', 1);
-///// Ces lignes sont inutiles. Supprime les.
-
 session_start();
-
 include '../../config/dataBase.php';
 
-// /* Vérifier admin */
-
-// if(!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
-
-//     // header("Location: ../index.php");
-//     exit();
-
-// }
-
-//// Cette vérification est inutile car nous n'avons pas configurer les accès admin.
-
-// /* Connexion base */
-
-// $conn = mysqli_connect(
-//     $host,
-//     $dataBaseUserName,
-//     $dataBasePassword,
-//     $dataBaseName
-// );
-
-///// Pas besoin de ces lignes. Supprime les Le fichier dataBase.php vérifie déjà xa.
-
-// if(!$conn) {
-
-//     die("Erreur connexion : " . mysqli_connect_error());
-
-// }
-
-///// Cette vérification est déjà effectué dans le fichier dataBase.php
-
-/* Requête SQL */
+/* Requête SQL pour récupérer les utilisateurs connecté*/
 
 $sql = "SELECT * FROM users";
-
 $result = mysqli_query($dataBaseConnection, $sql);
 
 ?>
@@ -74,30 +38,24 @@ $result = mysqli_query($dataBaseConnection, $sql);
                         <form action="update_role.php" method="POST">
                             <input type="hidden" name="id" value="<?php echo $user['id_users']; ?>">
                             <select name="role" class="form-select">
-
-                            <option value="user"
-                            <?php if($user['role'] == 'user') echo 'selected'; ?>>
-                            User
-                            </option>
-
-                            <option value="admin"
-                            <?php if($user['role'] == 'admin') echo 'selected'; ?>>
-                            Admin
-                           </option>
-
-                         </select>
-                            <button  " class="btn btn-warning btn-sm mt-1">
+                                <option value="user"
+                                <?php if($user['role'] == 'user') echo 'selected'; ?>>
+                                User
+                                </option>
+                                <option value="admin"
+                                <?php if($user['role'] == 'admin') echo 'selected'; ?>>
+                                Admin
+                                </option>
+                            </select>
+                            <button   class="btn btn-warning btn-sm mt-1">
                                 Modifier
                             </button>
                         </form>
                     </td>
                     <td>
-                        <a href="delete.php?id=<?php echo $user['id_users']; ?>" 
-                        class="btn btn-danger"
+                        <a href="delete.php?id=<?php echo $user['id_users']; ?>" class="btn btn-danger"
                         onclick="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?');">
-                        Supprimer
-                        </a>
-                        </a>
+                        Supprimer</a>
                     </td>
                 </tr>
             <?php endwhile; ?>

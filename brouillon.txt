@@ -4,9 +4,3 @@ if(include 'assets/css/navBar.php' == TRUE){
 }else{ echo "Not Ok !"; }
 
 
-/* presentationBox */
-.presentationBox{
-    display:flex;
-    border: 2px solid black;
-}
-git status; git pull origin main; git add .; git commit -m "récuperation MAQ"; git push origin Bel_iee;

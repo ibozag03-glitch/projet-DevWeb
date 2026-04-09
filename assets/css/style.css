@@ -1,10 +1,99 @@
 /*--CSS Variables--*/
 
-/**/
-#divRegister, #divLogin {
-    margin: auto; margin-top: 70px;
-    padding: auto; width: 555px; height: 737px;
+/*-- CSS navBar --*/
+
+/*-- Fin navBar --*/
+
+/*-- CSS pour register & login --*/
+#bodyRegister{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    /* background-repeat: no-repeat;
+    background-size: cover;
+    background-position:left;
+    background-attachment: fixed; */
+
 }
-form{
+#bodyLogin{
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position:left;
+    background-attachment: fixed;
+}
+.divRegister{
+    width:40%; margin:20px 20px 10px 200px;
+    float: inline-end; border-radius:19px;
+    background-color: #F2F3EF;
     box-shadow: 5px 5px 18px black, -5px -5px -18px black; 
+}
+.nomPrenom{
+    display:flex;
+    justify-content:space-between;
+
+}
+.nomPrenom #exampleFormControlInput1, .nomPrenom #exampleFormControlInput2{
+    width:99%;
+    color:antiquewhite;
+}
+.nomPrenom #nom, .nomPrenom #prenom{
+
+    width:50%;
+}
+/* .div img{
+    border: 2px solid black;
+    margin:auto; border-radius: 18px;
+    width:100%; overflow: auto;
+    height:100%;
+} */
+/*-- Fin CSS register & login --*/
+
+/*-- CSS Acceuil --*/
+.divId img{
+    display: flex;
+    border: 2px solid black;
+    /* margin:auto;padding:13px; */
+    height:auto; overflow: hidden;
+    border-radius: 20px;
+}
+.bodyIndex{
+  background-color: #f8f9fa;
+}
+.hoverElements{
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.hoverElements:hover {
+    transform: translateY(-5px);
+    box-shadow: 0rem 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    background-color: #f8f9fa;
+}
+
+.produit{
+    animation: loop 30s linear infinite alternate;
+}
+.produit:hover {
+    animation-play-state: paused;
+}
+
+.AnnoncesImg{
+    width:100%; height: auto;
+}
+/*-- Fin CSS Acceuil --*/
+
+/*-- CSS pour Animations --*/
+@keyframes loop{
+    0%{ transform: translateX(9%); }
+    100%{ transform:translateX(-500%);}
+    
+}
+/*-- Fin CSS Animations --*/
+
+/*-- Responsive parameters --*/
+@media (max-width: 768px){
+    .Annonces{
+        display: grid;
+    }
+    .Annonces .AnnoncesBox{
+        animation:none;
+    }
 }

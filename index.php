@@ -1,5 +1,11 @@
-<?php require_once 'config/dataBase.php'; ?>
+<?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+?>
 
+<!-- Tu n'as vraiment pas besoin de ces lignes de detection d'erreur. Je les ais retirer et les erreurs ce sint quand même afficher. -->
+<?php require_once 'config/dataBase.php'; ?>
+        
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,6 +16,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="http://localhost/projet-DevWeb/assets/css/style.css">
     <title>Page d'acceuil</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tu n'as pas besion de remettre des "link" pour le bootstrap car ils déjà présent dans le fichier header.php que tu appels. -->
 </head>
 <body class="bodyIndex">
     <!-- Contenu header -->

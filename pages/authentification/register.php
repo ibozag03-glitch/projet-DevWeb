@@ -3,6 +3,8 @@ include '../../config/dataBase.php';
 
 session_start();
 
+include '../../config/dataBase.php'; 
+
 if(isset($_POST["email"])){
 
     $nom = $_POST["nom"];
@@ -14,15 +16,19 @@ if(isset($_POST["email"])){
     $created_at = time();
 
     if(strlen($mdp)<8){
-        echo"Mot de passe inférieur à 8 carractère !";
+
+        echo "Mot de passe inférieur à 8 caractères !";
+
     }elseif($mdp !== $mdp_confirm){
         echo"<br>Mots de passe différent !";
     }else{
+
         $mdp_hash = password_hash($mdp, PASSWORD_DEFAULT);
         $sql_insertionBDD = "INSERT INTO users ( nom, prenom, email, mdp, adresse, role ,created_at) 
         VALUES ( '$nom','$prenom','$email','$mdp_hash','$adresse',0,$created_at )";
         mysqli_query($dataBaseConnection, $sql_insertionBDD);
     }
+
 }
 
 ?>

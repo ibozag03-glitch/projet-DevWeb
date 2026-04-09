@@ -1,89 +1,132 @@
 <?php
+
 session_start();
+
 include '../../config/dataBase.php';
 
-// Vérification admin (si jamais tu veux la réactiver)
-// if(!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
+/* Vérification admin (à activer plus tard) */
+
+// if(!isset($_SESSION['role']) || $_SESSION['role'] != 'admin'){
 //     header("Location: ../index.php");
 //     exit();
 // }
 
-// Actions : modifier rôle
-if(isset($_POST['update_role'])) {
-    $id = intval($_POST['id']);
-    $role = $_POST['role'];
-    $stmt = $dataBaseConnection->prepare("UPDATE users SET role = ? WHERE id_users = ?");
-    $stmt->bind_param("si", $role, $id);
-    $stmt->execute();
-    header("Location: dashboard.php");
-    exit();
-}
-
-// Actions : supprimer utilisateur
-if(isset($_POST['delete_user'])) {
-    $id = intval($_POST['id']);
-    $stmt = $dataBaseConnection->prepare("DELETE FROM users WHERE id_users = ?");
-    $stmt->bind_param("i", $id);
-    $stmt->execute();
-    header("Location: dashboard.php");
-    exit();
-}
-
-// Récupérer tous les utilisateurs
-$sql = "SELECT * FROM users";
-$result = mysqli_query($dataBaseConnection, $sql);
 ?>
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Dashboard Admin</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<meta charset="UTF-8">
+
+<title>Dashboard Admin</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
 </head>
-<body>
+
+<body class="bg-light">
+
 <div class="container mt-5">
-    <h2>Tableau de bord Admin</h2>
-    <table class="table table-striped mt-3">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nom</th>
-                <th>Email</th>
-                <th>Role</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        <?php while($user = mysqli_fetch_assoc($result)): ?>
-            <tr>
-                <td><?= $user['id_users'] ?></td>
-                <td><?= htmlspecialchars($user['nom']) ?></td>
-                <td><?= htmlspecialchars($user['email']) ?></td>
-                <td>
-                    <form method="POST" style="display:inline;">
-                        <input type="hidden" name="id" value="<?= $user['id_users'] ?>">
-                        <select name="role" class="form-select form-select-sm">
-                            <option value="user" <?= $user['role']=='user'?'selected':'' ?>>User</option>
-                            <option value="admin" <?= $user['role']=='admin'?'selected':'' ?>>Admin</option>
-                        </select>
-                        <button type="submit" name="update_role" class="btn btn-warning btn-sm mt-1">Modifier</button>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" style="display:inline;">
-                        <input type="hidden" name="id" value="<?= $user['id_users'] ?>">
-                        <button type="submit" name="delete_user" class="btn btn-danger btn-sm"
-                                onclick="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?');">
-                            Supprimer
-                        </button>
-                    </form>
-                </td>
-            </tr>
-        <?php endwhile; ?>
-        </tbody>
-    </table>
+
+<h2 class="text-center mb-4">
+Dashboard Administrateur
+</h2>
+
+<div class="row justify-content-center">
+
+<!-- Gestion utilisateurs -->
+
+<div class="col-md-4 mb-3">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h5 class="card-title">
+Gestion des utilisateurs
+</h5>
+
+<p class="card-text">
+Voir, modifier et supprimer les utilisateurs.
+</p>
+
+<a href="users.php"
+class="btn btn-primary">
+
+Voir les utilisateurs
+
+</a>
+
 </div>
+
+</div>
+
+</div>
+
+<!-- Gestion annonces (plus tard) -->
+
+<div class="col-md-4 mb-3">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h5 class="card-title">
+Gestion des annonces
+</h5>
+
+<p class="card-text">
+Gérer les annonces du site.
+</p>
+
+<a href="#"
+class="btn btn-secondary">
+
+Bientôt disponible
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Gestion produits (plus tard) -->
+
+<div class="col-md-4 mb-3">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h5 class="card-title">
+Gestion des produits
+</h5>
+
+<p class="card-text">
+Voir les produits disponibles.
+</p>
+
+<a href="#"
+class="btn btn-secondary">
+
+Bientôt disponible
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
 </body>
+
 </html>

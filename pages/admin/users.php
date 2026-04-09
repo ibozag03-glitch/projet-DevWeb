@@ -74,9 +74,18 @@ $result = mysqli_query($dataBaseConnection, $sql);
                         <form action="update_role.php" method="POST">
                             <input type="hidden" name="id" value="<?php echo $user['id_users']; ?>">
                             <select name="role" class="form-select">
-                                <option value="user">User</option>
-                                <option value="admin">Admin</option>
-                            </select>
+
+                            <option value="user"
+                            <?php if($user['role'] == 'user') echo 'selected'; ?>>
+                            User
+                            </option>
+
+                            <option value="admin"
+                            <?php if($user['role'] == 'admin') echo 'selected'; ?>>
+                            Admin
+                           </option>
+
+                         </select>
                             <button  " class="btn btn-warning btn-sm mt-1">
                                 Modifier
                             </button>

@@ -4,6 +4,7 @@ if(include 'assets/css/navBar.php' == TRUE){
 }else{ echo "Not Ok !"; }
 
 
+<<<<<<< HEAD
 /* presentationBox */
 .presentationBox{
     display:flex;
@@ -108,3 +109,5 @@ git status; git pull origin main; git add .; git commit -m "récuperation MAQ"; 
 =======
 git status; git pull origin main; git add .; git commit -m "récuperation MAQ"; git push origin Bel_iee;
 >>>>>>> 42f736d9eea9f8fcd02886cc2be1be6aa594bae4
+=======
+>>>>>>> b70f4d8551ca497c5484fa9d80fa10a979bc96ed

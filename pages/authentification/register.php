@@ -1,13 +1,8 @@
 <?php
-
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
-include '../../config/dataBase.php';
+include '../../config/dataBase.php'; 
 
 session_start();
 
-include '../../config/dataBase.php'; 
 
 if(isset($_POST["email"])){
 
@@ -17,37 +12,24 @@ if(isset($_POST["email"])){
     $mdp = $_POST["mdp"];
     $mdp_confirm = $_POST["mdp_confirm"];
     $adresse = $_POST["adresse"];
-    $creation_time_recieve = $_POST["creation-time"];
-    $creation_time = date("d/m/y - h:i:s",$creation_time_recieve);
+    $created_at = time();
 
     if(strlen($mdp)<8){
 
         echo "Mot de passe inférieur à 8 caractères !";
 
     }elseif($mdp !== $mdp_confirm){
-
-        echo "Mots de passe différents !";
-
+        echo"<br>Mots de passe différent !";
     }else{
 
         $mdp_hash = password_hash($mdp, PASSWORD_DEFAULT);
+        $sql_insertionBDD = "INSERT INTO users ( nom, prenom, email, mdp, adresse, role ,created_at) 
+        VALUES ( '$nom','$prenom','$email','$mdp_hash','$adresse','user',$created_at )";
+        mysqli_query($dataBaseConnection, $sql_insertionBDD);
 
-        $sql_insertionBDD = $sql = "INSERT INTO users 
-        (nom, prenom, email, mdp, adresse, role, created_at) 
-        VALUES 
-        ('$nom','$prenom','$email','$mdp_hash','$adresse','user','$creation_time')"; 
-        
+        $_SESSION['login'] = TRUE;
 
-        if(mysqli_query($dataBaseConnection,$sql_insertionBDD)){
-
-            echo "Utilisateur enregistré !";
-
-        }else{
-
-            echo "Erreur SQL : " . mysqli_error($dataBaseConnection);
-
-        }
-
+        header("location: http://localhost/projet-DevWeb/index.php");
     }
 
 }
@@ -62,31 +44,49 @@ if(isset($_POST["email"])){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="http://localhost/projet-DevWeb/assets/css/style.css">
     <title>Register</title>
 </head>
-
-<body class="body bg-secondary">
-  <div id="divRegister">
-    <form action="register.php" method="POST" class="form-control shadow-lg p-5 mb-5 border rounded-4">
-        <h1 class="text-center">Inscription</h1>
-        <label>Nom*</label>
-        <input class="form-control" id="exampleFormControlInput1" required type="text" name="nom"><br>
-        <label>Prénom*</label>
-        <input class="form-control" id="exampleFormControlInput1" required type="text" name="prenom"><br>
-        <label>E-mail*</label>
-        <input class="form-control" id="exampleFormControlInput1" required type="email" name="email"><br>
-        <label>Mot de passe*</label>
-        <input class="form-control" id="exampleFormControlInput1" required type="password" name="mdp"><br>
-        <label>Confirmation Mot de passe*</label>
-        <input class="form-control" id="exampleFormControlInput1" required type="password" name="mdp_confirm"><br>
-        <label>Adresse*</label>
-        <input class="form-control" id="exampleFormControlInput1" required type="text" name="adresse"><br>
-        <input required type="checkbox"> J'accepte <a href="#">les termes et conditions de confidentilité</a><br><br>
-    <button type="submit" class="btn btn-outline-success col-6 m-auto d-grid">Enregistrer</button>
-    <input type="hidden" name="creation-time" value="<?php echo time(); ?>">
+<body class="body bg-secondary" id="bodyRegister">
+    <form action="register.php" method="POST" class="divRegister shadow-lg p-5 mb-5 border rounded-4 row g-3">
+        <a class="btn col-3" href="http://localhost/projet-DevWeb/index.php"><i class="fa-regular fa-circle-left"></i> Retour</a>
+        <h1 class="text-center">Créer un compte</h1>
+        <div class="nomPrenom">
+            <div id="nom">
+                <label  for="exampleFormControlInput1">Nom</label>
+                <input class="form-control" id="exampleFormControlInput1" required type="text" name="nom">
+            </div>
+            <div id="prenom">
+                <label for="exampleFormControlInput2">Prénom</label>
+                <input class="form-control" id="exampleFormControlInput2" required type="text" name="prenom">
+            </div>
+        </div>
+        <div>
+            <label for="exampleFormControlInput3">E-mail</label>
+            <input class="form-control" id="exampleFormControlInput3" required type="email" name="email">
+        </div>
+        <div>
+            <label for="exampleFormControlInput4">Mot de passe</label>
+            <input class="form-control" id="exampleFormControlInput4" required type="password" name="mdp">
+        </div>
+        <div>
+            <label for="exampleFormControlInput5">Confirmation Mot de passe</label>
+            <input class="form-control" id="exampleFormControlInput5" required type="password" name="mdp_confirm">
+        </div>
+        <div>
+            <label for="exampleFormControlInput6">Adresse</label>
+            <input class="form-control" id="exampleFormControlInput6" required type="text" name="adresse">
+        </div>                
+        <div>
+            <input required type="checkbox" id="exampleFormControlInput7"> <label for="exampleFormControlInput7">J'accepte</label> 
+            <a href="#">les conditions d'utilisations et politiques de confidentilité</a><br>
+        </div>
+        <button type="submit" class="btn btn-outline-success col-6 m-auto d-grid">Enregistrer</button>
+        <div class="Account">
+            <p>Vous avez un compte ? <a href="http://localhost/projet-DevWeb/pages/authentification/login.php">Se connecter</a></p>
+        </div>
     </form>
-  </div>
 </body>
 
 </html>

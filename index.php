@@ -6,6 +6,7 @@ ini_set('display_errors', 1);
 <!-- Tu n'as vraiment pas besoin de ces lignes de detection d'erreur. Je les ais retirer et les erreurs ce sint quand même afficher. -->
 <?php require_once 'config/dataBase.php'; ?>
 <<<<<<< HEAD
+<<<<<<< HEAD
         
 =======
 
@@ -36,6 +37,9 @@ $annonces = mysqli_fetch_all($result, MYSQLI_ASSOC);
 
 
 >>>>>>> e5642d5766776393fe24229fe444d58e68525f98
+=======
+        
+>>>>>>> 42f736d9eea9f8fcd02886cc2be1be6aa594bae4
 <!DOCTYPE html>
 <html lang="en">
 <head>

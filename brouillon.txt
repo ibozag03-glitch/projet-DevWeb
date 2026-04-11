@@ -10,6 +10,7 @@ if(include 'assets/css/navBar.php' == TRUE){
     border: 2px solid black;
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 echo'Hello world! this is the dashbord_file';
 
 <?php
@@ -104,3 +105,6 @@ Dashboard
 =======
 git status; git pull origin main; git add .; git commit -m "récuperation MAQ"; git push origin Bel_iee;
 >>>>>>> e5642d5766776393fe24229fe444d58e68525f98
+=======
+git status; git pull origin main; git add .; git commit -m "récuperation MAQ"; git push origin Bel_iee;
+>>>>>>> 42f736d9eea9f8fcd02886cc2be1be6aa594bae4

@@ -179,7 +179,6 @@ $mockAnnonces = [
         'prix_label' => '25 € à 60 €'
     ]
 ];
-
 // 🔥 Récupère le type sélectionné pour filtrer
 $selectedType = isset($_GET['type']) ? $_GET['type'] : '';
 $search = isset($_GET['search']) ? strtolower($_GET['search']) : '';

@@ -57,23 +57,7 @@ include '../../config/dataBase.php';
                         </a>
                     </div>
                 </div>
-            </div>
-            <!-- Gestion produits (plus tard) -->
-            <div class="col-md-4 mb-3">
-                <div class="card shadow">
-                    <div class="card-body text-center">
-                        <h5 class="card-title">
-                            Gestion des produits
-                        </h5>
-                        <p class="card-text">
-                            Voir les produits disponibles.
-                        </p>
-                        <a href="#" class="btn btn-secondary">
-                            Bientôt disponible
-                        </a>
-                    </div>
-                </div>
-            </div>
+            </div>J          
         </div>
     </div>
 </body>

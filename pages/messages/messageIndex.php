@@ -1,32 +1,33 @@
 <?php
-require_once '../pages/messages/protectionmessage.php';
+include '../../config/dataBase.php';
 
-$sql = "
-SELECT
-    d.id_discussion,
-    d.titre,
-    d.type_discussion,
-    MAX(m.dat_envoi) AS last_date,
-    (
-        SELECT m2.contenu
-        FROM message m2
-        WHERE m2.id_discussion = d.id_discussion
-        ORDER BY m2.dat_envoi DESC
-        LIMIT 1
-    ) AS last_message
-FROM discussion d
-INNER JOIN discussion_user du ON du.id_discussion = d.id_discussion
-LEFT JOIN message m ON m.id_discussion = d.id_discussion
-WHERE du.id_user = ?
-GROUP BY d.id_discussion, d.titre, d.type_discussion
-ORDER BY last_date DESC
-";
+// require_once 'protectionmessage.php';
 
-$stmt = mysqli_prepare($conn, $sql);
-mysqli_stmt_bind_param($stmt, "i", $current_user_id);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-?>
+// $sql = "SELECT
+//     d.id_discussion,
+//     d.titre,
+//     d.type_discussion,
+//     MAX(m.dat_envoi) AS last_date,
+//     (
+//         SELECT m2.contenu
+//         FROM message m2
+//         WHERE m2.id_discussion = d.id_discussion
+//         ORDER BY m2.dat_envoi DESC
+//         LIMIT 1
+//     ) AS last_message
+// FROM discussion d
+// INNER JOIN discussion_user du ON du.id_discussion = d.id_discussion
+// LEFT JOIN message m ON m.id_discussion = d.id_discussion
+// WHERE du.id_user = ?
+// GROUP BY d.id_discussion, d.titre, d.type_discussion
+// ORDER BY last_date DESC
+// ";
+
+// $stmt = mysqli_prepare($conn, $sql);
+// mysqli_stmt_bind_param($stmt, "i", $current_user_id);
+// mysqli_stmt_execute($stmt);
+// $result = mysqli_stmt_get_result($stmt);
+// ?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -57,10 +58,10 @@ setInterval(function () {
 <body>
     <h1>Mes discussions</h1>
 
-    <p><a href="public_chat.php">Accéder au chat public</a></p>
+    <p><a href="chatpublc.php">Accéder au chat public</a></p>
 
     <div>
-        <?php while ($row = mysqli_fetch_assoc($result)) : ?>
+        <!-- <?php while ($row = mysqli_fetch_assoc($result)) : ?> -->
             <div style="border:1px solid #ccc; margin-bottom:10px; padding:10px;">
                 <h3>
                     <a href="discussion.php?id_discussion=<?php echo $row['id_discussion']; ?>">
@@ -72,7 +73,7 @@ setInterval(function () {
                 <p>Dernier message : <?php echo htmlspecialchars($row['last_message'] ?? 'Aucun message'); ?></p>
                 <p>Date : <?php echo htmlspecialchars($row['last_date'] ?? '---'); ?></p>
             </div>
-        <?php endwhile; ?>
+        <!-- <?php endwhile; ?> -->
     </div>
 </body>
 </html>

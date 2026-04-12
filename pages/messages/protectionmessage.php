@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . '/../config/db.php';
+// include '../../config/dataBase.php';
 
-if (!isset($_SESSION['user_id'])) {
-    header('Location: ../login.php');
-    exit();
-}
+// if (!isset($_SESSION['user_id'])) {
+//     header('Location: ../login.php');
+//     exit();
+// }
 
-$current_user_id = (int) $_SESSION['user_id'];
+// $current_user_id = (int) $_SESSION['user_id'];
 ?>

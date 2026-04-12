@@ -33,7 +33,7 @@ $dbFormatted = array_map(function($a){
     ];
 }, $dbAnnonces);
 
-// 🔥 Mock annonces originales (11 annonces exactes)
+// Tableau pour récuperer des annonces hardcodées par nous meme juste pour un visuel 
 $mockAnnonces = [
     // ------------------- MATERIEL -------------------
     [
@@ -115,7 +115,8 @@ $mockAnnonces = [
         'categorie' => 'service,educatif',
         'image' => '../../assets/images/calculatrice.jpg',
         'type_transaction' => 'don',
-        'contact_label' => 'Je suis intéressé',
+        'vendeur' => 'Dominique R.',
+        'contact_label' => 'Contacter',
         'prix_label' => 'Gratuit'
     ],
     [
@@ -126,7 +127,8 @@ $mockAnnonces = [
         'categorie' => 'service,educatif',
         'image' => '../../assets/images/notes_droit.jpg',
         'type_transaction' => 'don',
-        'contact_label' => 'Je suis intéressé',
+        'vendeur' => 'Yann C.',
+        'contact_label' => 'Contacter',
         'prix_label' => 'Gratuit'
     ],
     [
@@ -137,6 +139,7 @@ $mockAnnonces = [
         'categorie' => 'service,educatif',
         'image' => '../../assets/images/livre_eco.jpg',
         'type_transaction' => 'don',
+        'vendeur' => 'Ismael G.',
         'contact_label' => 'Je suis intéressé',
         'prix_label' => 'Gratuit'
     ],
@@ -148,7 +151,7 @@ $mockAnnonces = [
         'description' => 'Je fais des box, braids, twist et cornrows.',
         'prix' => 40,
         'categorie' => 'service,coiffure',
-        'image' => '../../assets/images/tresse.jpg',
+        'image' => '../../assets/images/braid.jpg',
         'type_transaction' => 'offre',
         'vendeur' => 'Aminata S',
         'contact_label' => 'Contacter',
@@ -180,14 +183,14 @@ $mockAnnonces = [
     ]
 ];
 
-// 🔥 Récupère le type sélectionné pour filtrer
+// Récupère le type sélectionné pour filtrer 
 $selectedType = isset($_GET['type']) ? $_GET['type'] : '';
 $search = isset($_GET['search']) ? strtolower($_GET['search']) : '';
 
-// 🔥 Fusion BDD + mock
+//  Fusion BDD + mock
 $allAnnonces = array_merge($dbFormatted, $mockAnnonces);
 
-// 🔥 Filtre par type avec correspondance "materiel → matériaux", "service/coiffure → services"
+// Filtre par type avec correspondance "materiel = matériaux", "service/coiffure = services"
 if($selectedType){
     $annonces = array_filter($allAnnonces, function($a) use ($selectedType){
         if($selectedType === 'materiel'){
@@ -202,7 +205,7 @@ if($selectedType){
     $annonces = $allAnnonces;
 }
 
-// 🔥 Filtre par recherche
+// Filtre par recherche 
 if($search){
     $annonces = array_filter($annonces, function($a) use ($search){
         return str_contains(strtolower($a['titre']), $search)

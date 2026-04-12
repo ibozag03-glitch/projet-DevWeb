@@ -17,6 +17,7 @@ if($row && password_verify($connectionMdp, $row["mdp"]) && $connectionEmail == $
     $_SESSION["prenom"] = $row["prenom"];
     $_SESSION["email"] = $row["email"];
     $_SESSION["adresse"] = $row["adresse"];
+    $_SESSION["telephone"] = $row["telephone"];
     $_SESSION["id_users"] = $row["id_users"];
     $_SESSION['login'] = TRUE;
     header('location: http://localhost/projet-DevWeb/index.php');

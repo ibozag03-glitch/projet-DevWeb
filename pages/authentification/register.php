@@ -12,6 +12,7 @@ if(isset($_POST["email"])){
     $mdp = $_POST["mdp"];
     $mdp_confirm = $_POST["mdp_confirm"];
     $adresse = $_POST["adresse"];
+    $telephone = $_POST["telephone"];
     $created_at = time();
 
     if(strlen($mdp)<8){

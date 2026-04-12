@@ -45,9 +45,9 @@ $mockAnnonces = [
         'image' => '../../assets/images/ps5.webp',
         'type_transaction' => 'vente',
         'etat' => 'Très bon état',
-        'vendeur' => 'Kevin R',
+        'vendeur' => 'Kevin R.',
         'contact_label' => 'Contacter',
-        'prix_label' => '500 €'
+        'prix_label' => '460 €'
     ],
     [
         'id_annonce' => 2,

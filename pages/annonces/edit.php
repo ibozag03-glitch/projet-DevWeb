@@ -3,15 +3,15 @@
 
 
 <?php
-session_start();
+
 
 // MODE TEST (à enlever après)
 //if(!isset($_SESSION['id_users'])){
  //   $_SESSION['id_users'] = 1; // faux utilisateur pour test
 //}
-// =========================
+
 // SESSION UTILISATEUR
-// =========================
+
 session_start();
 
 // Connexion base de données
@@ -30,9 +30,7 @@ if(!isset($_GET['id'])){
 $id_annonce = intval($_GET['id']);
 
 
-/* =========================
-   RECUPERATION ANNONCE
-========================= */
+/* RECUPERATION ANNONCE */
 
 // On récupère l'annonce depuis la base
 $sql = mysqli_prepare($dataBaseConnection,"SELECT * FROM annonce WHERE id_annonce = ?");
@@ -43,9 +41,7 @@ $result = mysqli_stmt_get_result($sql);
 $annonce = mysqli_fetch_assoc($result);
 
 
-/* =========================
-   SI ANNONCE INEXISTANTE
-========================= */
+/* SI ANNONCE INEXISTANTE */
 
 if(!$annonce){
     echo "Annonce introuvable.";
@@ -53,9 +49,7 @@ if(!$annonce){
 }
 
 
-/* =========================
-   VERIFICATION UTILISATEUR CONNECTE
-========================= */
+/* VERIFICATION UTILISATEUR CONNECTE */
 
 if(!isset($_SESSION['id_users'])){
     echo "<div style='padding:20px;color:red;font-weight:bold;'>
@@ -65,11 +59,9 @@ if(!isset($_SESSION['id_users'])){
 }
 
 
-/* =========================
-   VERIFICATION PROPRIETAIRE
-========================= */
+/* VERIFICATION PROPRIETAIRE */
 
-// Sécurité : empêcher modification par un autre utilisateur
+// Sécurité : empêcher modification d'annonce par un autre utilisateur
 if(!isset($annonce['id_users'])){
     echo "<div style='padding:20px;color:orange;font-weight:bold;'>
             Cette annonce n'est pas liée à un utilisateur.
@@ -85,12 +77,10 @@ if((int)$annonce['id_users'] !== (int)$_SESSION['id_users']){
 }
 
 
-/* =========================
-   LOGIQUE D'AFFICHAGE FORMULAIRE
-========================= */
+/* LOGIQUE D'AFFICHAGE FORMULAIRE */
 
 // Ces variables servent à afficher dynamiquement les champs
-// IMPORTANT : expliqué pour le prof
+
 $showPrix = false;
 $showEtat = false;
 $showMatiere = false;
@@ -116,15 +106,13 @@ if($type === 'demande'){
 }
 
 
-/* =========================
-   UPDATE ANNONCE
-========================= */
+/* UPDATE ANNONCE */
 
 if(isset($_POST['update'])){
 
-    // =========================
+
     // RECUPERATION DONNEES FORM
-    // =========================
+
     $titre = $_POST['titre'] ?? '';
     $description = $_POST['description'] ?? '';
     $prix = $_POST['prix'] ?? 0;
@@ -134,9 +122,9 @@ if(isset($_POST['update'])){
     $matiere = $_POST['matiere'] ?? '';
     $niveau = $_POST['niveau'] ?? '';
 
-    // =========================
+
     // GESTION IMAGE (AMELIORATION)
-    // =========================
+
     // Par défaut on garde l'ancienne image
     $imagePath = $annonce['image'];
 
@@ -159,17 +147,13 @@ if(isset($_POST['update'])){
         }
     }
 
-    // =========================
-    // REGLE METIER : DON = 0€
-    // =========================
+  
+    // Régler automatiquement les dons à 0€
     if($type_transaction === 'don'){
         $prix = 0;
     }
 
-    /*
-      PROF :
-      UPDATE sécurisé avec prepared statement
-    */
+    /* UPDATE sécurisé avec prepared statement */
 
     $sqlUpdate = mysqli_prepare($dataBaseConnection,"
         UPDATE annonce 
@@ -200,9 +184,7 @@ if(isset($_POST['update'])){
 }
 
 
-/* =========================
-   DELETE ANNONCE
-========================= */
+/* DELETE ANNONCE */
 
 if(isset($_POST['delete'])){
 

@@ -2,10 +2,10 @@
 session_start();
 require_once '../../config/dataBase.php';
 
-// 🔥 UTILISATEUR CONNECTÉ
+//  UTILISATEUR CONNECTÉ
 $currentUserId = $_SESSION['id_users'] ?? null;
 
-// 🔥 Récupération des annonces depuis la BDD
+//  Récupération des annonces depuis la BDD
 $sqlRecuperationAnnonce = "SELECT * FROM annonce ORDER BY date_creation DESC";
 $resultRecuperationAnnonce = mysqli_query($dataBaseConnection,$sqlRecuperationAnnonce);
 
@@ -16,7 +16,7 @@ if($resultRecuperationAnnonce && mysqli_num_rows($resultRecuperationAnnonce) > 0
     }
 }
 
-// 🔥 Adapter format BDD → front
+//  Adapter format BDD → front
 $dbFormatted = array_map(function($a){
     return [
         'id_annonce' => intval($a['id_annonce']),
@@ -36,7 +36,7 @@ $dbFormatted = array_map(function($a){
     ];
 }, $dbAnnonces);
 
-// 🔥 Mock annonces originales (11 annonces exactes)
+// Mock annonces originales 
 $mockAnnonces = [
     [
         'id_annonce' => 1,
@@ -49,7 +49,7 @@ $mockAnnonces = [
         'etat' => 'Très bon état',
         'vendeur' => 'Kevin R',
         'contact_label' => 'Contacter',
-        'prix_label' => '500 €',
+        'prix_label' => '460 €',
         'id_users' => 1
     ],
     [
@@ -118,7 +118,8 @@ $mockAnnonces = [
         'categorie' => 'service,educatif',
         'image' => '../../assets/images/calculatrice.jpg',
         'type_transaction' => 'don',
-        'contact_label' => 'Je suis intéressé',
+        'vendeur' => 'Dominique R.',
+        'contact_label' => 'contacter',
         'prix_label' => 'Gratuit',
         'id_users' => 6
     ],
@@ -130,7 +131,8 @@ $mockAnnonces = [
         'categorie' => 'service,educatif',
         'image' => '../../assets/images/notes_droit.jpg',
         'type_transaction' => 'don',
-        'contact_label' => 'Je suis intéressé',
+        'vendeur' => 'Yann C.',
+        'contact_label' => 'contacter',
         'prix_label' => 'Gratuit',
         'id_users' => 7
     ],
@@ -142,7 +144,8 @@ $mockAnnonces = [
         'categorie' => 'service,educatif',
         'image' => '../../assets/images/livre_eco.jpg',
         'type_transaction' => 'don',
-        'contact_label' => 'Je suis intéressé',
+        'vendeur' => 'Ismael G.',
+        'contact_label' => 'contacter',
         'prix_label' => 'Gratuit',
         'id_users' => 8
     ],
@@ -187,16 +190,16 @@ $mockAnnonces = [
     ]
 ];
 
-// 🔥 Fusion BDD + mocks
+//  Fusion BDD + mocks
 $allAnnonces = array_merge($dbFormatted, $mockAnnonces);
 
-// 🔥 Index par ID
+//  Index par ID
 $annoncesById = [];
 foreach($allAnnonces as $a){
     $annoncesById[$a['id_annonce']] = $a;
 }
 
-// 🔥 récupération annonce
+//  récupération annonce
 $id = $_GET['id'] ?? 0;
 $annonce = $annoncesById[$id] ?? null;
 ?>
@@ -297,7 +300,7 @@ $annonce = $annoncesById[$id] ?? null;
 
         <div class="d-flex gap-2">
 
-            <!-- 🔥 MODIFIER (LOGIQUE AJOUTÉE) -->
+            <!-- MODIFIER (LOGIQUE AJOUTÉE) -->
             <?php if($currentUserId && isset($annonce['id_users']) && $currentUserId == $annonce['id_users']): ?>
                 <a href="edit.php?id=<?php echo $annonce['id_annonce']; ?>" class="btn btn-sm btn-warning">
                     Modifier

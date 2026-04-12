@@ -5,7 +5,7 @@ require_once '../../config/dataBase.php';
 $errors = [];
 $success = '';
 
-/* TRAITEMENT FORMULAIRE */
+// TRAITEMENT FORMULAIRE DE POST DE D'ANNONCE //
 
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
@@ -24,16 +24,12 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         $errors[] = "Veuillez remplir tous les champs obligatoires.";
     }
 
-    /* =========================
-       REGLE METIER : DON = 0€
-    ========================= */
+    /* Règle les dons automatiquement à 0€ */
     if($type_transaction === 'don'){
         $prix = 0;
     }
 
-    /* =========================
-       IMAGE OBLIGATOIRE
-    ========================= */
+    /* Rend l'image obligatoire */
     $imagePath = '';
 
     if(isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK){
@@ -106,7 +102,7 @@ body {
 
 .hidden { display: none; }
 
-/* AJOUT : titre jaune */
+/* titre jaune */
 .title-yellow {
     color: #ffd700;
     font-weight: bold;
@@ -196,7 +192,7 @@ body {
             <input type="text" name="vendeur" class="form-control" required>
         </div>
 
-        <!-- IMAGE (OBLIGATOIRE) -->
+        <!-- IMAGE -->
         <div class="mb-3">
             <label>Image *</label>
             <input type="file" name="image" class="form-control" required>
@@ -274,7 +270,7 @@ typeTransactionSelect.addEventListener('change', () => {
         }
 
         if(type === 'don'){
-            // ❌ pas de prix visible
+            // Pas de prix visible
             document.querySelector('input[name="prix"]').value = 0;
         }
     }
@@ -282,7 +278,7 @@ typeTransactionSelect.addEventListener('change', () => {
     if(cat === 'service'){
 
         if(type === 'don'){
-            // ❌ ON CACHE COMPLETEMENT LE PRIX
+            //  ON CACHE COMPLETEMENT LE PRIX
             hide(prixDiv);
         }
 

@@ -245,7 +245,7 @@ $annonces = $allAnnonces;
         <?php  if(isset($_SESSION["login"])){ include 'includes/header.php';} ?>
     </header><br>
 <!-- Contenue principale -->
-    <main class="border" style="width: 80%; margin:auto;">
+    <main style="width: 80%; margin:auto;">
     <!-- Section Présentation !login -->
         <?php if(!isset($_SESSION["login"])): ?>
             <section id="Accueil">
@@ -262,7 +262,7 @@ $annonces = $allAnnonces;
     <!-- Section Presentation Login -->
         <?php if(isset($_SESSION["login"])): ?>
             <section class="d-grid">
-                <div class="border border-dark overflow-hidden text-center" style="width:100%; height:auto;">
+                <div class="border border-dark overflow-hidden text-center" style="width:10%; height:auto;">
                     <img src="http://localhost/projet-DevWeb/assets/images/logo.png" alt="Logo" title="Logo FindIt" style="width:100%;">
                 </div>
             </section>
@@ -270,18 +270,18 @@ $annonces = $allAnnonces;
         <hr>
     <!-- Section des Annonces -->
         <div class="mb-4">
-            <h2 class="fw-bold">📢 Annonces disponibles</h2>
-            <p class="text-muted">Découvrez les services et objets proposés par la communauté étudiante</p>
+            <h2 class="fw-bold ps-3"> Nos Annonces</h2>
+            <p class="text-muted ps-3">Découvrez les services et objets proposés par la communauté étudiante</p>
+            <ul class="nav nav-underline mb-4 d-flex justify-content-end">
+                <li class="nav-item">
+                    <a class="icon-link icon-link-hover" href="pages/annonces/index.php">Plus d'annonce 
+                        <svg xmlns="http://www.w3.org/2000/svg" class="bi" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
         </div>
-        <ul class="nav nav-underline mb-4 float-end">
-            <li class="nav-item">
-                <a class="icon-link icon-link-hover" href="pages/annonces/index.php">Plus d'annonces 
-                    <svg xmlns="http://www.w3.org/2000/svg" class="bi" viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
-                    </svg>
-                </a>
-            </li>
-        </ul>
         <div class="row g-4">
             <?php foreach($annonces as $a): ?>
             <div class="col-md-6 col-lg-4">

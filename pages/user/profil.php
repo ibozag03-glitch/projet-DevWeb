@@ -1,10 +1,38 @@
 <?php session_start();
 if(isset($_SESSION["login"])):
-$_SESSION["nom"] = 'Present';
-$_SESSION["prenom"] = 'Present';
-$_SESSION["email"] = 'azertyuiop@fakamail.com';
-$_SESSION["adresse"] = 'azertyuiopqwertyuiopB';
-$_SESSION["telephone"] = 'Present';
+    include '../../config/dataBase.php';
+
+    if(isset($_POST["email"])){
+        
+        //Récupération des modifications
+        $nom = $_POST["nom"];
+        $prenom = $_POST["prenom"];
+        $email = $_POST["email"];
+        $adresse = $_POST["adresse"];
+        $telephone = $_POST["telephone"];
+        $id_users = $_SESSION["id_users"];
+
+        if(isset($id_users)){
+            //Requète sql pour mettre à jour l'utilisateur
+            $sqlModifUserInfo = "UPDATE users SET nom = '$nom', prenom = '$prenom', email = '$email', adresse = '$adresse'
+            WHERE id_users = $id_users";
+            $modifUserInfo = mysqli_query($dataBaseConnection, $sqlModifUserInfo);
+        }
+        
+        if(isset($modifUserInfo)){
+            //Récupération de la mise à jour de l'utilisateur
+            $sqlNewUserInfo = "SELECT * FROM users WHERE id_users = $id_users";
+            $newUserInfo = mysqli_query($dataBaseConnection, $sqlNewUserInfo);
+
+            //insertion dans un tableau
+            $user = mysqli_fetch_assoc($newUserInfo);
+            $_SESSION["nom"] = $user["nom"];
+            $_SESSION["prenom"] = $user["prenom"];
+            $_SESSION["email"] = $user["email"];
+            $_SESSION["adresse"] = $user["adresse"];
+            $_SESSION["telephone"] = $_POST["telephone"];
+        }
+    }
 ?>
 
 <!DOCTYPE html>

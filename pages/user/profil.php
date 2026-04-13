@@ -145,11 +145,7 @@ if(isset($_SESSION["login"])):
                     <div class="list-group">
                         <button type="button" class="list-group-item list-group-item-action">Modifier mots de passe</button>
                         <button type="button" class="list-group-item list-group-item-action">Double authentification</button>
-<<<<<<< HEAD
                         <a href="http://localhost/projet-DevWeb/logout.php" class="list-group-item list-group-item-action">Déconnexion</a>
-=======
-                        <a href="http://192.168.1.190/projet-DevWeb/logout.php" class="list-group-item list-group-item-action">Déconnexion</a>
->>>>>>> 7a1965a03b34ac241c7fb95720cdde138f023f82
                     </div>
                 </div>
             </div>

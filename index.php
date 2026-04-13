@@ -1,125 +1,394 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-?>
-
-<!-- Tu n'as vraiment pas besoin de ces lignes de detection d'erreur. Je les ais retirer et les erreurs ce sint quand même afficher. -->
-<?php require_once 'config/dataBase.php'; ?>
-
-<?php
 session_start();
-// require_once 'includes/functions.php'; // si tu as des fonctions utiles
-// Cette ligne conduit à l'erreur suivante:
-// Warning: require_once(includes/functions.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\projet-DevWeb\index.php on line 9
 
+require_once 'config/dataBase.php';
 
-// Vérifier si l'utilisateur est connecté
-$isLoggedIn = isset($_SESSION['user_id']);
+// Requète pour Récupérer toutes les colonnes de la tables annonces
+$sqlRecuperationAnnonces = "SELECT * FROM annonce ORDER BY date_creation DESC";
+$resultRecuperation = mysqli_query($dataBaseConnection,$sqlRecuperationAnnonces);
 
-// Récupérer les 12 dernières annonces avec info vendeur
-$sql = "SELECT a.id_annonce, a.titre, a.prix, a.etat, a.description, a.image, a.date_creation,
-               u.nom AS vendeur_nom, u.prenom AS vendeur_prenom
-        FROM annonce a
-        JOIN users u ON a.id_users = u.id_users
-        ORDER BY a.date_creation DESC
-        LIMIT 12";
-$result = mysqli_query($conn, $sql);
-//Cette ligne ne s'exécutera pas car la variable "$conn" n'existe pas dans le fichier dataBase.php destiné à la connexion à la BDD.
-$annonces = mysqli_fetch_all($result, MYSQLI_ASSOC);
-//Utilise les noms de variables déjà choisi ensemble, il ne faut pas en invanter en cours de route.
-//Si tu te retrouve à être obligé de créer de nouvelle variables donne leur des noms qui indique ce qu'elles font.
-// Pare exemple ta requète "$sql" pourrait s'appeller "$sqlRecuperationAnnonces"
+$dbAnnonces = [];
+
+if($resultRecuperation && mysqli_num_rows($resultRecuperation) > 0){
+    while($row = mysqli_fetch_assoc($resultRecuperation)){
+        $dbAnnonces[] = $row;
+    }
+}
+
+// Adapter format BDD → format front
+$dbFormatted = array_map(function($a){
+    return [
+        'id_annonce' => $a['id_annonce'],
+        'titre' => $a['titre'],
+        'description' => $a['description'],
+        'prix' => $a['prix'],
+        'categorie' => $a['categorie'],
+        'image' => $a['image'],
+        'type_transaction' => $a['type_transaction'],
+        'etat' => $a['etat'],
+        'vendeur' => $a['vendeur'] ?? 'Utilisateur',
+        'matiere' => $a['matiere'] ?? null,
+        'niveau' => $a['niveau'] ?? null,
+        'contact_label' => 'Contacter',
+        'prix_label' => $a['prix'] ? $a['prix'].' €' : 'Gratuit'
+    ];
+}, $dbAnnonces);
+
+// 🔥 Mock annonces originales (11 annonces exactes)
+$mockAnnonces = [
+    // ------------------- MATERIEL -------------------
+    [
+        'id_annonce' => 1,
+        'titre' => 'PlayStation 5',
+        'description' => 'PS5 en excellent état, avec deux manettes et trois jeux. Utilisée 6 mois.',
+        'prix' => 500,
+        'categorie' => 'materiel,tech',
+        'image' => '../../assets/images/ps5.webp',
+        'type_transaction' => 'vente',
+        'etat' => 'Très bon état',
+        'vendeur' => 'Kevin R',
+        'contact_label' => 'Contacter',
+        'prix_label' => '500 €'
+    ],
+    [
+        'id_annonce' => 2,
+        'titre' => 'Clavier mécanique',
+        'description' => 'Clavier mécanique gaming RGB. Cherche à échanger contre souris gaming.',
+        'prix' => 0,
+        'categorie' => 'materiel,tech',
+        'image' => '../../assets/images/clavier.jpg',
+        'type_transaction' => 'echange',
+        'etat' => 'Bon état',
+        'vendeur' => 'Nathan P',
+        'contact_label' => 'Contacter',
+        'prix_label' => 'Échange'
+    ],
+    [
+        'id_annonce' => 3,
+        'titre' => 'Casque Gaming HyperX',
+        'description' => 'HyperX Cloud 2, son surround 7.1, micro amovible, comme neuf.',
+        'prix' => 120,
+        'categorie' => 'materiel,tech',
+        'image' => '../../assets/images/casque.jpeg',
+        'type_transaction' => 'vente',
+        'etat' => 'Excellent',
+        'vendeur' => 'Julie B',
+        'contact_label' => 'Contacter',
+        'prix_label' => '120 €'
+    ],
+
+    // ------------------- SERVICES -------------------
+    [
+        'id_annonce' => 4,
+        'titre' => 'Anglais - Préparation TOEIC',
+        'description' => 'Cours d\'anglais pour préparation TOEIC et TOEFL. Score 950 au TOEIC.',
+        'prix' => 20,
+        'categorie' => 'service,educatif',
+        'image' => '../../assets/images/anglais.jpg',
+        'type_transaction' => 'offre',
+        'vendeur' => 'Alex K',
+        'matiere' => 'Langue',
+        'niveau' => 'Tous niveaux',
+        'contact_label' => 'Contacter',
+        'prix_label' => '20 €/h'
+    ],
+    [
+        'id_annonce' => 5,
+        'titre' => 'Cours de Physique',
+        'description' => 'Besoin d\'aide en physique quantique et mécanique pour préparer mes partiels.',
+        'prix' => 0,
+        'categorie' => 'service,educatif',
+        'image' => '../../assets/images/physique.jpg',
+        'type_transaction' => 'demande',
+        'vendeur' => 'Marie L',
+        'matiere' => 'Physique',
+        'niveau' => 'L3',
+        'contact_label' => 'Contacter',
+        'prix_label' => 'Négociable'
+    ],
+
+    // ------------------- DONS -------------------
+    [
+        'id_annonce' => 6,
+        'titre' => 'Calculatrice scientifique',
+        'description' => 'Casio graphe 35+, plus besoin pour mes études.',
+        'prix' => 0,
+        'categorie' => 'service,educatif',
+        'image' => '../../assets/images/calculatrice.jpg',
+        'type_transaction' => 'don',
+        'contact_label' => 'Je suis intéressé',
+        'prix_label' => 'Gratuit'
+    ],
+    [
+        'id_annonce' => 7,
+        'titre' => 'Notes de cours droit L2',
+        'description' => 'Ensemble de mes cours, mes notes de cours de L2 droit bien organisé.',
+        'prix' => 0,
+        'categorie' => 'service,educatif',
+        'image' => '../../assets/images/notes_droit.jpg',
+        'type_transaction' => 'don',
+        'contact_label' => 'Je suis intéressé',
+        'prix_label' => 'Gratuit'
+    ],
+    [
+        'id_annonce' => 8,
+        'titre' => 'Livre de cours économie L1',
+        'description' => 'Donne mes livres de cours d\'éco de L1, bon état.',
+        'prix' => 0,
+        'categorie' => 'service,educatif',
+        'image' => '../../assets/images/livre_eco.jpg',
+        'type_transaction' => 'don',
+        'contact_label' => 'Je suis intéressé',
+        'prix_label' => 'Gratuit'
+    ],
+
+    // ------------------- COIFFURE -------------------
+    [
+        'id_annonce' => 9,
+        'titre' => 'Tresse africaine',
+        'description' => 'Je fais des box, braids, twist et cornrows.',
+        'prix' => 40,
+        'categorie' => 'service,coiffure',
+        'image' => '../../assets/images/tresse.jpg',
+        'type_transaction' => 'offre',
+        'vendeur' => 'Aminata S',
+        'contact_label' => 'Contacter',
+        'prix_label' => 'À partir de 40 €'
+    ],
+    [
+        'id_annonce' => 10,
+        'titre' => 'Cherche coiffeur vanille',
+        'description' => 'Je cherche quelqu\'un qui sait faire des vanilles longues, moyennes.',
+        'prix' => 50,
+        'categorie' => 'service,coiffure',
+        'image' => '../../assets/images/vanille.jpg',
+        'type_transaction' => 'demande',
+        'vendeur' => 'Yasmine B',
+        'contact_label' => 'Contacter',
+        'prix_label' => 'Budget 50 €'
+    ],
+    [
+        'id_annonce' => 11,
+        'titre' => 'Coupe et coloration',
+        'description' => 'Étudiante en coiffure, propose coupe et coloration après étudiant.',
+        'prix' => 25,
+        'categorie' => 'service,coiffure',
+        'image' => '../../assets/images/coupe_coloration.jpg',
+        'type_transaction' => 'offre',
+        'vendeur' => 'Ilia M',
+        'contact_label' => 'Contacter',
+        'prix_label' => '25 € à 60 €'
+    ]
+];
+
+if(isset($_SESSION['Login'])){
+    // 🔥 Récupère le type sélectionné pour filtrer
+    $selectedType = isset($_GET['type']) ? $_GET['type'] : '';
+    $search = isset($_GET['search']) ? strtolower($_GET['search']) : '';
+    
+    if($search){
+        $annonces = array_filter($annonces, function($a) use ($search){
+            return str_contains(strtolower($a['titre']), $search)
+                || str_contains(strtolower($a['description']), $search)
+                || (isset($a['vendeur']) && str_contains(strtolower($a['vendeur']), $search));
+        });
+    }
+}
+
+// 🔥 Fusion BDD + mock
+$allAnnonces = array_merge($dbFormatted, $mockAnnonces);
+
+$annonces = $allAnnonces;
+
 ?>
-
-
+        
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="http://192.168.1.190/projet-DevWeb/assets/css/style.css">
     <title>Page d'acceuil</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Tu n'as pas besion de remettre des "link" pour le bootstrap car ils déjà présent dans le fichier header.php que tu appels. -->
 </head>
-<body>
-    <!-- Navbar -->
-<?php include 'includes/header.php'; ?>
-<!-- Tu ne devrais pas appeller le header ici mais dans la balise head car c'est le plus aproprié pour voir les modifications s'exécuter même en cas d'erreur dans le body. -->
-
-<!-- Hero / Bandeau principal -->
-<section class="hero bg-light text-center py-5">
-    <div class="container">
-        <h1 class="display-4">Bienvenue sur FindIt</h1>
-        <p class="lead">Publiez, découvrez et échangez des annonces facilement</p>
-        <?php if(!$isLoggedIn): ?>
-            <a href="pages/authentification/login.php" class="btn btn-primary me-2">Se connecter</a>
-            <a href="pages/authentification/register.php" class="btn btn-outline-primary">S'inscrire</a>
-        <?php else: ?>
-            <a href="pages/annonces/create.php" class="btn btn-success">Créer une annonce</a>
-        <?php endif; ?>
-    </div>
-</section>
-
-<!-- Barre de recherche -->
-<section class="search py-4 bg-white">
-    <div class="container">
-        <form action="pages/annonces/index.php" method="GET" class="d-flex">
-            <input type="text" name="query" class="form-control me-2" placeholder="Rechercher une annonce...">
-            <button type="submit" class="btn btn-primary">Rechercher</button>
-        </form>
-    </div>
-</section>
-
-<!-- Annonces récentes -->
-<section class="annonces py-5 bg-light">
-    <div class="container">
-        <h2 class="mb-4">Dernières annonces</h2>
-        <div class="row row-cols-1 row-cols-md-3 g-4">
-            <?php foreach($annonces as $annonce): ?>
-                <div class="col">
-                    <div class="card h-100">
-                        <?php if($annonce['image']): ?>
-                            <img src="assets/images/<?php echo htmlspecialchars($annonce['image']); ?>" class="card-img-top" alt="Image annonce">
-                        <?php else: ?>
-                            <img src="assets/images/default.png" class="card-img-top" alt="Image par défaut">
-                        <?php endif; ?>
-                        <div class="card-body">
-                            <h5 class="card-title"><?php echo htmlspecialchars($annonce['titre']); ?></h5>
-                            <p class="card-text"><?php echo htmlspecialchars(substr($annonce['description'],0,100)); ?>...</p>
-                        </div>
-                        <div class="card-footer d-flex justify-content-between align-items-center">
-                            <small class="text-muted"><?php echo htmlspecialchars($annonce['vendeur_nom'] . ' ' . $annonce['vendeur_prenom']); ?></small>
-                            <span class="fw-bold"><?php echo number_format($annonce['prix'], 2, ',', ' '); ?> €</span>
-                        </div>
-                        <a href="pages/annonces/view.php?id=<?php echo $annonce['id_annonce']; ?>" class="stretched-link"></a>
+<body class="bodyIndex">
+<!-- Contenu header -->
+    <header class="sticky-top">
+        <?php if(!isset($_SESSION["login"])):?>
+            <nav class="navbar navbar-expand-lg bg-body-tertiary px-5 sticky-top" data-bs-theme="dark"">
+                <div class="container-fluid mx-5">
+                    <a class="navbar-brand" href="#">FindIt</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#">Accueil</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Annonces</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Messagerie</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Àpropos</a>
+                            </li>
+                        </ul>
                     </div>
                 </div>
+            </nav>
+        <?php endif; ?>
+        <?php  if(isset($_SESSION["login"])){ include 'includes/header.php';} ?>
+    </header><br>
+<!-- Contenue principale -->
+    <main style="width: 80%; margin:auto;">
+    <!-- Section Présentation !login -->
+        <?php if(!isset($_SESSION["login"])): ?>
+            <section id="Accueil">
+                <div class="text-center">
+                    <h1 class="display-4">Bienvenue sur FindIt</h1>
+                    <p class="lead">Publiez, découvrez et échangez des annonces facilement</p>
+                    <div>
+                        <a class="btn btn-success" href="http://192.168.1.190/projet-DevWeb/pages/authentification/register.php">Inscription</a>
+                        <a class="btn btn-outline-primary" href="http://192.168.1.190/projet-DevWeb/pages/authentification/login.php">Connexion</a>
+                    </div>
+                </div>
+            </section>
+        <?php endif;?>
+    <!-- Section Presentation Login -->
+        <?php if(isset($_SESSION["login"])): ?>
+            <section class="d-grid">
+                <div class="border border-dark overflow-hidden text-center" style="width:10%; height:auto;">
+                    <img src="http://192.168.1.190/projet-DevWeb/assets/images/logo.png" alt="Logo" title="Logo FindIt" style="width:100%;">
+                </div>
+            </section>
+        <?php endif; ?>
+        <hr>
+    <!-- Section des Annonces -->
+        <div class="mb-4">
+            <h2 class="fw-bold ps-3"> Nos Annonces</h2>
+            <p class="text-muted ps-3">Découvrez les services et objets proposés par la communauté étudiante</p>
+            <ul class="nav nav-underline mb-4 d-flex justify-content-end">
+                <li class="nav-item">
+                    <a class="icon-link icon-link-hover" href="pages/annonces/index.php">Plus d'annonce 
+                        <svg xmlns="http://www.w3.org/2000/svg" class="bi" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="row g-4">
+            <?php foreach($annonces as $a): ?>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="assets/images/<?php echo $a['image']; ?>" class="card-img-top" style="height:200px;object-fit:cover;">
+                    <div class="card-body d-flex flex-column">
+                        <!-- TYPE / PRIX -->
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge card-badge <?php 
+                                switch($a['type_transaction']){
+                                    case 'vente': echo 'bg-dark text-white'; break;
+                                    case 'echange': echo 'bg-danger text-white'; break;
+                                    case 'offre': echo 'bg-primary text-white'; break;
+                                    case 'demande': echo 'bg-warning text-dark'; break;
+                                    case 'don': echo 'bg-success text-white'; break;
+                                    default: echo 'bg-light text-dark'; break;
+                                }
+                            ?>">
+                                <?php 
+                                    switch($a['type_transaction']){
+                                        case 'vente': echo 'Vente'; break;
+                                        case 'echange': echo 'Échange'; break;
+                                        case 'offre': echo 'Offre'; break;
+                                        case 'demande': echo 'Demande'; break;
+                                        case 'don': echo 'Don'; break;
+                                        default: echo ucfirst($a['type_transaction']); break;
+                                    }
+                                ?>
+                            </span>
+                            <span class="fw-bold"><?php echo $a['prix_label'] ?? ''; ?></span>
+                        </div>
+
+                        <h5 class="fw-semibold"><?php echo $a['titre']; ?></h5>
+                        <p class="text-muted small"><?php echo $a['description']; ?></p>
+
+                        <?php if(isset($a['matiere']) && $a['matiere']): ?>
+                            <p class="small mb-1"><strong>Matière :</strong> <?php echo $a['matiere']; ?></p>
+                        <?php endif; ?>
+                        <?php if(isset($a['niveau']) && $a['niveau']): ?>
+                            <p class="small mb-1"><strong>Niveau :</strong> <?php echo $a['niveau']; ?></p>
+                        <?php endif; ?>
+                        <?php if(isset($a['etat']) && $a['etat']): ?>
+                            <p class="small mb-1"><strong>État :</strong> <?php echo $a['etat']; ?></p>
+                        <?php endif; ?>
+                        <?php if(isset($a['vendeur']) && $a['vendeur']): ?>
+                            <p class="small mb-2"><strong>Par :</strong> <?php echo $a['vendeur']; ?></p>
+                        <?php endif; ?>
+
+                        <div class="mb-2">
+                            <?php foreach(explode(',', $a['categorie']) as $cat): ?>
+                                <span class="badge bg-light text-dark border"><?php echo ucfirst($cat); ?></span>
+                            <?php endforeach; ?>
+                        </div>
+
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <button class="btn btn-sm btn-outline-primary">
+                                <?php echo $a['contact_label'] ?? 'Contacter'; ?>
+                            </button>
+                            <a href="http://192.168.1.190/projet-DevWeb/pages/annonces/view.php?id=<?php echo $a['id_annonce']; ?>" class="btn btn-sm btn-outline-dark">Voir</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <?php endforeach; ?>
         </div>
-    </div>
-</section>
-
-<!-- Présentation du site -->
-<section class="about py-5">
-    <div class="container text-center">
-        <h2>À propos de FindIt</h2>
-        <p class="lead">Notre plateforme vous permet de publier, consulter et échanger des annonces facilement et rapidement.</p>
-    </div>
-</section>
-
-<!-- Footer -->
-<?php include 'includes/footer.php'; ?>
-    
+        <hr>
+    <!-- Section À propos --> 
+        <?php if(!isset($_SESSION["login"])):?>
+        <section class="row border m-auto d-grid overflow-hidden border-dark">
+            <div class="d-flex align-items-center gap-5 col">
+                <div class="col-5 ms-2">
+                    <h1>À propos de FindIt</h1>
+                    <p>Nous sommes une équipe passionnée dédiée à créer des solutions innovantes qui transforment la façon dont vous travaillez. 
+                        Notre mission est de vous fournir les meilleurs outils pour réussir.</p>
+                    <p class="">
+                        <ul>
+                            <li>✅Lorem ipsum dolor, sit amet consectetur adipisicing elit.</li>
+                            <li>✅Lorem ipsum dolor, sit amet consectetur adipisicing elit.</li>
+                            <li>✅Lorem ipsum dolor, sit amet consectetur adipisicing elit.</li>
+                            <li>✅Lorem ipsum dolor, sit amet consectetur adipisicing elit.</li>
+                        </ul>
+                    </p>
+                    <a class="btn btn-outline-dark text-start mb-2" href="#">Découvrir nos services</a>
+                </div>
+                <div class="">
+                    <img class="col-5 card mx-auto shadow rounded"  src="http://192.168.1.190/projet-DevWeb/assets/images/FindIt.-logo.png">
+                </div>
+            </div> 
+        </section>
+        <hr><?php endif; ?>
+    <!-- Section affichage des produits -->
+        <section  class="row p-4 gap-4 m-4 d-grid" id="produits">
+                <div class="border d-flex align-items-center d-grid gap-3 p-4 overflow-hidden divProduit">
+                    <span class="border produit display-5">PRODUIT1</span>
+                    <span class="border produit display-5">PRODUIT2</span>
+                    <span class="border produit display-5">PRODUIT3</span>
+                    <span class="border produit display-5">PRODUIT4</span>
+                    <span class="border produit display-5">PRODUIT5</span>
+                    <span class="border produit display-5">PRODUIT1</span>
+                    <span class="border produit display-5">PRODUIT2</span>
+                    <span class="border produit display-5">PRODUIT3</span>
+                    <span class="border produit display-5">PRODUIT4</span>
+                    <span class="border produit display-5">PRODUIT5</span>
+                </div>
+        </section>
+    </main>
+<!-- Contenu footer -->
+    <footer class="border">
+        <?php include 'includes/footer.php'; ?>
+    </footer>
 </body>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<!-- Je vois que tu appels le fichier script de bootstrap mais encore une fois ce n'est pas nécessaire car il est déjà present dans le fichier header.php -->
-<script src="assets/js/app.js"></script>
-
 </html>
-
-<!-- En conclusion la stucture de ta pages d'accueil mérite d'être dite parfaite mais il y beaucoup de pour à expliquer et corriger.
- Tu as fais un bon travail et j'espère que tu pourra l'expliquer en détail. Pour le momment je te demande juste de prendre compte de mes commentaires et
- de moins faire confiance au solution magique de l'IA et de trouver par toi même comment faire. L'IA est sensé t'aider quand tu es bloqué dans ton travail et
- non le faire pour toi comme un miracle. Il ne nous reste plus de temps alors appliquons nous réellement. -->

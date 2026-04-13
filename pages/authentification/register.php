@@ -29,6 +29,10 @@ if(isset($_POST["email"])){
         mysqli_query($dataBaseConnection, $sql_insertionBDD);
 
         $_SESSION['login'] = TRUE;
+        $_SESSION["nom"] = $user["nom"];
+        $_SESSION["prenom"] = $user["prenom"];
+        $_SESSION["email"] = $user["email"];
+        $_SESSION["adresse"] = $user["adresse"];
 
         header("location: http://192.168.1.190/projet-DevWeb/index.php");
     }

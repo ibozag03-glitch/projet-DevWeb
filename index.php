@@ -201,8 +201,6 @@ $allAnnonces = array_merge($dbFormatted, $mockAnnonces);
 $annonces = $allAnnonces;
 
 ?>
-
-<?php require_once 'config/dataBase.php'; ?>
         
 <!DOCTYPE html>
 <html lang="en">
@@ -253,8 +251,8 @@ $annonces = $allAnnonces;
                     <h1 class="display-4">Bienvenue sur FindIt</h1>
                     <p class="lead">Publiez, découvrez et échangez des annonces facilement</p>
                     <div>
-                        <a class="btn btn-success" href="http://192.168.1.190/projet-DevWeb/pages/authentification/register.php">S'inscription</a>
-                        <a class="btn btn-outline-primary" href="http://192.168.1.190/projet-DevWeb/">En savoir plus</a>
+                        <a class="btn btn-success" href="http://192.168.1.190/projet-DevWeb/pages/authentification/register.php">Inscription</a>
+                        <a class="btn btn-outline-primary" href="http://192.168.1.190/projet-DevWeb/pages/authentification/login.php">Connexion</a>
                     </div>
                 </div>
             </section>

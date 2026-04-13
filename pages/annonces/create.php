@@ -1,5 +1,6 @@
 <?php
 session_start();
+if(isset($_SESSION["login"])):
 require_once '../../config/dataBase.php';
 
 $errors = [];
@@ -49,15 +50,20 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     }
 
     if(empty($errors)){
+    
+        $id_users = $_SESSION["id_users"];
+        //Recupération des information de l'utilisateur
+        $sqlUserInfo = "SELECT * FROM users WHERE id_users = $id_users";
+        $UserInfo = mysqli_query($dataBaseConnection, $sqlUserInfo);
+        $user = mysqli_fetch_assoc($UserInfo);
 
-        $userId = $_SESSION['id_users'] ?? null;
+        $userId = $user["id_users"];
 
         if(!$userId){
-            $errors[] = "Utilisateur non connecté.";
+            $errors[] = "Utilisateur non connecté!!!!.";
         } else {
 
-            $sql = mysqli_prepare($dataBaseConnection, "
-                INSERT INTO annonce 
+            $sql = mysqli_prepare($dataBaseConnection, "INSERT INTO annonce 
                 (titre, description, prix, categorie, image, type_transaction, etat, vendeur, matiere, niveau, id_users, date_creation)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
             ");
@@ -301,3 +307,4 @@ typeTransactionSelect.addEventListener('change', () => {
 
 </body>
 </html>
+<?php endif; ?>

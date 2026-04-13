@@ -218,112 +218,140 @@ if($search){
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<?php include '../../includes/header.php'; ?>
-<title>Annonces</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<style>
-.card-badge { padding: 0.25em 0.5em; font-size: 0.75rem; }
-</style>
+    <meta charset="UTF-8">
+    <title>Annonces</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .card-badge { padding: 0.25em 0.5em; font-size: 0.75rem; }
+    </style>
 </head>
 <body class="bg-light">
-<div class="container py-5">
 
-    <div class="mb-4">
-        <h2 class="fw-bold">📢 Annonces disponibles</h2>
-        <p class="text-muted">Découvrez les services et objets proposés par la communauté étudiante</p>
-    </div>
+    <?php if(!isset($_SESSION["login"])):?>
+            <nav class="navbar navbar-expand-lg bg-body-tertiary px-5 sticky-top" data-bs-theme="dark"">
+                <div class="container-fluid mx-5">
+                    <a class="navbar-brand" href="#">FindIt</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#">Accueil</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Annonces</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Messagerie</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Àpropos</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+    <?php endif; ?>
+    <?php  if(isset($_SESSION["login"])){ include '../../includes/header.php';} ?>
 
-    <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
-        <form method="get" class="flex-grow-1">
-            <input type="text" name="search" value="<?php echo htmlspecialchars($_GET['search'] ?? '') ?>" class="form-control rounded-pill" placeholder="🔍 Rechercher une annonce...">
-        </form>
-        <a href="create.php" class="btn btn-dark rounded-pill px-4">+ Publier une annonce</a>
-    </div>
+    <div class="container py-5">
 
-    <ul class="nav nav-pills mb-4">
-        <li class="nav-item">
-            <a class="nav-link <?php echo !$selectedType ? 'active' : ''; ?>" href="index.php">Tous</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link <?php echo $selectedType=='service' ? 'active' : ''; ?>" href="?type=service">Services</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link <?php echo $selectedType=='materiel' ? 'active' : ''; ?>" href="?type=materiel">Matériaux</a>
-        </li>
-    </ul>
+        <div class="mb-4">
+            <h2 class="fw-bold">📢 Annonces disponibles</h2>
+            <p class="text-muted">Découvrez les services et objets proposés par la communauté étudiante</p>
+        </div>
 
-    <div class="row g-4">
-        <?php foreach($annonces as $a): ?>
-        <div class="col-md-6 col-lg-4">
-            <div class="card h-100 shadow-sm border-0">
-                <img src="<?php echo $a['image']; ?>" class="card-img-top" style="height:200px;object-fit:cover;">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+            <form method="get" class="flex-grow-1">
+                <input type="text" name="search" value="<?php echo htmlspecialchars($_GET['search'] ?? '') ?>" class="form-control rounded-pill" placeholder="🔍 Rechercher une annonce...">
+            </form>
+            <a href="create.php" class="btn btn-dark rounded-pill px-4">+ Publier une annonce</a>
+        </div>
 
-                <div class="card-body d-flex flex-column">
+        <ul class="nav nav-pills mb-4">
+            <li class="nav-item">
+                <a class="nav-link <?php echo !$selectedType ? 'active' : ''; ?>" href="index.php">Tous</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <?php echo $selectedType=='service' ? 'active' : ''; ?>" href="?type=service">Services</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <?php echo $selectedType=='materiel' ? 'active' : ''; ?>" href="?type=materiel">Matériaux</a>
+            </li>
+        </ul>
 
-                    <!-- TYPE / PRIX -->
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="badge card-badge <?php 
-                            switch($a['type_transaction']){
-                                case 'vente': echo 'bg-dark text-white'; break;
-                                case 'echange': echo 'bg-danger text-white'; break;
-                                case 'offre': echo 'bg-primary text-white'; break;
-                                case 'demande': echo 'bg-warning text-dark'; break;
-                                case 'don': echo 'bg-success text-white'; break;
-                                default: echo 'bg-light text-dark'; break;
-                            }
-                        ?>">
-                            <?php 
+        <div class="row g-4">
+            <?php foreach($annonces as $a): ?>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="<?php echo $a['image']; ?>" class="card-img-top" style="height:200px;object-fit:cover;">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <!-- TYPE / PRIX -->
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge card-badge <?php 
                                 switch($a['type_transaction']){
-                                    case 'vente': echo 'Vente'; break;
-                                    case 'echange': echo 'Échange'; break;
-                                    case 'offre': echo 'Offre'; break;
-                                    case 'demande': echo 'Demande'; break;
-                                    case 'don': echo 'Don'; break;
-                                    default: echo ucfirst($a['type_transaction']); break;
+                                    case 'vente': echo 'bg-dark text-white'; break;
+                                    case 'echange': echo 'bg-danger text-white'; break;
+                                    case 'offre': echo 'bg-primary text-white'; break;
+                                    case 'demande': echo 'bg-warning text-dark'; break;
+                                    case 'don': echo 'bg-success text-white'; break;
+                                    default: echo 'bg-light text-dark'; break;
                                 }
-                            ?>
-                        </span>
-                        <span class="fw-bold"><?php echo $a['prix_label'] ?? ''; ?></span>
+                            ?>">
+                                <?php 
+                                    switch($a['type_transaction']){
+                                        case 'vente': echo 'Vente'; break;
+                                        case 'echange': echo 'Échange'; break;
+                                        case 'offre': echo 'Offre'; break;
+                                        case 'demande': echo 'Demande'; break;
+                                        case 'don': echo 'Don'; break;
+                                        default: echo ucfirst($a['type_transaction']); break;
+                                    }
+                                ?>
+                            </span>
+                            <span class="fw-bold"><?php echo $a['prix_label'] ?? ''; ?></span>
+                        </div>
+
+                        <h5 class="fw-semibold"><?php echo $a['titre']; ?></h5>
+                        <p class="text-muted small"><?php echo $a['description']; ?></p>
+
+                        <?php if(isset($a['matiere']) && $a['matiere']): ?>
+                            <p class="small mb-1"><strong>Matière :</strong> <?php echo $a['matiere']; ?></p>
+                        <?php endif; ?>
+                        <?php if(isset($a['niveau']) && $a['niveau']): ?>
+                            <p class="small mb-1"><strong>Niveau :</strong> <?php echo $a['niveau']; ?></p>
+                        <?php endif; ?>
+                        <?php if(isset($a['etat']) && $a['etat']): ?>
+                            <p class="small mb-1"><strong>État :</strong> <?php echo $a['etat']; ?></p>
+                        <?php endif; ?>
+                        <?php if(isset($a['vendeur']) && $a['vendeur']): ?>
+                            <p class="small mb-2"><strong>Par :</strong> <?php echo $a['vendeur']; ?></p>
+                        <?php endif; ?>
+
+                        <div class="mb-2">
+                            <?php foreach(explode(',', $a['categorie']) as $cat): ?>
+                                <span class="badge bg-light text-dark border"><?php echo ucfirst($cat); ?></span>
+                            <?php endforeach; ?>
+                        </div>
+
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <button class="btn btn-sm btn-outline-primary">
+                                <?php echo $a['contact_label'] ?? 'Contacter'; ?>
+                            </button>
+                            <a href="view.php?id=<?php echo $a['id_annonce']; ?>" class="btn btn-sm btn-outline-dark">Voir</a>
+                        </div>
+
                     </div>
-
-                    <h5 class="fw-semibold"><?php echo $a['titre']; ?></h5>
-                    <p class="text-muted small"><?php echo $a['description']; ?></p>
-
-                    <?php if(isset($a['matiere']) && $a['matiere']): ?>
-                        <p class="small mb-1"><strong>Matière :</strong> <?php echo $a['matiere']; ?></p>
-                    <?php endif; ?>
-                    <?php if(isset($a['niveau']) && $a['niveau']): ?>
-                        <p class="small mb-1"><strong>Niveau :</strong> <?php echo $a['niveau']; ?></p>
-                    <?php endif; ?>
-                    <?php if(isset($a['etat']) && $a['etat']): ?>
-                        <p class="small mb-1"><strong>État :</strong> <?php echo $a['etat']; ?></p>
-                    <?php endif; ?>
-                    <?php if(isset($a['vendeur']) && $a['vendeur']): ?>
-                        <p class="small mb-2"><strong>Par :</strong> <?php echo $a['vendeur']; ?></p>
-                    <?php endif; ?>
-
-                    <div class="mb-2">
-                        <?php foreach(explode(',', $a['categorie']) as $cat): ?>
-                            <span class="badge bg-light text-dark border"><?php echo ucfirst($cat); ?></span>
-                        <?php endforeach; ?>
-                    </div>
-
-                    <div class="mt-auto d-flex justify-content-between align-items-center">
-                        <button class="btn btn-sm btn-outline-primary">
-                            <?php echo $a['contact_label'] ?? 'Contacter'; ?>
-                        </button>
-                        <a href="view.php?id=<?php echo $a['id_annonce']; ?>" class="btn btn-sm btn-outline-dark">Voir</a>
-                    </div>
-
                 </div>
             </div>
+            <?php endforeach; ?>
         </div>
-        <?php endforeach; ?>
-    </div>
 
-</div>
+    </div>
 
 <script>
 function toggleLike(btn){

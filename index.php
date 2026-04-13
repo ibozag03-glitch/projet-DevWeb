@@ -208,7 +208,7 @@ $annonces = $allAnnonces;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="http://192.168.1.190/projet-DevWeb/assets/css/style.css">
+    <link rel="stylesheet" href="http://localhost/projet-DevWeb/assets/css/style.css">
     <title>Page d'acceuil</title>
 </head>
 <body class="bodyIndex">

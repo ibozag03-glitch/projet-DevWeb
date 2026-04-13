@@ -3,7 +3,7 @@
 //Connection à la BDD
 $host = 'localhost';
 $dataBaseUserName = 'root';
-$dataBasePassword = 'root';
+$dataBasePassword = '';
 $dataBaseName = 'findit';
 $dataBaseConnection = mysqli_connect($host, $dataBaseUserName, $dataBasePassword, $dataBaseName);
 if(!$dataBaseConnection){

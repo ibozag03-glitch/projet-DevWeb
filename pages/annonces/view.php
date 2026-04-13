@@ -207,144 +207,164 @@ $annonce = $annoncesById[$id] ?? null;
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<?php include '../../includes/header.php'; ?>
-<title>Voir l'annonce</title>
+    <meta charset="UTF-8">
+    <title>Voir l'annonce</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .favoris-badge {
+            display:inline-flex;
+            align-items:center;
+            cursor:pointer;
+            padding:0.3em 0.6em;
+            border-radius:12px;
+            background:#f0f0f0;
+            gap:0.5em;
+            font-size:0.9rem;
+        }
+        .favoris-badge .heart {
+            width:20px;
+            height:20px;
+            display:inline-block;
+            background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23999' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C12 21 1 12.5 5 6C7 3 12 5 12 5C12 5 17-1 19 6C23 12.5 12 21 12 21Z'/%3E%3C/svg%3E") no-repeat center;
+            background-size:contain;
+        }
+        .favoris-badge .heart.active {
+            background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ff0000' stroke='%23ff0000' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C12 21 1 12.5 5 6C7 3 12 5 12 5C12 5 17-1 19 6C23 12.5 12 21 12 21Z'/%3E%3C/svg%3E") no-repeat center;
+            background-size:contain;
+        }
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<style>
-.favoris-badge {
-    display:inline-flex;
-    align-items:center;
-    cursor:pointer;
-    padding:0.3em 0.6em;
-    border-radius:12px;
-    background:#f0f0f0;
-    gap:0.5em;
-    font-size:0.9rem;
-}
-.favoris-badge .heart {
-    width:20px;
-    height:20px;
-    display:inline-block;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23999' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C12 21 1 12.5 5 6C7 3 12 5 12 5C12 5 17-1 19 6C23 12.5 12 21 12 21Z'/%3E%3C/svg%3E") no-repeat center;
-    background-size:contain;
-}
-.favoris-badge .heart.active {
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ff0000' stroke='%23ff0000' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C12 21 1 12.5 5 6C7 3 12 5 12 5C12 5 17-1 19 6C23 12.5 12 21 12 21Z'/%3E%3C/svg%3E") no-repeat center;
-    background-size:contain;
-}
-
-#toast {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    background: #dc3545;
-    color: white;
-    padding: 12px 18px;
-    border-radius: 10px;
-    display: none;
-    z-index: 9999;
-}
-</style>
+        #toast {
+            position: fixed;
+            top: 95px;
+            right: 290px;
+            background: #dc3545;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            display: none;
+            z-index: 9999;
+        }
+    </style>
 </head>
 
 <body class="bg-light">
 
-<div id="toast"></div>
+    <?php if(!isset($_SESSION["login"])):?>
+            <nav class="navbar navbar-expand-lg bg-body-tertiary px-5 sticky-top" data-bs-theme="dark"">
+                <div class="container-fluid mx-5">
+                    <a class="navbar-brand" href="#">FindIt</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#">Accueil</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Annonces</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Messagerie</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Àpropos</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+    <?php endif; ?>
+    <?php  if(isset($_SESSION["login"])){ include 'includes/header.php';} ?>
 
-<div class="container py-5">
+    <div id="toast"></div>
+    <div class="container py-5">
 
-<?php if(!$annonce): ?>
-    <div class="alert alert-warning">Annonce non trouvée.</div>
-<?php else: ?>
+        <?php if(!$annonce): ?>
+            <div class="alert alert-warning">Annonce non trouvée.</div>
+        <?php else: ?>
 
-<div class="card shadow-sm">
+            <div class="card shadow-sm">
+                <div style="position:relative; height:300px; overflow:hidden;">
 
-    <div style="position:relative; height:300px; overflow:hidden;">
+                    <!-- IMAGE DE FOND FLOUTÉE -->
+                    <img src="<?php echo $annonce['image']; ?>"
+                        style="position:absolute; width:100%; height:100%; object-fit:cover; filter:blur(20px) scale(1.2);">
 
-    <!-- IMAGE DE FOND FLOUTÉE -->
-    <img src="<?php echo $annonce['image']; ?>"
-         style="position:absolute; width:100%; height:100%; object-fit:cover; filter:blur(20px) scale(1.2);">
+                    <!-- IMAGE PRINCIPALE -->
+                    <img src="<?php echo $annonce['image']; ?>"
+                        style="position:relative; height:100%; width:100%; object-fit:contain; z-index:2;">
+                </div>
 
-    <!-- IMAGE PRINCIPALE -->
-    <img src="<?php echo $annonce['image']; ?>"
-         style="position:relative; height:100%; width:100%; object-fit:contain; z-index:2;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="badge bg-dark text-white">
+                            <?php echo ucfirst($annonce['type_transaction']); ?>
+                        </span>
+                        <span class="fw-bold"><?php echo $annonce['prix_label']; ?></span>
+                    </div>
 
+                    <h3><?php echo $annonce['titre']; ?></h3>
+                    <p><?php echo $annonce['description']; ?></p>
+
+                    <?php if($annonce['matiere']): ?>
+                        <p><strong>Matière :</strong> <?php echo $annonce['matiere']; ?></p>
+                    <?php endif; ?>
+                    <?php if($annonce['niveau']): ?>
+                        <p><strong>Niveau :</strong> <?php echo $annonce['niveau']; ?></p>
+                    <?php endif; ?>
+                    <?php if($annonce['etat']): ?>
+                        <p><strong>État :</strong> <?php echo $annonce['etat']; ?></p>
+                    <?php endif; ?>
+
+                    <p><strong>Par :</strong> <?php echo $annonce['vendeur'] ?? ''; ?></p>
+
+                    <div class="d-flex gap-2">
+
+                        <!-- MODIFIER (LOGIQUE AJOUTÉE) -->
+                        <?php if($currentUserId && isset($annonce['id_users']) && $currentUserId == $annonce['id_users']): ?>
+                            <a href="edit.php?id=<?php echo $annonce['id_annonce']; ?>" class="btn btn-sm btn-warning">
+                                Modifier
+                            </a>
+                        <?php else: ?>
+                            <button class="btn btn-sm btn-warning" onclick="showError()">
+                                Modifier
+                            </button>
+                        <?php endif; ?>
+
+                        <span class="favoris-badge" id="favoris-<?php echo $annonce['id_annonce']; ?>">
+                            Favoris <span class="heart"></span>
+                        </span>
+
+                        <a href="index.php" class="btn btn-sm btn-secondary">Retour aux annonces</a>
+                    </div>
+                </div>
+            </div>
+
+        <?php endif; ?>
     </div>
 
-    <div class="card-body">
+    <script>
+        function showError(){
+            const toast = document.getElementById("toast");
+            toast.innerText = "Vous ne pouvez pas modifier cette annonce, elle n’est pas la vôtre.";
+            toast.style.display = "block";
 
-        <div class="d-flex justify-content-between mb-2">
-            <span class="badge bg-dark text-white">
-                <?php echo ucfirst($annonce['type_transaction']); ?>
-            </span>
-            <span class="fw-bold"><?php echo $annonce['prix_label']; ?></span>
-        </div>
+            setTimeout(() => {
+                toast.style.display = "none";
+            }, 3000);
+        }
 
-        <h3><?php echo $annonce['titre']; ?></h3>
-        <p><?php echo $annonce['description']; ?></p>
-
-        <?php if($annonce['matiere']): ?>
-            <p><strong>Matière :</strong> <?php echo $annonce['matiere']; ?></p>
-        <?php endif; ?>
-        <?php if($annonce['niveau']): ?>
-            <p><strong>Niveau :</strong> <?php echo $annonce['niveau']; ?></p>
-        <?php endif; ?>
-        <?php if($annonce['etat']): ?>
-            <p><strong>État :</strong> <?php echo $annonce['etat']; ?></p>
-        <?php endif; ?>
-
-        <p><strong>Par :</strong> <?php echo $annonce['vendeur'] ?? ''; ?></p>
-
-        <div class="d-flex gap-2">
-
-            <!-- MODIFIER (LOGIQUE AJOUTÉE) -->
-            <?php if($currentUserId && isset($annonce['id_users']) && $currentUserId == $annonce['id_users']): ?>
-                <a href="edit.php?id=<?php echo $annonce['id_annonce']; ?>" class="btn btn-sm btn-warning">
-                    Modifier
-                </a>
-            <?php else: ?>
-                <button class="btn btn-sm btn-warning" onclick="showError()">
-                    Modifier
-                </button>
-            <?php endif; ?>
-
-            <span class="favoris-badge" id="favoris-<?php echo $annonce['id_annonce']; ?>">
-                Favoris <span class="heart"></span>
-            </span>
-
-            <a href="index.php" class="btn btn-sm btn-secondary">Retour aux annonces</a>
-        </div>
-    </div>
-</div>
-
-<?php endif; ?>
-
-</div>
-
-<script>
-function showError(){
-    const toast = document.getElementById("toast");
-    toast.innerText = "Vous ne pouvez pas modifier cette annonce, elle n’est pas la vôtre.";
-    toast.style.display = "block";
-
-    setTimeout(() => {
-        toast.style.display = "none";
-    }, 3000);
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    const fav = document.getElementById('favoris-<?php echo $annonce['id_annonce'] ?? 0; ?>');
-    if(fav){
-        const heart = fav.querySelector('.heart');
-        fav.addEventListener('click', () => {
-            heart.classList.toggle('active');
+        document.addEventListener('DOMContentLoaded', () => {
+            const fav = document.getElementById('favoris-<?php echo $annonce['id_annonce'] ?? 0; ?>');
+            if(fav){
+                const heart = fav.querySelector('.heart');
+                fav.addEventListener('click', () => {
+                    heart.classList.toggle('active');
+                });
+            }
         });
-    }
-});
-</script>
+    </script>
 
 </body>
 </html>

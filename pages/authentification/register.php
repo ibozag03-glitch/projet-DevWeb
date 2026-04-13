@@ -29,8 +29,17 @@ if(isset($_POST["email"])){
         mysqli_query($dataBaseConnection, $sql_insertionBDD);
 
         $_SESSION['login'] = TRUE;
+<<<<<<< HEAD
 
         header("location: http://localhost/projet-DevWeb/index.php");
+=======
+        $_SESSION["nom"] = $user["nom"];
+        $_SESSION["prenom"] = $user["prenom"];
+        $_SESSION["email"] = $user["email"];
+        $_SESSION["adresse"] = $user["adresse"];
+
+        header("location: http://192.168.1.190/projet-DevWeb/index.php");
+>>>>>>> 7a1965a03b34ac241c7fb95720cdde138f023f82
     }
 
 }
@@ -46,12 +55,20 @@ if(isset($_POST["email"])){
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<<<<<<< HEAD
     <link rel="stylesheet" href="http://localhost/projet-DevWeb/assets/css/style.css">
+=======
+    <link rel="stylesheet" href="http://192.168.1.190/projet-DevWeb/assets/css/style.css">
+>>>>>>> 7a1965a03b34ac241c7fb95720cdde138f023f82
     <title>Register</title>
 </head>
 <body class="body bg-secondary" id="bodyRegister">
     <form action="register.php" method="POST" class="divRegister shadow-lg p-5 mb-5 border rounded-4 row g-3">
+<<<<<<< HEAD
         <a class="btn col-3" href="http://localhost/projet-DevWeb/index.php"><i class="fa-regular fa-circle-left"></i> Retour</a>
+=======
+        <a class="btn col-3" href="http://192.168.1.190/projet-DevWeb/index.php"><i class="fa-regular fa-circle-left"></i> Retour</a>
+>>>>>>> 7a1965a03b34ac241c7fb95720cdde138f023f82
         <h1 class="text-center">Créer un compte</h1>
         <div class="nomPrenom">
             <div id="nom">
@@ -85,7 +102,11 @@ if(isset($_POST["email"])){
         </div>
         <button type="submit" class="btn btn-outline-success col-6 m-auto d-grid">Enregistrer</button>
         <div class="Account">
+<<<<<<< HEAD
             <p>Vous avez un compte ? <a href="http://localhost/projet-DevWeb/pages/authentification/login.php">Se connecter</a></p>
+=======
+            <p>Vous avez un compte ? <a href="http://192.168.1.190/projet-DevWeb/pages/authentification/login.php">Se connecter</a></p>
+>>>>>>> 7a1965a03b34ac241c7fb95720cdde138f023f82
         </div>
     </form>
 </body>

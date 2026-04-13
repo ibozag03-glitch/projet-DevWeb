@@ -208,7 +208,11 @@ $annonces = $allAnnonces;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<<<<<<< HEAD
     <link rel="stylesheet" href="http://localhost/projet-DevWeb/assets/css/style.css">
+=======
+    <link rel="stylesheet" href="http://192.168.1.190/projet-DevWeb/assets/css/style.css">
+>>>>>>> 7a1965a03b34ac241c7fb95720cdde138f023f82
     <title>Page d'acceuil</title>
 </head>
 <body class="bodyIndex">
@@ -251,8 +255,13 @@ $annonces = $allAnnonces;
                     <h1 class="display-4">Bienvenue sur FindIt</h1>
                     <p class="lead">Publiez, découvrez et échangez des annonces facilement</p>
                     <div>
+<<<<<<< HEAD
                         <a class="btn btn-success" href="http://localhost/projet-DevWeb/pages/authentification/register.php">Inscription</a>
                         <a class="btn btn-outline-primary" href="http://localhost/projet-DevWeb/pages/authentification/login.php">Connexion</a>
+=======
+                        <a class="btn btn-success" href="http://192.168.1.190/projet-DevWeb/pages/authentification/register.php">Inscription</a>
+                        <a class="btn btn-outline-primary" href="http://192.168.1.190/projet-DevWeb/pages/authentification/login.php">Connexion</a>
+>>>>>>> 7a1965a03b34ac241c7fb95720cdde138f023f82
                     </div>
                 </div>
             </section>
@@ -261,7 +270,11 @@ $annonces = $allAnnonces;
         <?php if(isset($_SESSION["login"])): ?>
             <section class="d-grid">
                 <div class="border border-dark overflow-hidden text-center" style="width:10%; height:auto;">
+<<<<<<< HEAD
                     <img src="http://localhost/projet-DevWeb/assets/images/logo.png" alt="Logo" title="Logo FindIt" style="width:100%;">
+=======
+                    <img src="http://192.168.1.190/projet-DevWeb/assets/images/logo.png" alt="Logo" title="Logo FindIt" style="width:100%;">
+>>>>>>> 7a1965a03b34ac241c7fb95720cdde138f023f82
                 </div>
             </section>
         <?php endif; ?>
@@ -338,7 +351,11 @@ $annonces = $allAnnonces;
                             <button class="btn btn-sm btn-outline-primary">
                                 <?php echo $a['contact_label'] ?? 'Contacter'; ?>
                             </button>
+<<<<<<< HEAD
                             <a href="http://localhost/projet-DevWeb/pages/annonces/view.php?id=<?php echo $a['id_annonce']; ?>" class="btn btn-sm btn-outline-dark">Voir</a>
+=======
+                            <a href="http://192.168.1.190/projet-DevWeb/pages/annonces/view.php?id=<?php echo $a['id_annonce']; ?>" class="btn btn-sm btn-outline-dark">Voir</a>
+>>>>>>> 7a1965a03b34ac241c7fb95720cdde138f023f82
                         </div>
                     </div>
                 </div>
@@ -365,7 +382,11 @@ $annonces = $allAnnonces;
                     <a class="btn btn-outline-dark text-start mb-2" href="#">Découvrir nos services</a>
                 </div>
                 <div class="">
+<<<<<<< HEAD
                     <img class="col-5 card mx-auto shadow rounded"  src="http://localhost/projet-DevWeb/assets/images/FindIt.-logo.png">
+=======
+                    <img class="col-5 card mx-auto shadow rounded"  src="http://192.168.1.190/projet-DevWeb/assets/images/FindIt.-logo.png">
+>>>>>>> 7a1965a03b34ac241c7fb95720cdde138f023f82
                 </div>
             </div> 
         </section>
@@ -391,4 +412,8 @@ $annonces = $allAnnonces;
         <?php include 'includes/footer.php'; ?>
     </footer>
 </body>
+<<<<<<< HEAD
 </html>
+=======
+</html>
+>>>>>>> 7a1965a03b34ac241c7fb95720cdde138f023f82

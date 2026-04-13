@@ -1,36 +1,19 @@
-
-
-
-
-<?php
-
-
-// MODE TEST (à enlever après)
-//if(!isset($_SESSION['id_users'])){
- //   $_SESSION['id_users'] = 1; // faux utilisateur pour test
-//}
-
-// SESSION UTILISATEUR
-
-session_start();
-
-// Connexion base de données
+<?php session_start();
 require_once '../../config/dataBase.php';
 
+// Vérification de l'identifiant de l'annonce
 
-/* VERIFICATION ID ANNONCE */
-
-// Vérifie si un ID est présent dans l'URL
+// Vérifie si l'id_annonce est présent dans l'URL
 if(!isset($_GET['id'])){
     header("Location: ../../pages/annonces/index.php");
     exit;
 }
 
-// Sécurisation ID (anti injection)
+// Sécurisation de l'id_annonce trouver (anti injection)
 $id_annonce = intval($_GET['id']);
 
 
-/* RECUPERATION ANNONCE */
+// récupération de l'annonce
 
 // On récupère l'annonce depuis la base
 $sql = mysqli_prepare($dataBaseConnection,"SELECT * FROM annonce WHERE id_annonce = ?");
@@ -40,16 +23,14 @@ $result = mysqli_stmt_get_result($sql);
 
 $annonce = mysqli_fetch_assoc($result);
 
-
-/* SI ANNONCE INEXISTANTE */
-
+// Si annonce inexistante
 if(!$annonce){
     echo "Annonce introuvable.";
     exit;
 }
 
 
-/* VERIFICATION UTILISATEUR CONNECTE */
+// Véification de la presence de l'utlisateur propriétaire de l'annonce
 
 if(!isset($_SESSION['id_users'])){
     echo "<div style='padding:20px;color:red;font-weight:bold;'>
@@ -77,10 +58,9 @@ if((int)$annonce['id_users'] !== (int)$_SESSION['id_users']){
 }
 
 
-/* LOGIQUE D'AFFICHAGE FORMULAIRE */
+// Logique d'affichage des annonces - Début
 
-// Ces variables servent à afficher dynamiquement les champs
-
+// Ces variables servent à afficher les champs d'informations del'annonces
 $showPrix = false;
 $showEtat = false;
 $showMatiere = false;
@@ -88,7 +68,7 @@ $showNiveau = false;
 
 $type = $annonce['type_transaction'] ?? '';
 
-// Logique d'affichage selon type
+// Logique d'affichage selon type de transaction
 if($type === 'vente'){
     $showPrix = true;
     $showEtat = true;
@@ -105,14 +85,13 @@ if($type === 'demande'){
     $showPrix = true;
 }
 
+// Logique d'affichage des annonces - Fin
 
-/* UPDATE ANNONCE */
-
+//Modification de l'annonce - Début
 if(isset($_POST['update'])){
 
 
     // RECUPERATION DONNEES FORM
-
     $titre = $_POST['titre'] ?? '';
     $description = $_POST['description'] ?? '';
     $prix = $_POST['prix'] ?? 0;
@@ -155,14 +134,13 @@ if(isset($_POST['update'])){
 
     /* UPDATE sécurisé avec prepared statement */
 
-    $sqlUpdate = mysqli_prepare($dataBaseConnection,"
-        UPDATE annonce 
+    $sqlUpdateAnnonce = mysqli_prepare($dataBaseConnection,"UPDATE annonce 
         SET titre=?, description=?, prix=?, categorie=?, type_transaction=?, etat=?, matiere=?, niveau=?, image=?
         WHERE id_annonce=?
     ");
 
     mysqli_stmt_bind_param(
-        $sqlUpdate,
+        $sqlUpdateAnnonce,
         "ssdssssssi",
         $titre,
         $description,
@@ -176,145 +154,141 @@ if(isset($_POST['update'])){
         $id_annonce
     );
 
-    mysqli_stmt_execute($sqlUpdate);
+    mysqli_stmt_execute($sqlUpdateAnnonce);
 
     // Redirection après modification
     header("Location: ../../pages/annonces/index.php");
     exit;
 }
+//Modification de l'annonce - Fin
 
-
-/* DELETE ANNONCE */
-
+// Suppression annonces - Début
 if(isset($_POST['delete'])){
 
-    $sqlDelete = mysqli_prepare($dataBaseConnection,"DELETE FROM annonce WHERE id_annonce = ?");
-    mysqli_stmt_bind_param($sqlDelete,"i",$id_annonce);
-    mysqli_stmt_execute($sqlDelete);
+    $sqlDeleteAnnonce = mysqli_prepare($dataBaseConnection,"DELETE FROM annonce WHERE id_annonce = ?");
+    mysqli_stmt_bind_param($sqlDeleteAnnonce,"i",$id_annonce);
+    mysqli_stmt_execute($sqlDeleteAnnonce);
 
     header("Location: ../../pages/annonces/index.php");
     exit;
 }
+// Suppression annonce - Fin
 ?>
 
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-<meta charset="UTF-8">
-<title>Modifier annonce</title>
-
-<?php include '../../includes/header.php'; ?>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <head>
+    <meta charset="UTF-8">
+    <title>Modifier annonce</title>
+    <?php include '../../includes/header.php'; ?>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body class="bg-light">
+    <div class="container py-5">
+        <h2 class="mb-4">✏️ Modifier l'annonce</h2>
 
-<div class="container py-5">
+        <!-- Formulaire de modification des annonces -->
+        <form method="post" enctype="multipart/form-data">
 
-<h2 class="mb-4">✏️ Modifier l'annonce</h2>
+            <!-- Titre de l'annonce -->
+            <div class="mb-3">
+                <label>Titre</label>
+                <input type="text" name="titre" class="form-control"
+                    value="<?= htmlspecialchars($annonce['titre']) ?>" required>
+            </div>
 
-<form method="post" enctype="multipart/form-data">
+            <!-- Description de l'annonces -->
+            <div class="mb-3">
+                <label>Description</label>
+                <textarea name="description" class="form-control" required><?= htmlspecialchars($annonce['description']) ?></textarea>
+            </div>
 
-    <!-- TITRE -->
-    <div class="mb-3">
-        <label>Titre</label>
-        <input type="text" name="titre" class="form-control"
-               value="<?= htmlspecialchars($annonce['titre']) ?>" required>
+            <!-- Prix de l'annonce -->
+            <?php if($showPrix): ?>
+            <div class="mb-3">
+                <label>Prix (€)</label>
+                <input type="number" name="prix" class="form-control"
+                    value="<?= htmlspecialchars($annonce['prix']) ?>">
+            </div>
+            <?php endif; ?>
+
+            <!-- Categorie de l'annonce -->
+            <div class="mb-3">
+                <label>Catégorie</label>
+                <select name="categorie" class="form-select">
+                    <option value="materiel" <?= $annonce['categorie']=='materiel'?'selected':'' ?>>Matériel</option>
+                    <option value="service" <?= $annonce['categorie']=='service'?'selected':'' ?>>Service</option>
+                    <option value="coiffure" <?= $annonce['categorie']=='coiffure'?'selected':'' ?>>Coiffure</option>
+                    <option value="educatif" <?= $annonce['categorie']=='educatif'?'selected':'' ?>>Éducatif</option>
+                </select>
+            </div>
+
+            <!-- Type de transaction de l'annonce -->
+            <div class="mb-3">
+                <label>Type transaction</label>
+                <select name="type_transaction" class="form-select">
+                    <option value="vente" <?= $annonce['type_transaction']=='vente'?'selected':'' ?>>Vente</option>
+                    <option value="echange" <?= $annonce['type_transaction']=='echange'?'selected':'' ?>>Échange</option>
+                    <option value="offre" <?= $annonce['type_transaction']=='offre'?'selected':'' ?>>Offre</option>
+                    <option value="demande" <?= $annonce['type_transaction']=='demande'?'selected':'' ?>>Demande</option>
+                    <option value="don" <?= $annonce['type_transaction']=='don'?'selected':'' ?>>Don</option>
+                </select>
+            </div>
+
+            <!-- Etat du produit -->
+            <?php if($showEtat): ?>
+            <div class="mb-3">
+                <label>État</label>
+                <input type="text" name="etat" class="form-control"
+                    value="<?= htmlspecialchars($annonce['etat']) ?>">
+            </div>
+            <?php endif; ?>
+
+            <!-- Matiere de l'annonce -->
+            <?php if($showMatiere): ?>
+            <div class="mb-3">
+                <label>Matière</label>
+                <input type="text" name="matiere" class="form-control"
+                    value="<?= htmlspecialchars($annonce['matiere']) ?>">
+            </div>
+            <?php endif; ?>
+
+            <!-- Niveau d'étude -->
+            <?php if($showNiveau): ?>
+            <div class="mb-3">
+                <label>Niveau</label>
+                <input type="text" name="niveau" class="form-control"
+                    value="<?= htmlspecialchars($annonce['niveau']) ?>">
+            </div>
+            <?php endif; ?>
+
+            <!-- Image de l'annonce -->
+            <div class="mb-3">
+                <label>Image (optionnel)</label>
+                <input type="file" name="image" class="form-control">
+                <small>Vous pouvez laisser vide pour garder l'image actuelle.</small>
+            </div>
+
+            <!-- Actions sur l'annonce -->
+            <div class="d-flex gap-3 mt-4">
+
+                <button type="submit" name="update" class="btn btn-primary">
+                    💾 Enregistrer
+                </button>
+
+                <button type="submit" name="delete" class="btn btn-danger"
+                        onclick="return confirm('Supprimer ?');">
+                    🗑 Supprimer
+                </button>
+
+                <a href="index.php" class="btn btn-secondary">
+                    Retour
+                </a>
+
+            </div>
+
+        </form>
     </div>
-
-    <!-- DESCRIPTION -->
-    <div class="mb-3">
-        <label>Description</label>
-        <textarea name="description" class="form-control" required><?= htmlspecialchars($annonce['description']) ?></textarea>
-    </div>
-
-    <!-- PRIX -->
-    <?php if($showPrix): ?>
-    <div class="mb-3">
-        <label>Prix (€)</label>
-        <input type="number" name="prix" class="form-control"
-               value="<?= htmlspecialchars($annonce['prix']) ?>">
-    </div>
-    <?php endif; ?>
-
-    <!-- CATEGORIE -->
-    <div class="mb-3">
-        <label>Catégorie</label>
-        <select name="categorie" class="form-select">
-            <option value="materiel" <?= $annonce['categorie']=='materiel'?'selected':'' ?>>Matériel</option>
-            <option value="service" <?= $annonce['categorie']=='service'?'selected':'' ?>>Service</option>
-            <option value="coiffure" <?= $annonce['categorie']=='coiffure'?'selected':'' ?>>Coiffure</option>
-            <option value="educatif" <?= $annonce['categorie']=='educatif'?'selected':'' ?>>Éducatif</option>
-        </select>
-    </div>
-
-    <!-- TYPE TRANSACTION -->
-    <div class="mb-3">
-        <label>Type transaction</label>
-        <select name="type_transaction" class="form-select">
-            <option value="vente" <?= $annonce['type_transaction']=='vente'?'selected':'' ?>>Vente</option>
-            <option value="echange" <?= $annonce['type_transaction']=='echange'?'selected':'' ?>>Échange</option>
-            <option value="offre" <?= $annonce['type_transaction']=='offre'?'selected':'' ?>>Offre</option>
-            <option value="demande" <?= $annonce['type_transaction']=='demande'?'selected':'' ?>>Demande</option>
-            <option value="don" <?= $annonce['type_transaction']=='don'?'selected':'' ?>>Don</option>
-        </select>
-    </div>
-
-    <!-- ETAT -->
-    <?php if($showEtat): ?>
-    <div class="mb-3">
-        <label>État</label>
-        <input type="text" name="etat" class="form-control"
-               value="<?= htmlspecialchars($annonce['etat']) ?>">
-    </div>
-    <?php endif; ?>
-
-    <!-- MATIERE -->
-    <?php if($showMatiere): ?>
-    <div class="mb-3">
-        <label>Matière</label>
-        <input type="text" name="matiere" class="form-control"
-               value="<?= htmlspecialchars($annonce['matiere']) ?>">
-    </div>
-    <?php endif; ?>
-
-    <!-- NIVEAU -->
-    <?php if($showNiveau): ?>
-    <div class="mb-3">
-        <label>Niveau</label>
-        <input type="text" name="niveau" class="form-control"
-               value="<?= htmlspecialchars($annonce['niveau']) ?>">
-    </div>
-    <?php endif; ?>
-
-    <!-- IMAGE -->
-    <div class="mb-3">
-        <label>Image (optionnel)</label>
-        <input type="file" name="image" class="form-control">
-        <small>Vous pouvez laisser vide pour garder l'image actuelle.</small>
-    </div>
-
-    <!-- ACTIONS -->
-    <div class="d-flex gap-3 mt-4">
-
-        <button type="submit" name="update" class="btn btn-primary">
-            💾 Enregistrer
-        </button>
-
-        <button type="submit" name="delete" class="btn btn-danger"
-                onclick="return confirm('Supprimer ?');">
-            🗑 Supprimer
-        </button>
-
-        <a href="index.php" class="btn btn-secondary">
-            Retour
-        </a>
-
-    </div>
-
-</form>
-
-</div>
 </body>
 </html>

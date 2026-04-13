@@ -2,7 +2,10 @@
 session_start();
 require_once '../../config/dataBase.php';
 
-// 🔥 Récupération des annonces depuis la BDD
+//  UTILISATEUR CONNECTÉ
+$currentUserId = $_SESSION['id_users'] ?? null;
+
+//  Récupération des annonces depuis la BDD
 $sqlRecuperationAnnonce = "SELECT * FROM annonce ORDER BY date_creation DESC";
 $resultRecuperationAnnonce = mysqli_query($dataBaseConnection,$sqlRecuperationAnnonce);
 
@@ -13,7 +16,7 @@ if($resultRecuperationAnnonce && mysqli_num_rows($resultRecuperationAnnonce) > 0
     }
 }
 
-// 🔥 Adapter format BDD → front
+//  Adapter format BDD → front
 $dbFormatted = array_map(function($a){
     return [
         'id_annonce' => intval($a['id_annonce']),
@@ -28,11 +31,12 @@ $dbFormatted = array_map(function($a){
         'matiere' => $a['matiere'] ?? null,
         'niveau' => $a['niveau'] ?? null,
         'contact_label' => $a['contact_label'] ?? 'Contacter',
-        'prix_label' => $a['prix'] ? $a['prix'].' €' : 'Gratuit'
+        'prix_label' => $a['prix'] ? $a['prix'].' €' : 'Gratuit',
+        'id_users' => $a['id_users'] ?? null
     ];
 }, $dbAnnonces);
 
-// 🔥 Mock annonces originales (à conserver)
+// Mock annonces originales 
 $mockAnnonces = [
     [
         'id_annonce' => 1,
@@ -45,7 +49,8 @@ $mockAnnonces = [
         'etat' => 'Très bon état',
         'vendeur' => 'Kevin R',
         'contact_label' => 'Contacter',
-        'prix_label' => '500 €'
+        'prix_label' => '460 €',
+        'id_users' => 1
     ],
     [
         'id_annonce' => 2,
@@ -58,7 +63,8 @@ $mockAnnonces = [
         'etat' => 'Bon état',
         'vendeur' => 'Nathan P',
         'contact_label' => 'Contacter',
-        'prix_label' => 'Échange'
+        'prix_label' => 'Échange',
+        'id_users' => 2
     ],
     [
         'id_annonce' => 3,
@@ -71,7 +77,8 @@ $mockAnnonces = [
         'etat' => 'Excellent',
         'vendeur' => 'Julie B',
         'contact_label' => 'Contacter',
-        'prix_label' => '120 €'
+        'prix_label' => '120 €',
+        'id_users' => 3
     ],
     [
         'id_annonce' => 4,
@@ -85,7 +92,8 @@ $mockAnnonces = [
         'matiere' => 'Langue',
         'niveau' => 'Tous niveaux',
         'contact_label' => 'Contacter',
-        'prix_label' => '20 €/h'
+        'prix_label' => '20 €/h',
+        'id_users' => 4
     ],
     [
         'id_annonce' => 5,
@@ -99,7 +107,8 @@ $mockAnnonces = [
         'matiere' => 'Physique',
         'niveau' => 'L3',
         'contact_label' => 'Contacter',
-        'prix_label' => 'Négociable'
+        'prix_label' => 'Négociable',
+        'id_users' => 5
     ],
     [
         'id_annonce' => 6,
@@ -109,8 +118,10 @@ $mockAnnonces = [
         'categorie' => 'service,educatif',
         'image' => '../../assets/images/calculatrice.jpg',
         'type_transaction' => 'don',
-        'contact_label' => 'Je suis intéressé',
-        'prix_label' => 'Gratuit'
+        'vendeur' => 'Dominique R.',
+        'contact_label' => 'contacter',
+        'prix_label' => 'Gratuit',
+        'id_users' => 6
     ],
     [
         'id_annonce' => 7,
@@ -120,8 +131,10 @@ $mockAnnonces = [
         'categorie' => 'service,educatif',
         'image' => '../../assets/images/notes_droit.jpg',
         'type_transaction' => 'don',
-        'contact_label' => 'Je suis intéressé',
-        'prix_label' => 'Gratuit'
+        'vendeur' => 'Yann C.',
+        'contact_label' => 'contacter',
+        'prix_label' => 'Gratuit',
+        'id_users' => 7
     ],
     [
         'id_annonce' => 8,
@@ -131,8 +144,10 @@ $mockAnnonces = [
         'categorie' => 'service,educatif',
         'image' => '../../assets/images/livre_eco.jpg',
         'type_transaction' => 'don',
-        'contact_label' => 'Je suis intéressé',
-        'prix_label' => 'Gratuit'
+        'vendeur' => 'Ismael G.',
+        'contact_label' => 'contacter',
+        'prix_label' => 'Gratuit',
+        'id_users' => 8
     ],
     [
         'id_annonce' => 9,
@@ -140,11 +155,12 @@ $mockAnnonces = [
         'description' => 'Je fais des box, braids, twist et cornrows.',
         'prix' => 40,
         'categorie' => 'service,coiffure',
-        'image' => '../../assets/images/tresse.jpg',
+        'image' => '../../assets/images/braid.jpg',
         'type_transaction' => 'offre',
         'vendeur' => 'Aminata S',
         'contact_label' => 'Contacter',
-        'prix_label' => 'À partir de 40 €'
+        'prix_label' => 'À partir de 40 €',
+        'id_users' => 9
     ],
     [
         'id_annonce' => 10,
@@ -156,7 +172,8 @@ $mockAnnonces = [
         'type_transaction' => 'demande',
         'vendeur' => 'Yasmine B',
         'contact_label' => 'Contacter',
-        'prix_label' => 'Budget 50 €'
+        'prix_label' => 'Budget 50 €',
+        'id_users' => 10
     ],
     [
         'id_annonce' => 11,
@@ -168,32 +185,23 @@ $mockAnnonces = [
         'type_transaction' => 'offre',
         'vendeur' => 'Ilia M',
         'contact_label' => 'Contacter',
-        'prix_label' => '25 € à 60 €'
+        'prix_label' => '25 € à 60 €',
+        'id_users' => 11
     ]
 ];
 
-// 🔥 Fusion BDD + mocks
+//  Fusion BDD + mocks
 $allAnnonces = array_merge($dbFormatted, $mockAnnonces);
 
-// 🔥 Indexer toutes les annonces par ID
+//  Index par ID
 $annoncesById = [];
 foreach($allAnnonces as $a){
     $annoncesById[$a['id_annonce']] = $a;
 }
 
-// 🔥 Récupérer l'annonce via ?id=
-$id = isset($_GET['id']) ? $_GET['id'] : 0;
+//  récupération annonce
+$id = $_GET['id'] ?? 0;
 $annonce = $annoncesById[$id] ?? null;
-
-// 🔥 FIX : corriger les annonces non trouvées (string/int mismatch)
-if(!$annonce && isset($_GET['id'])){
-    foreach($allAnnonces as $a){
-        if(strval($a['id_annonce']) === strval($_GET['id'])){
-            $annonce = $a;
-            break;
-        }
-    }
-}
 ?>
 
 <!DOCTYPE html>
@@ -202,83 +210,141 @@ if(!$annonce && isset($_GET['id'])){
 <meta charset="UTF-8">
 <?php include '../../includes/header.php'; ?>
 <title>Voir l'annonce</title>
+
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
 <style>
-.favoris-badge { display:inline-flex; align-items:center; cursor:pointer; padding:0.3em 0.6em; border-radius:12px; background:#f0f0f0; gap:0.5em; font-size:0.9rem; }
-.favoris-badge .heart { width:20px; height:20px; display:inline-block; background:url('data:image/svg+xml;utf8,<svg fill="none" stroke="%23ccc" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C12 21 1 12.5 5 6C7 3 12 5 12 5C12 5 17-1 19 6C23 12.5 12 21 12 21Z"/></svg>') no-repeat center; background-size:contain; }
-.favoris-badge .heart.active { background:url('data:image/svg+xml;utf8,<svg fill="%23FF0000" stroke="%23FF0000" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C12 21 1 12.5 5 6C7 3 12 5 12 5C12 5 17-1 19 6C23 12.5 12 21 12 21Z"/></svg>') no-repeat center; background-size:contain; }
+.favoris-badge {
+    display:inline-flex;
+    align-items:center;
+    cursor:pointer;
+    padding:0.3em 0.6em;
+    border-radius:12px;
+    background:#f0f0f0;
+    gap:0.5em;
+    font-size:0.9rem;
+}
+.favoris-badge .heart {
+    width:20px;
+    height:20px;
+    display:inline-block;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23999' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C12 21 1 12.5 5 6C7 3 12 5 12 5C12 5 17-1 19 6C23 12.5 12 21 12 21Z'/%3E%3C/svg%3E") no-repeat center;
+    background-size:contain;
+}
+.favoris-badge .heart.active {
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ff0000' stroke='%23ff0000' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C12 21 1 12.5 5 6C7 3 12 5 12 5C12 5 17-1 19 6C23 12.5 12 21 12 21Z'/%3E%3C/svg%3E") no-repeat center;
+    background-size:contain;
+}
+
+#toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #dc3545;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    display: none;
+    z-index: 9999;
+}
 </style>
 </head>
+
 <body class="bg-light">
+
+<div id="toast"></div>
+
 <div class="container py-5">
 
 <?php if(!$annonce): ?>
     <div class="alert alert-warning">Annonce non trouvée.</div>
 <?php else: ?>
-    <div class="card shadow-sm">
-        <img src="<?php echo $annonce['image']; ?>" class="card-img-top" style="height:300px; object-fit:cover;">
-        <div class="card-body">
-            <div class="d-flex justify-content-between mb-2">
-                <?php
-                $typeColor = match($annonce['type_transaction']){
-                    'vente' => 'bg-dark text-white',
-                    'echange' => 'bg-danger text-white',
-                    'offre' => 'bg-primary text-white',
-                    'demande' => 'bg-warning text-dark',
-                    'don' => 'bg-success text-white',
-                    default => 'bg-light text-dark',
-                };
-                $typeLabel = ucfirst($annonce['type_transaction']);
-                ?>
-                <span class="badge <?php echo $typeColor; ?>"><?php echo $typeLabel; ?></span>
-                <span class="fw-bold"><?php echo $annonce['prix_label']; ?></span>
-            </div>
 
-            <h3><?php echo $annonce['titre']; ?></h3>
-            <p><?php echo $annonce['description']; ?></p>
+<div class="card shadow-sm">
 
-            <?php if($annonce['matiere']): ?>
-                <p><strong>Matière :</strong> <?php echo $annonce['matiere']; ?></p>
+    <div style="position:relative; height:300px; overflow:hidden;">
+
+    <!-- IMAGE DE FOND FLOUTÉE -->
+    <img src="<?php echo $annonce['image']; ?>"
+         style="position:absolute; width:100%; height:100%; object-fit:cover; filter:blur(20px) scale(1.2);">
+
+    <!-- IMAGE PRINCIPALE -->
+    <img src="<?php echo $annonce['image']; ?>"
+         style="position:relative; height:100%; width:100%; object-fit:contain; z-index:2;">
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between mb-2">
+            <span class="badge bg-dark text-white">
+                <?php echo ucfirst($annonce['type_transaction']); ?>
+            </span>
+            <span class="fw-bold"><?php echo $annonce['prix_label']; ?></span>
+        </div>
+
+        <h3><?php echo $annonce['titre']; ?></h3>
+        <p><?php echo $annonce['description']; ?></p>
+
+        <?php if($annonce['matiere']): ?>
+            <p><strong>Matière :</strong> <?php echo $annonce['matiere']; ?></p>
+        <?php endif; ?>
+        <?php if($annonce['niveau']): ?>
+            <p><strong>Niveau :</strong> <?php echo $annonce['niveau']; ?></p>
+        <?php endif; ?>
+        <?php if($annonce['etat']): ?>
+            <p><strong>État :</strong> <?php echo $annonce['etat']; ?></p>
+        <?php endif; ?>
+
+        <p><strong>Par :</strong> <?php echo $annonce['vendeur'] ?? ''; ?></p>
+
+        <div class="d-flex gap-2">
+
+            <!-- MODIFIER (LOGIQUE AJOUTÉE) -->
+            <?php if($currentUserId && isset($annonce['id_users']) && $currentUserId == $annonce['id_users']): ?>
+                <a href="edit.php?id=<?php echo $annonce['id_annonce']; ?>" class="btn btn-sm btn-warning">
+                    Modifier
+                </a>
+            <?php else: ?>
+                <button class="btn btn-sm btn-warning" onclick="showError()">
+                    Modifier
+                </button>
             <?php endif; ?>
-            <?php if($annonce['niveau']): ?>
-                <p><strong>Niveau :</strong> <?php echo $annonce['niveau']; ?></p>
-            <?php endif; ?>
-            <?php if($annonce['etat']): ?>
-                <p><strong>État :</strong> <?php echo $annonce['etat']; ?></p>
-            <?php endif; ?>
-            <p><strong>Par :</strong> <?php echo $annonce['vendeur']; ?></p>
 
-            <div class="mb-3">
-                <?php foreach(explode(',', $annonce['categorie']) as $cat): ?>
-                    <span class="badge bg-light text-dark border"><?php echo ucfirst($cat); ?></span>
-                <?php endforeach; ?>
-            </div>
+            <span class="favoris-badge" id="favoris-<?php echo $annonce['id_annonce']; ?>">
+                Favoris <span class="heart"></span>
+            </span>
 
-            <div class="d-flex gap-2">
-                <a href="edit.php?id=<?php echo $annonce['id_annonce']; ?>" class="btn btn-sm btn-warning">Modifier</a>
-                <span class="favoris-badge" id="favoris-<?php echo $annonce['id_annonce']; ?>">
-                    Favoris
-                    <span class="heart"></span>
-                </span>
-                <a href="index.php" class="btn btn-sm btn-secondary">Retour aux annonces</a>
-            </div>
+            <a href="index.php" class="btn btn-sm btn-secondary">Retour aux annonces</a>
         </div>
     </div>
+</div>
+
 <?php endif; ?>
 
 </div>
 
 <script>
+function showError(){
+    const toast = document.getElementById("toast");
+    toast.innerText = "Vous ne pouvez pas modifier cette annonce, elle n’est pas la vôtre.";
+    toast.style.display = "block";
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    }, 3000);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-    const fav = document.getElementById('favoris-<?php echo $annonce['id_annonce']; ?>');
+    const fav = document.getElementById('favoris-<?php echo $annonce['id_annonce'] ?? 0; ?>');
     if(fav){
         const heart = fav.querySelector('.heart');
         fav.addEventListener('click', () => {
             heart.classList.toggle('active');
-            console.log('Annonce ajoutée aux favoris : <?php echo $annonce['id_annonce']; ?>');
         });
     }
 });
 </script>
+
 </body>
 </html>

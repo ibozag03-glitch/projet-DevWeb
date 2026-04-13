@@ -275,7 +275,7 @@ $annonce = $annoncesById[$id] ?? null;
                 </div>
             </nav>
     <?php endif; ?>
-    <?php  if(isset($_SESSION["login"])){ include 'includes/header.php';} ?>
+    <?php  if(isset($_SESSION["login"])){ include '../../includes/header.php';} ?>
 
     <div id="toast"></div>
     <div class="container py-5">

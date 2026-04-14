@@ -146,7 +146,7 @@ if(isset($_SESSION["login"])):
                     <div class="list-group">
                         <button type="button" class="list-group-item list-group-item-action">Modifier mots de passe</button>
                         <button type="button" class="list-group-item list-group-item-action">Double authentification</button>
-                        <a href="http://192.168.1.190/projet-DevWeb/logout.php" class="list-group-item list-group-item-action">Déconnexion</a>
+                        <a href="http://localhost/projet-DevWeb/logout.php" class="list-group-item list-group-item-action">Déconnexion</a>
                     </div>
                 </div>
             </div>

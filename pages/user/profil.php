@@ -54,7 +54,7 @@ if(isset($_SESSION["login"])):
                 <div class="d-flex flex-wrap gap-3">
                     <div class="border col-12 col-sm-3 rounded-circle p-0"><img style="width: 100%;" class="rounded-circle shadow" src="../../assets/images/default-avatar-profile-icon.jpg" alt="Photo de Profil"></div>
                     <div class="border-dark flex-grow p-5">
-                        <h1 class=""><?php echo $_SESSION["nom"].' '.$_SESSION["prenom"] ; ?></h1>
+                        <h1 class=""><?php echo $_SESSION["nom"].' '.$_SESSION["prenom"]. ' '; ?></h1>
                         <p class="lead">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
                         <span class="border rounded-2 p-1"><i class="fa-solid fa-envelope"></i> <?php echo $_SESSION["email"] ?></span>
                         <span class="border rounded-2 p-1"><i class="fa-solid fa-location-dot"></i> <?php echo $_SESSION["adresse"] ?></span>

@@ -195,7 +195,7 @@ if($selectedType){
     $annonces = array_filter($allAnnonces, function($a) use ($selectedType){
         if($selectedType === 'materiel'){
             return str_contains($a['categorie'], 'materiel');
-        } elseif($selectedType === 'service'){
+        } elseif($selectedType === 'service'){  
             // Inclut tous les services + coiffure
             return str_contains($a['categorie'], 'service') || str_contains($a['categorie'], 'coiffure');
         }

@@ -1,6 +1,6 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="http://192.168.1.190/projet-DevWeb/assets/css/style.css">
+<link rel="stylesheet" href="http://localhost/projet-DevWeb/assets/css/style.css">
 
 <!-- <?php session_start(); ?> -->
 
@@ -14,19 +14,19 @@
         <div class="collapse navbar-collapse d-flex justify-content-evenly" id="navbarTogglerDemo02">
             <ul class="navbar-nav mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="http://192.168.1.190/projet-DevWeb/index.php">Home</a>
+                    <a class="nav-link active" aria-current="page" href="http://localhost/projet-DevWeb/index.php">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="http://192.168.1.190/projet-DevWeb/pages/annonces/index.php">Annonces</a>
+                    <a class="nav-link" href="http://localhost/projet-DevWeb/pages/annonces/index.php">Annonces</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="http://192.168.1.190/projet-DevWeb/pages/messages/index.php">Messages</a>
+                    <a class="nav-link" href="http://localhost/projet-DevWeb/pages/messages/index.php">Messages</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#">Àpropos</a>
                 </li>
             </ul>
-            <form class="d-flex justify-content-center" method="GET" action="http://192.168.1.190/projet-DevWeb/pages/annonces/index.php">
+            <form class="d-flex justify-content-center" method="GET" action="http://localhost/projet-DevWeb/pages/annonces/index.php">
                 <input type="text" name="search" value="<?php echo htmlspecialchars($_GET['search'] ?? '') ?>" class="form-control rounded" placeholder="Recherche">
                 <button class="btn btn-outline-success" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
             </form>
@@ -35,10 +35,10 @@
                     <i class="fa-solid fa-circle-user"></i> <?php  ?>
                 </button>
                 <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="http://192.168.1.190/projet-DevWeb/pages/user/profil.php">Profil</a></li>
-                    <li><a class="dropdown-item" href="http://192.168.1.190/projet-DevWeb/pages/user/mes-favoris.php">Favoris</a></li>
-                    <li><a class="dropdown-item" href="http://192.168.1.190/projet-DevWeb/pages/user/mes-annonces.php">Mes annonces</a></li>
-                    <li><a class="dropdown-item" href="http://192.168.1.190/projet-DevWeb/logout.php">Déconnexion</a></li>
+                    <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/pages/user/profil.php">Profil</a></li>
+                    <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/pages/user/mes-favoris.php">Favoris</a></li>
+                    <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/pages/user/mes-annonces.php">Mes annonces</a></li>
+                    <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/logout.php">Déconnexion</a></li>
                 </ul>
             </div>
         </div>

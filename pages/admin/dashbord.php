@@ -2,14 +2,23 @@
 
 session_start();
 
-include '../../config/dataBase.php';
+/* Vérifier si connecté */
 
-/* Vérification admin (à activer plus tard) */
+if(!isset($_SESSION['login'])){
 
-// if(!isset($_SESSION['role']) || $_SESSION['role'] != 'admin'){
-//     header("Location: ../index.php");
-//     exit();
-// }
+header("Location: ../../pages/authentification/login.php");
+exit();
+
+}
+
+/* Vérifier si admin */
+
+if($_SESSION['role'] != 'admin'){
+
+echo "⛔ Accès refusé : vous n'êtes pas administrateur.";
+exit();
+
+}
 
 ?>
 
@@ -22,6 +31,10 @@ include '../../config/dataBase.php';
 </head>
 <body class="bg-light">
     <div class="container mt-5">
+        <a href="../authentification/logout.php" 
+   class="btn btn-danger float-end">
+   Déconnexion
+</a>
         <h2 class="text-center mb-4">
         Dashboard Administrateur
         </h2>

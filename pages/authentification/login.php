@@ -5,24 +5,52 @@ session_start();
 $connectionEmail = $_POST["email"];
 $connectionMdp = $_POST["mdp"];
 
-$sqlSearchUser = mysqli_prepare($dataBaseConnection,"SELECT nom, prenom, email, mdp from users where email = ?");
-mysqli_stmt_bind_param($sqlSearchUser,"s",$connectionEmail);
+$sqlSearchUser = mysqli_prepare(
+    $dataBaseConnection,
+    "SELECT nom, prenom, email, mdp, role 
+     FROM users 
+     WHERE email = ?"
+);
+
+mysqli_stmt_bind_param(
+    $sqlSearchUser,
+    "s",
+    $connectionEmail
+);
+
 mysqli_stmt_execute($sqlSearchUser);
+
 $searchUserResult = mysqli_stmt_get_result($sqlSearchUser);
 
-$row = mysqli_fetch_assoc($searchUserResult); var_dump($row);
+$row = mysqli_fetch_assoc($searchUserResult);
 
-if($row && password_verify($connectionMdp, $row["mdp"]) && $connectionEmail == $row["email"]){
-    $_session["nom"] = $row["nom"];
-    $_session["prenom"] = $row["prenom"];
-    $_SESSION['login'] = TRUE;
-    header('location: http://localhost/projet-DevWeb/index.php');
-}elseif($connectionEmail !== $row["email"]){
-    echo"E-mail incorrect !";
+if(
+    $row &&
+    password_verify($connectionMdp, $row["mdp"])
+){
+
+    $_SESSION["nom"] = $row["nom"];
+    $_SESSION["prenom"] = $row["prenom"];
+    $_SESSION["role"] = $row["role"];
+    $_SESSION["login"] = TRUE;
+
+    if($row["role"] == "admin"){
+
+    header("Location: /projet-DevWeb/pages/admin/dashbord.php");
+
 }else{
-    echo"Mot de passe incorrect !";
+
+    header("Location: /projet-DevWeb/index.php");
+
 }
 
+exit();
+
+}else{
+
+    echo "Email ou mot de passe incorrect";
+
+}
 ?>
 
 <!DOCTYPE html>

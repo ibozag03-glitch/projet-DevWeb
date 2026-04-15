@@ -4,3 +4,447 @@ if(include 'assets/css/navBar.php' == TRUE){
 }else{ echo "Not Ok !"; }
 
 
+<<<<<<< HEAD
+/* presentationBox */
+.presentationBox{
+    display:flex;
+    border: 2px solid black;
+}
+
+
+<<<<<<< HEAD
+
+tailwind.config.js
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+
+src.index.css
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+
+// tailwind.config.js
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+postcss.config.js
+
+
+
+import React from 'react'
+
+const register = () => {
+  return (
+    <div className='text-green-600'>register</div>
+  )
+}
+
+export default register
+
+login h1 
+import { Link } from "react-router-dom"
+export default function login() {
+  return (
+    <div className="h-screen  flex items-center justify-center bg-gray-800 text-white text-3xl">
+      <Link to="/" className="absolute top-6 left-6 text-sm bg-white text-black px-4 py-2 rounded">
+        Retour ⬅
+      </Link>
+        Login Page 🔐
+        </div>
+  )
+};
+
+register h1
+import { Link } from "react-router-dom"
+export default function register() {
+    return (
+        <div className="h-screen  flex items-center justify-center bg-green-500 text-white text-4xl">
+            Register Page 📝
+            <Link to="/" className="absolute top-6 left-6 text-sm bg-white text-black px-4 py-2 rounded">
+                Retour ⬅
+            </Link>
+        </div>
+    )
+}
+
+register 2.0
+import { Link } from "react-router-dom";
+
+export default function Register() {
+  return (
+    <div className="h-screen flex items-center justify-center bg-gradient-to-br from-green-700 to-black">
+
+      {/* Bouton retour */}
+      <Link to="/" className="absolute top-6 left-6 text-white bg-white/10 px-4 py-2 rounded-lg backdrop-blur">
+        ← Retour
+      </Link>
+
+      {/* Card */}
+      <div className="bg-white/10 backdrop-blur-lg p-8 rounded-2xl w-80 shadow-lg">
+
+        <h2 className="text-white text-2xl font-bold mb-6 text-center">
+          Inscription
+        </h2>
+
+        {/* Username */}
+        <input
+          type="text"
+          placeholder="Nom d'utilisateur"
+          className="w-full mb-4 px-4 py-3 rounded-lg bg-transparent border border-white/30 text-white placeholder-gray-300 focus:outline-none focus:border-green-400"
+        />
+
+        {/* Email */}
+        <input
+          type="email"
+          placeholder="Email"
+          className="w-full mb-4 px-4 py-3 rounded-lg bg-transparent border border-white/30 text-white placeholder-gray-300 focus:outline-none focus:border-green-400"
+        />
+
+        {/* Password */}
+        <input
+          type="password"
+          placeholder="Mot de passe"
+          className="w-full mb-6 px-4 py-3 rounded-lg bg-transparent border border-white/30 text-white placeholder-gray-300 focus:outline-none focus:border-green-400"
+        />
+
+        {/* Bouton */}
+        <button className="w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-lg font-semibold transition">
+          S'inscrire
+        </button>
+
+      </div>
+    </div>
+  )
+}
+
+espace chat (Chatbox)
+
+import { useState, useRef, useEffect } from "react";
+
+export default function ChatBox({ chat }) {
+
+  const [messages, setMessages] = useState([]);
+  const [input, setInput] = useState("");
+   //permet de récuprérer les mssages depuis MY SQL
+  useEffect(() => {
+    fetch("http://localhost/projet-DevWeb/findit/api/getMessages.php")
+      .then((res) => res.json())
+      .then(data => setMessages(data))
+      .catch(err => console.error(err));
+  }, []);
+  const [typing, setTyping] = useState(false);
+  const [image, setImage] = useState(null);
+
+ 
+
+  const fileRef = useRef();
+
+  const sendMessage = () => {
+    if (!input && !image) return;
+
+    setMessages([
+      ...messages,
+      { text: input, image, fromMe: true }
+    ]);
+
+    setInput("");
+    setImage(null);
+  };
+
+  const handleTyping = (e) => {
+    setInput(e.target.value);
+    setTyping(true);
+    setTimeout(() => setTyping(false), 1000);
+  };
+
+  if (!chat) {
+    return (
+      <div className="h-full flex items-center justify-center text-gray-400">
+        Sélectionne une conversation 💬
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-full flex flex-col bg-[#0b141a]">
+
+      {/* HEADER */}
+      <div className="p-4 bg-[#202c33] border-b border-gray-800">
+        💬 {chat.name}
+      </div>
+
+      {/* MESSAGES */}
+      <div className="flex-1 p-4 overflow-y-auto space-y-3">
+
+        {messages.map((m, i) => (
+          <div
+            key={i}
+            className={`max-w-xs p-3 rounded-xl ${
+              m.fromMe ? "bg-green-600 ml-auto" : "bg-[#202c33]"
+            }`}
+          >
+            {m.text}
+
+            {m.image && (
+              <img
+                src={URL.createObjectURL(m.image)}
+                className="mt-2 rounded-lg"
+              />
+            )}
+          </div>
+        ))}
+
+        {typing && (
+          <p className="text-xs text-gray-400 italic">
+            {chat.name} est en train d’écrire...
+          </p>
+        )}
+
+      </div>
+
+      {/* INPUT BAR */}
+      <div className="flex items-center gap-2 p-3 bg-[#202c33]">
+
+        <input
+          type="file"
+          hidden
+          ref={fileRef}
+          onChange={(e) => setImage(e.target.files[0])}
+        />
+
+        <button
+          onClick={() => fileRef.current.click()}
+          className="text-xl"
+        >
+          📎
+        </button>
+
+        <input
+          value={input}
+          onChange={handleTyping}
+          placeholder="Message..."
+          className="flex-1 bg-[#2a3942] px-4 py-2 rounded-full outline-none"
+        />
+
+        <button
+          onClick={sendMessage}
+          className="bg-green-500 hover:bg-green-600 p-3 rounded-full"
+        >
+          ➤
+        </button>
+
+      </div>
+
+    </div>
+  );
+}
+
+register
+file_get_contents("php:
+
+
+fetch
+
+    // vérification champs
+    if (!nom || !prenom || !email || !password) {
+      setMessage("❌ Veuillez remplir tous les champs");
+      return;
+    }
+
+    try {
+      const res = await fetch("http://localhost/projet-DevWeb/findit/api/register.php", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    nom,
+    prenom,
+    email,
+    password
+  })
+});
+
+const data = await res.json();
+console.log(data);
+      
+      setMessage("✅ " + data.message);
+      if (data.message === "Registration successful") {
+        navigate("/ChatPage");
+      }
+
+    } catch (error) {
+      setMessage("❌ Erreur serveur");
+    }
+  };
+
+
+
+
+
+Chatbox.jsx
+import { useEffect, useState } from "react";
+
+export default function ChatBox({ chat }) {
+
+  const [messages, setMessages] = useState([]);
+  const [input, setInput] = useState("");
+
+  // 🔥 récupérer les messages quand un chat est sélectionné
+  useEffect(() => {
+    if (!chat) return;
+
+    fetch("http://localhost/projet-DevWeb/FindIt/api/getMessages.php")
+      .then(res => res.json())
+      .then(data => setMessages(data))
+      .catch(err => console.error(err));
+  }, [chat]);
+
+  // 🔥 envoyer message
+  const sendMessage = () => {
+    if (!input.trim()) return;
+
+    fetch("http://localhost/projet-DevWeb/FindIt/api/sendMessage.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        user_id: 1, // temporaire
+        message: input
+      })
+    })
+    .then(res => res.json())
+    .then(() => {
+      return fetch("http://localhost/projet-DevWeb/FindIt/api/getMessages.php");
+    })
+    .then(res => res.json())
+    .then(data => {
+      setMessages(data);
+      setInput("");
+    });
+  };
+
+  // 🔥 SI AUCUN CHAT SÉLECTIONNÉ
+  if (!chat) {
+    return (
+      <div className="flex-1 flex items-center justify-center bg-[#0b141a] text-gray-400 text-lg">
+        💬 Aucune conversation sélectionnée
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-full flex flex-col bg-[#0b141a]">
+
+      {/* HEADER */}
+      <div className="p-4 border-b border-gray-800 text-white font-semibold">
+        {chat.name}
+      </div>
+
+      {/* MESSAGES */}
+      <div className="flex-1 overflow-y-auto p-4 space-y-2">
+
+        {messages.length === 0 && (
+          <div className="text-gray-500 text-center mt-10">
+            Aucun message pour cette conversation
+          </div>
+        )}
+
+        {messages.map((msg, index) => (
+          <div
+            key={index}
+            className={`max-w-xs px-4 py-2 rounded-xl text-sm ${
+              msg.id_users == 1
+                ? "bg-green-500 text-white ml-auto"
+                : "bg-gray-700 text-white"
+            }`}
+          >
+            {msg.contenu}
+          </div>
+        ))}
+
+      </div>
+
+      {/* INPUT */}
+      <div className="p-4 flex gap-2 border-t border-gray-800">
+
+        <input
+          type="text"
+          placeholder="Écrire un message..."
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          className="flex-1 px-4 py-2 rounded-full bg-gray-800 text-white outline-none placeholder-gray-400"
+        />
+
+        <button
+          onClick={sendMessage}
+          className="bg-green-500 hover:bg-green-600 px-4 py-2 rounded-full text-white text-xl"
+        >
+          ➤
+        </button>
+
+      </div>
+
+    </div>
+  );
+}
+=======
+>>>>>>> d4b0306c7a1c3f4b3731a8ad455bf0a23959bd93
+=======
+*d.id_discussion,
+    d.titre,
+    d.type_discussion,
+    MAX(m.dat_envoi) AS last_date,
+    (
+        SELECT m2.contenu
+        FROM message m2
+        WHERE m2.id_discussion = d.id_discussion
+        ORDER BY m2.dat_envoi DESC
+        LIMIT 1
+    ) AS last_message
+FROM discussion d
+INNER JOIN discussion_user du ON du.id_discussion = d.id_discussion
+LEFT JOIN message m ON m.id_discussion = d.id_discussion
+WHERE du.id_user = ?
+GROUP BY d.id_discussion, d.titre, d.type_discussion
+ORDER BY last_date DESC
+>>>>>>> d86cdfcff43b0ffbc607f2f5cb7faf32bc00c4ca
+
+
+30 register.jsx
+bg-gradient-to-br

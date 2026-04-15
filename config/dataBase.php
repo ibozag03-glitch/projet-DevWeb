@@ -1,16 +1,16 @@
 <?php
-session_start();
+// session_start();
 
 $host = "localhost";
 $user = "root";
-$password = "root";
+$password = "";
 $dbname = "findit";
 
-$conn = mysqli_connect($host, $user, $password, $dbname);
+$dataBaseConnection = mysqli_connect($host, $user, $password, $dbname);
 
-if (!$conn) {
+if (!$dataBaseConnection) {
     die("Erreur de connexion à la base de données.");
 }
 
-mysqli_set_charset($conn, "utf8mb4");
+mysqli_set_charset($dataBaseConnection, "utf8mb4");
 ?>

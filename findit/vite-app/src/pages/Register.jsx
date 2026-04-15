@@ -27,7 +27,7 @@ export default function Register() {
   console.log(data);
 };
   return (
-    <div className="h-screen flex items-center justify-center bg-gradient-to-br from-green-700 to-black">
+    <div className="h-screen flex items-center justify-center  from-green-700 to-black">
 
       {/* retour */}
       <Link to="/" className="absolute top-6 left-6 text-white bg-white/10 px-4 py-2 rounded-lg backdrop-blur">

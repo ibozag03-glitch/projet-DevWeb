@@ -39,7 +39,7 @@ export default function Login() {
   };
 
   return (
-    <div className="h-screen flex items-center justify-center bg-gradient-to-br from-blue-700 to-black">
+    <div className="h-screen flex items-center justify-center  from-blue-700 to-black">
 
       <Link to="/" className="absolute top-6 left-6 text-white bg-white/10 px-4 py-2 rounded-lg backdrop-blur">
         ← Retour

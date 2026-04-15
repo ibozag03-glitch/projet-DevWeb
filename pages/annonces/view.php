@@ -307,13 +307,13 @@ $annonce = $annoncesById[$id] ?? null;
                     <h3><?php echo $annonce['titre']; ?></h3>
                     <p><?php echo $annonce['description']; ?></p>
 
-                    <?php if($annonce['matiere']): ?>
+                    <?php if(isset($annonce['matiere']) && $annonce['matiere'] !== ''): ?>
                         <p><strong>Matière :</strong> <?php echo $annonce['matiere']; ?></p>
                     <?php endif; ?>
-                    <?php if($annonce['niveau']): ?>
+                    <?php if(isset($annonce['niveau']) && $annonce['niveau'] !== ''): ?>
                         <p><strong>Niveau :</strong> <?php echo $annonce['niveau']; ?></p>
                     <?php endif; ?>
-                    <?php if($annonce['etat']): ?>
+                    <?php if(isset($annonce['etat']) && $annonce['etat'] !== ''): ?>
                         <p><strong>État :</strong> <?php echo $annonce['etat']; ?></p>
                     <?php endif; ?>
 

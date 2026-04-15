@@ -12,7 +12,7 @@ if(isset($_POST["email"])){
     $mdp = $_POST["mdp"];
     $mdp_confirm = $_POST["mdp_confirm"];
     $adresse = $_POST["adresse"];
-    $telephone = $_POST["telephone"];
+    // $telephone = $_POST["telephone"];
     $created_at = time();
 
     if(strlen($mdp)<8){
@@ -27,14 +27,25 @@ if(isset($_POST["email"])){
         $sql_insertionBDD = "INSERT INTO users ( nom, prenom, email, mdp, adresse, role ,created_at) 
         VALUES ( '$nom','$prenom','$email','$mdp_hash','$adresse','user',$created_at )";
         mysqli_query($dataBaseConnection, $sql_insertionBDD);
+        
+        $emailInsere = $_POST["email"];
+        $sqlRecuperationUser = "SELECT * FROM users WHERE email = '$emailInsere'";
+        $resultRecuperationUser = mysqli_query($dataBaseConnection, $sqlRecuperationUser);
 
-        $_SESSION['login'] = TRUE;
-        $_SESSION["nom"] = $user["nom"];
-        $_SESSION["prenom"] = $user["prenom"];
-        $_SESSION["email"] = $user["email"];
-        $_SESSION["adresse"] = $user["adresse"];
+        $user = mysqli_fetch_assoc($resultRecuperationUser);
 
-        header("location: http://localhost/projet-DevWeb/index.php");
+        if($emailInsere === $user["email"] ){
+
+            $_SESSION['login'] = TRUE;
+            $_SESSION["nom"] = $user["nom"];
+            $_SESSION["prenom"] = $user["prenom"];
+            $_SESSION["email"] = $user["email"];
+            $_SESSION["adresse"] = $user["adresse"];
+            $_SESSION["id_users"] = $user["id_users"];
+
+            header("location: http://localhost/projet-DevWeb/index.php");
+        }
+       
     }
 
 }

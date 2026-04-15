@@ -1,6 +1,6 @@
 import { useState } from "react";
 import ChatList from "../components/Chatlist";
-import ChatBox from "../components/Chatbox";
+import Chatbox from "../components/Chatbox";
 import SearchModal from "../components/SearchModal";
 import Navlinks from "../components/Navlinks";
 
@@ -24,7 +24,7 @@ export default function ChatPage() {
 
         {/* RIGHT */}
         <div className="flex-1">
-          <ChatBox chat={selectedChat} />
+          <Chatbox chat={selectedChat} />
         </div>
 
       </div>

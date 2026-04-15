@@ -1,29 +1,29 @@
-<?php
-require "db.php";
-header("Content-Type: application/json");
+<?php 
+include '../../config/dataBase.php';
+session_start();
 
-$data = json_decode(file_get_contents("php://input"), true);
+$connectionEmail = $_POST["email"];
+$connectionMdp = $_POST["mdp"];
 
-$email = $data["email"] ?? "";
-$password = $data["password"] ?? "";
+$sqlSearchUser = mysqli_prepare($dataBaseConnection,"SELECT * from users where email = ?");
+mysqli_stmt_bind_param($sqlSearchUser,"s",$connectionEmail);
+mysqli_stmt_execute($sqlSearchUser);
+$searchUserResult = mysqli_stmt_get_result($sqlSearchUser);
 
-if ($email == "" || $password == "") {
-    echo json_encode(["message" => "Champs manquants"]);
-    exit;
-}
+$row = mysqli_fetch_assoc($searchUserResult); var_dump($row);
 
-$sql = "SELECT * FROM users WHERE email = '$email'";
-$result = $conn->query($sql);
-
-$user = $result->fetch_assoc();
-
-if ($user && password_verify($password, $user["mdp"])) {
-    echo json_encode([
-        "message" => "Connexion réussie",
-        "user" => $user
-    ]);
-} else {
-    echo json_encode(["message" => "Email ou mot de passe incorrect"]);
+if($row && password_verify($connectionMdp, $row["mdp"]) && $connectionEmail == $row["email"]){
+    $_SESSION["nom"] = $row["nom"];
+    $_SESSION["prenom"] = $row["prenom"];
+    $_SESSION["email"] = $row["email"];
+    $_SESSION["adresse"] = $row["adresse"];
+    $_SESSION["telephone"] = $row["telephone"];
+    $_SESSION["id_users"] = $row["id_users"];
+    $_SESSION['login'] = TRUE;
+    header('location: http://localhost/projet-DevWeb/index.php');
+}elseif($connectionEmail !== $row["email"]){
+    echo"E-mail incorrect !";
+}else{
+    echo"Mot de passe incorrect !";
 }
 ?>
-

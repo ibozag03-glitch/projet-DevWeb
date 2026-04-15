@@ -4,6 +4,7 @@ if(include 'assets/css/navBar.php' == TRUE){
 }else{ echo "Not Ok !"; }
 
 
+<<<<<<< HEAD
 /* presentationBox */
 .presentationBox{
     display:flex;
@@ -421,3 +422,5 @@ export default function ChatBox({ chat }) {
     </div>
   );
 }
+=======
+>>>>>>> d4b0306c7a1c3f4b3731a8ad455bf0a23959bd93

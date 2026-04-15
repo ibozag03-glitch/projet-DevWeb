@@ -1,1 +1,6 @@
-<?php echo'Hello world! this is the login_file'?>
+<?php
+session_start();
+session_destroy();
+header("Location: http://localhost/projet-DevWeb/");
+exit();
+?>

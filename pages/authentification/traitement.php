@@ -1,6 +1,6 @@
 <!-- Ce fichier nous permettra de conserver les utilisateur deja enregisrté dans la base de donnée apres avoir cree leur compte -->
 <?php
-$servername = 'localhost';
+$servername = '192.168.1.190';
 $username  = 'root';
 $password = 'root';
 

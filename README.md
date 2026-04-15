@@ -27,13 +27,13 @@ git clone https://github.com/ibozag03-glitch/projet-DevWeb.git
 cd projet-DevWeb;
 
 ### 3. Créer la base de données
-1. Ouvrir : http://localhost/phpmyadmin
+1. Ouvrir : http://192.168.1.190/phpmyadmin
 2. "Nouvelle base" → nom: projet_devweb → Créer
 3. Onglet SQL → Coller le script BDD → Exécuter
 
 ### 4. Configurer la connexion local
 <?php
-$host = 'localhost';
+$host = '192.168.1.190';
 $dbname = 'projet_devweb';
 $username = 'root';
 $password = '';  // XAMPP = vide MAMPP = 'root'
@@ -41,7 +41,7 @@ $conn = mysqli_connect($host, $username, $password, $dbname);
 ?>
 
 ### 5. Lancer le projet
-[projet-DevWeb](http://localhost/projet-DevWeb/)
+[projet-DevWeb](http://192.168.1.190/projet-DevWeb/)
 
 #### Structure du Projet
     ├── config/db.php           # Connexion MySQL

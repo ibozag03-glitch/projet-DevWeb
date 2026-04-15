@@ -1,6 +1,6 @@
 <?php
 session_start();
 session_destroy();
-header("Location: http://localhost/projet-DevWeb/");
+header("Location: http://192.168.1.190/projet-DevWeb/");
 exit();
 ?>

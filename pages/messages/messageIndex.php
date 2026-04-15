@@ -1,8 +1,7 @@
 <?php
 require_once '../pages/messages/protectionmessage.php';
 
-$sql = "
-SELECT
+$sql = "SELECT
     d.id_discussion,
     d.titre,
     d.type_discussion,
@@ -44,7 +43,7 @@ setInterval(function () {
                     alert('Nouveau message de ' + notif.username + ' dans ' + notif.titre + ' : ' + notif.contenu);
                 });
 
-                lastCheck = data.notifications[data.notifications.length - 1].dat_envoi;
+                lastCheck = data.notifications[data.notifications.length - 1].date_envoi;
             }
         })
         .catch(error => {

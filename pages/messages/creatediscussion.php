@@ -2,7 +2,7 @@
 require_once '../includes/auth.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: index.php');
+    header('Location: messageIndex.php');
     exit();
 }
 

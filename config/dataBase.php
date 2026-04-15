@@ -3,7 +3,7 @@ session_start();
 
 $host = "localhost";
 $user = "root";
-$password = "";
+$password = "root";
 $dbname = "findit";
 
 $conn = mysqli_connect($host, $user, $password, $dbname);

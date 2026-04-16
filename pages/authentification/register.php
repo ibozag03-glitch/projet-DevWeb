@@ -32,7 +32,11 @@ if(isset($_POST["email"])){
         $sqlRecuperationUser = "SELECT * FROM users WHERE email = '$emailInsere'";
         $resultRecuperationUser = mysqli_query($dataBaseConnection, $sqlRecuperationUser);
 
-        $user = mysqli_fetch_assoc($resultRecuperationUser);
+        $_SESSION['login'] = TRUE;
+        $_SESSION["nom"] = $user["nom"];
+        $_SESSION["prenom"] = $user["prenom"];
+        $_SESSION["email"] = $user["email"];
+        $_SESSION["adresse"] = $user["adresse"];
 
         if($emailInsere === $user["email"] ){
 

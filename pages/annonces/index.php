@@ -319,16 +319,16 @@ if($search){
                         <h5 class="fw-semibold"><?php echo $a['titre']; ?></h5>
                         <p class="text-muted small"><?php echo $a['description']; ?></p>
 
-                        <?php if((isset($a['matiere']) && $a['matiere'] !== '')): ?>
+                        <?php if(isset($a['matiere']) && $a['matiere']): ?>
                             <p class="small mb-1"><strong>Matière :</strong> <?php echo $a['matiere']; ?></p>
                         <?php endif; ?>
-                        <?php if(isset($a['niveau']) && $a['niveau'] !== ''): ?>
+                        <?php if(isset($a['niveau']) && $a['niveau']): ?>
                             <p class="small mb-1"><strong>Niveau :</strong> <?php echo $a['niveau']; ?></p>
                         <?php endif; ?>
-                        <?php if((isset($a['etat']) && $a['etat'] !== '')): ?>
+                        <?php if(isset($a['etat']) && $a['etat']): ?>
                             <p class="small mb-1"><strong>État :</strong> <?php echo $a['etat']; ?></p>
                         <?php endif; ?>
-                        <?php if(isset($a['vendeur']) && $a['vendeur'] !== ''): ?>
+                        <?php if(isset($a['vendeur']) && $a['vendeur']): ?>
                             <p class="small mb-2"><strong>Par :</strong> <?php echo $a['vendeur']; ?></p>
                         <?php endif; ?>
 

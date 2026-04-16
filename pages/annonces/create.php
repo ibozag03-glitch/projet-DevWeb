@@ -99,7 +99,20 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
             background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
             font-family: 'Segoe UI', sans-serif;
         }
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            font-family: 'Segoe UI', sans-serif;
+        }
 
+        .glass-card {
+            backdrop-filter: blur(15px);
+            background: rgba(17, 25, 40, 0.7);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+        }
         .glass-card {
             backdrop-filter: blur(15px);
             background: rgba(17, 25, 40, 0.7);
@@ -109,7 +122,14 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         }
 
         .hidden { display: none; }
+        .hidden { display: none; }
 
+        /* titre jaune */
+        .title-yellow {
+            color: #ffd700;
+            font-weight: bold;
+        }
+    </style>
         /* titre jaune */
         .title-yellow {
             color: #ffd700;
@@ -119,86 +139,112 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 </head>
 
 <body>
-
-<div class="container py-5">
-<div class="row justify-content-center">
-<div class="col-lg-7">
-
-<div class="glass-card">
-
-    <h2 class="title-yellow">📄 Publier une annonce</h2>
-
-    <?php if($errors): ?>
-        <div class="alert alert-danger">
-            <?php foreach($errors as $e) echo "<div>$e</div>"; ?>
-        </div>
+    <?php if(!isset($_SESSION["login"])):?>
+            <nav class="navbar navbar-expand-lg bg-body-tertiary px-5 sticky-top" data-bs-theme="dark"">
+                <div class="container-fluid mx-5">
+                    <a class="navbar-brand" href="#">FindIt</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#">Accueil</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Annonces</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Messagerie</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Àpropos</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
     <?php endif; ?>
+    <?php  if(isset($_SESSION["login"])){ include '../../includes/header.php';} ?>
 
-    <form method="post" enctype="multipart/form-data">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="glass-card">
+    
+                    <h2 class="title-yellow">📄 Publier une annonce</h2>
 
-        <!-- CATEGORIE -->
-        <div class="mb-3">
-            <label>Catégorie</label>
-            <select name="categorie" class="form-select" id="categorieSelect" required>
-                <option value="">-- Choisir --</option>
-                <option value="materiel">Matériel</option>
-                <option value="service">Service</option>
-            </select>
-        </div>
+                    <?php if($errors): ?>
+                        <div class="alert alert-danger">
+                            <?php foreach($errors as $e) echo "<div>$e</div>"; ?>
+                        </div>
+                    <?php endif; ?>
 
-        <!-- TYPE TRANSACTION -->
-        <div class="mb-3 hidden" id="typeTransactionDiv">
-            <label>Type transaction</label>
-            <select name="type_transaction" class="form-select" id="typeTransactionSelect"></select>
-        </div>
+                    <form method="post" enctype="multipart/form-data">
 
-        <!-- SOUS CATEGORIE -->
-        <div class="mb-3 hidden" id="sousCategorieDiv">
-            <label>Offre / Demande</label>
-            <select name="sous_categorie" class="form-select" id="sousCategorieSelect"></select>
-        </div>
+                        <!-- CATEGORIE -->
+                        <div class="mb-3">
+                            <label>Catégorie</label>
+                            <select name="categorie" class="form-select" id="categorieSelect" required>
+                                <option value="">-- Choisir --</option>
+                                <option value="materiel">Matériel</option>
+                                <option value="service">Service</option>
+                            </select>
+                        </div>
 
-        <!-- TITRE -->
-        <div class="mb-3">
-            <label>Titre</label>
-            <input type="text" name="titre" class="form-control" required>
-        </div>
+                        <!-- TYPE TRANSACTION -->
+                        <div class="mb-3 hidden" id="typeTransactionDiv">
+                            <label>Type transaction</label>
+                            <select name="type_transaction" class="form-select" id="typeTransactionSelect"></select>
+                        </div>
 
-        <!-- DESCRIPTION -->
-        <div class="mb-3">
-            <label>Description</label>
-            <textarea name="description" class="form-control" required></textarea>
-        </div>
+                        <!-- SOUS CATEGORIE -->
+                        <div class="mb-3 hidden" id="sousCategorieDiv">
+                            <label>Offre / Demande</label>
+                            <select name="sous_categorie" class="form-select" id="sousCategorieSelect"></select>
+                        </div>
 
-        <!-- PRIX -->
-        <div class="mb-3 hidden" id="prixDiv">
-            <label>Prix (€)</label>
-            <input type="number" name="prix" class="form-control">
-        </div>
+                        <!-- TITRE -->
+                        <div class="mb-3">
+                            <label>Titre</label>
+                            <input type="text" name="titre" class="form-control" required>
+                        </div>
 
-        <!-- ETAT -->
-        <div class="mb-3 hidden" id="etatDiv">
-            <label>État</label>
-            <input type="text" name="etat" class="form-control">
-        </div>
+                        <!-- DESCRIPTION -->
+                        <div class="mb-3">
+                            <label>Description</label>
+                            <textarea name="description" class="form-control" required></textarea>
+                        </div>
 
-        <!-- MATIERE -->
-        <div class="mb-3 hidden" id="matiereDiv">
-            <label>Matière</label>
-            <input type="text" name="matiere" class="form-control">
-        </div>
+                        <!-- PRIX -->
+                        <div class="mb-3 hidden" id="prixDiv">
+                            <label>Prix (€)</label>
+                            <input type="number" name="prix" class="form-control">
+                        </div>
 
-        <!-- NIVEAU -->
-        <div class="mb-3 hidden" id="niveauDiv">
-            <label>Niveau</label>
-            <input type="text" name="niveau" class="form-control">
-        </div>
+                        <!-- ETAT -->
+                        <div class="mb-3 hidden" id="etatDiv">
+                            <label>État</label>
+                            <input type="text" name="etat" class="form-control">
+                        </div>
 
-        <!-- VENDUER -->
-        <div class="mb-3">
-            <label>Nom vendeur</label>
-            <input type="text" name="vendeur" class="form-control" required>
-        </div>
+                        <!-- MATIERE -->
+                        <div class="mb-3 hidden" id="matiereDiv">
+                            <label>Matière</label>
+                            <input type="text" name="matiere" class="form-control">
+                        </div>
+
+                        <!-- NIVEAU -->
+                        <div class="mb-3 hidden" id="niveauDiv">
+                            <label>Niveau</label>
+                            <input type="text" name="niveau" class="form-control">
+                        </div>
+
+                        <!-- VENDUER -->
+                        <div class="mb-3">
+                            <label>Nom vendeur</label>
+                            <input type="text" name="vendeur" class="form-control" required>
+                        </div>
 
         <!-- IMAGE -->
         <div class="mb-3">
@@ -216,100 +262,100 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
     </form>
 
-</div>
-</div>
-</div>
-</div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-<script>
-const categorieSelect = document.getElementById('categorieSelect');
-const typeTransactionDiv = document.getElementById('typeTransactionDiv');
-const typeTransactionSelect = document.getElementById('typeTransactionSelect');
+    <script>
+        const categorieSelect = document.getElementById('categorieSelect');
+        const typeTransactionDiv = document.getElementById('typeTransactionDiv');
+        const typeTransactionSelect = document.getElementById('typeTransactionSelect');
 
-const prixDiv = document.getElementById('prixDiv');
-const etatDiv = document.getElementById('etatDiv');
-const matiereDiv = document.getElementById('matiereDiv');
-const niveauDiv = document.getElementById('niveauDiv');
+        const prixDiv = document.getElementById('prixDiv');
+        const etatDiv = document.getElementById('etatDiv');
+        const matiereDiv = document.getElementById('matiereDiv');
+        const niveauDiv = document.getElementById('niveauDiv');
 
-const sousCategorieDiv = document.getElementById('sousCategorieDiv');
-const sousCategorieSelect = document.getElementById('sousCategorieSelect');
+        const sousCategorieDiv = document.getElementById('sousCategorieDiv');
+        const sousCategorieSelect = document.getElementById('sousCategorieSelect');
 
-const types = {
-    materiel: ['vente','echange'],
-    service: ['don','cours','coiffure']
-};
+        const types = {
+            materiel: ['vente','echange'],
+            service: ['don','cours','coiffure']
+        };
 
-const offresDemandes = ['offre','demande'];
+        const offresDemandes = ['offre','demande'];
 
-const show = el => el.classList.remove('hidden');
-const hide = el => el.classList.add('hidden');
+        const show = el => el.classList.remove('hidden');
+        const hide = el => el.classList.add('hidden');
 
-categorieSelect.addEventListener('change', () => {
+        categorieSelect.addEventListener('change', () => {
 
-    hide(typeTransactionDiv);
-    hide(prixDiv);
-    hide(etatDiv);
-    hide(matiereDiv);
-    hide(niveauDiv);
-    hide(sousCategorieDiv);
-
-    const cat = categorieSelect.value;
-
-    if(cat){
-        typeTransactionSelect.innerHTML =
-            types[cat].map(t => `<option value="${t}">${t}</option>`).join('');
-
-        show(typeTransactionDiv);
-    }
-});
-
-typeTransactionSelect.addEventListener('change', () => {
-
-    const cat = categorieSelect.value;
-    const type = typeTransactionSelect.value;
-
-    hide(prixDiv);
-    hide(etatDiv);
-    hide(matiereDiv);
-    hide(niveauDiv);
-    hide(sousCategorieDiv);
-
-    if(cat === 'materiel'){
-        show(etatDiv);
-
-        if(type === 'vente'){
-            show(prixDiv);
-        }
-
-        if(type === 'don'){
-            // Pas de prix visible
-            document.querySelector('input[name="prix"]').value = 0;
-        }
-    }
-
-    if(cat === 'service'){
-
-        if(type === 'don'){
-            //  ON CACHE COMPLETEMENT LE PRIX
+            hide(typeTransactionDiv);
             hide(prixDiv);
-        }
+            hide(etatDiv);
+            hide(matiereDiv);
+            hide(niveauDiv);
+            hide(sousCategorieDiv);
 
-        if(type === 'cours' || type === 'coiffure'){
-            show(prixDiv);
-            show(matiereDiv);
-            show(niveauDiv);
+            const cat = categorieSelect.value;
 
-            show(sousCategorieDiv);
-            sousCategorieSelect.innerHTML =
-                offresDemandes.map(o => `<option value="${o}">${o}</option>`).join('');
-        }
+            if(cat){
+                typeTransactionSelect.innerHTML =
+                    types[cat].map(t => `<option value="${t}">${t}</option>`).join('');
 
-        if(type === 'don'){
+                show(typeTransactionDiv);
+            }
+        });
+
+        typeTransactionSelect.addEventListener('change', () => {
+
+            const cat = categorieSelect.value;
+            const type = typeTransactionSelect.value;
+
             hide(prixDiv);
-        }
-    }
-});
-</script>
+            hide(etatDiv);
+            hide(matiereDiv);
+            hide(niveauDiv);
+            hide(sousCategorieDiv);
+
+            if(cat === 'materiel'){
+                show(etatDiv);
+
+                if(type === 'vente'){
+                    show(prixDiv);
+                }
+
+                if(type === 'don'){
+                    // Pas de prix visible
+                    document.querySelector('input[name="prix"]').value = 0;
+                }
+            }
+
+            if(cat === 'service'){
+
+                if(type === 'don'){
+                    //  ON CACHE COMPLETEMENT LE PRIX
+                    hide(prixDiv);
+                }
+
+                if(type === 'cours' || type === 'coiffure'){
+                    show(prixDiv);
+                    show(matiereDiv);
+                    show(niveauDiv);
+
+                    show(sousCategorieDiv);
+                    sousCategorieSelect.innerHTML =
+                        offresDemandes.map(o => `<option value="${o}">${o}</option>`).join('');
+                }
+
+                if(type === 'don'){
+                    hide(prixDiv);
+                }
+            }
+        });
+    </script>
 
 </body>
 </html>

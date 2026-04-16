@@ -162,7 +162,7 @@ Cette page devra afficher une section "inbox" ( entre acheteur et vendeur ) et u
 
 - Dans le fichier **conversation.php** il faudra gérer les messages échanger entre acheteur et vendeur
 
-- 
+- Dans le ficher **notification.php** il faudra gérer l'arriver de toute les notifications pour chaque messages reçut partout où l'utilisateur participe au discussion.
 
 - le fihier **send.php** devra contenir les messages envoyé. Ce fichier n'est pas une priorité. Il ne faut pas y toucher.
 
@@ -215,4 +215,4 @@ Pas de copier coller vide de sens.
 
 Merci de Bien respecter les consignes et en cas de soucis, d'inquiétude ou de besoin de revue de code prennez contact avec *ibozag*.
 
-NB: les liens Bootstrap à utiliser sont déjà dans les fichiers conserné. A nous de les styliser avec la documentation du site [Bootstrap](https://getbootstrap.com/)Dans le ficher **notification.php** il faudra gérer l'arriver de toute les notifications pour chaque messages reçut partout où l'utilisateur participe au discussion.
+NB: les liens Bootstrap à utiliser sont déjà dans les fichiers conserné. A nous de les styliser avec la documentation du site [Bootstrap](https://getbootstrap.com/)

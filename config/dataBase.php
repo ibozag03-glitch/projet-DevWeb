@@ -1,16 +1,12 @@
+<!--Ce fichier nous permettra de pouvoir connecter tout les autres fichiers du projet à la base de donnée (BDD)-->
 <?php
-// session_start();
-
-$host = "localhost";
-$user = "root";
-$password = "";
-$dbname = "findit";
-
-$dataBaseConnection = mysqli_connect($host, $user, $password, $dbname);
-
-if (!$dataBaseConnection) {
-    die("Erreur de connexion à la base de données.");
+//Connection à la BDD
+$host = 'localhost';
+$dataBaseUserName = 'root';
+$dataBasePassword = '';
+$dataBaseName = 'findit';
+$dataBaseConnection = mysqli_connect($host, $dataBaseUserName, $dataBasePassword, $dataBaseName);
+if(!$dataBaseConnection){
+  die('Erreur, BDD non connecteé : '.mysqli_connect_error($dataBaseConnection));
 }
-
-mysqli_set_charset($dataBaseConnection, "utf8mb4");
 ?>

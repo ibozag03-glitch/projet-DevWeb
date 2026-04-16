@@ -1,8 +1,7 @@
 <?php
 include '../../config/dataBase.php'; 
-
 session_start();
-include '../../includes/header.php';
+
 
 
 if(isset($_POST["email"])){
@@ -13,7 +12,7 @@ if(isset($_POST["email"])){
     $mdp = $_POST["mdp"];
     $mdp_confirm = $_POST["mdp_confirm"];
     $adresse = $_POST["adresse"];
-    // $telephone = $_POST["telephone"];
+    $telephone = $_POST["telephone"];
     $created_at = time();
 
     if(strlen($mdp)<8){
@@ -25,9 +24,9 @@ if(isset($_POST["email"])){
     }else{
 
         $mdp_hash = password_hash($mdp, PASSWORD_DEFAULT);
-        $sql_insertionBDD = "INSERT INTO users ( nom, prenom, email, mdp, adresse, role ,created_at) 
-        VALUES ( '$nom','$prenom','$email','$mdp_hash','$adresse','user',$created_at )";
-        mysqli_query($dataBaseConnection, $sql_insertionBDD);
+        $sqlInsertionUser = "INSERT INTO users ( nom, prenom, email, mdp, telephone, adresse, role ,created_at) 
+        VALUES ( '$nom','$prenom','$email','$mdp_hash','$telephone','$adresse','user',$created_at )";
+        mysqli_query($dataBaseConnection, $sqlInsertionUser);
         
         $emailInsere = $_POST["email"];
         $sqlRecuperationUser = "SELECT * FROM users WHERE email = '$emailInsere'";
@@ -41,6 +40,7 @@ if(isset($_POST["email"])){
             $_SESSION["nom"] = $user["nom"];
             $_SESSION["prenom"] = $user["prenom"];
             $_SESSION["email"] = $user["email"];
+            $_SESSION["telephone"] = $user["telephone"];
             $_SESSION["adresse"] = $user["adresse"];
             $_SESSION["id_users"] = $user["id_users"];
 
@@ -66,41 +66,45 @@ if(isset($_POST["email"])){
     <title>Register</title>
 </head>
 <body class="body bg-secondary" id="bodyRegister">
-    <form action="register.php" method="POST" class="divRegister shadow-lg p-5 mb-5 border rounded-4 row g-3">
-        <a class="btn col-3" href="http://192.168.1.190/projet-DevWeb/index.php"><i class="fa-regular fa-circle-left"></i> Retour</a>
-        <h1 class="text-center">Créer un compte</h1>
-        <div class="nomPrenom">
-            <div id="nom">
-                <label  for="exampleFormControlInput1">Nom</label>
-                <input class="form-control" id="exampleFormControlInput1" required type="text" name="nom">
+    <form action="register.php" method="POST" class="mx-auto divRegister shadow-lg p-3 p-md-5 border rounded-4 row g-3" >
+        <a class="btn btn-sm col-3 col-md-3 mb-3" href="http://192.168.1.190/projet-DevWeb/index.php"><i class="fa-regular fa-circle-left"></i> Retour</a>
+        <h1 class="text-center mb-4">Créer un compte</h1>
+        <div class="row g-2 mb-3 nomPrenom">
+            <div class="col-12 col-md-6" id="nom">
+                <label  for="exampleFormControlInput.1">Nom</label>
+                <input class="form-control" id="exampleFormControlInput.1" required type="text" name="nom">
             </div>
-            <div id="prenom">
-                <label for="exampleFormControlInput2">Prénom</label>
-                <input class="form-control" id="exampleFormControlInput2" required type="text" name="prenom">
+            <div class="col-12 col-md-6" id="prenom">
+                <label for="exampleFormControlInput.2">Prénom</label>
+                <input class="form-control" id="exampleFormControlInput.2" required type="text" name="prenom">
             </div>
         </div>
-        <div>
+        <div class="mb-3">
             <label for="exampleFormControlInput3">E-mail</label>
             <input class="form-control" id="exampleFormControlInput3" required type="email" name="email">
         </div>
-        <div>
+        <div class="mb-3">
             <label for="exampleFormControlInput4">Mot de passe</label>
             <input class="form-control" id="exampleFormControlInput4" required type="password" name="mdp">
         </div>
-        <div>
+        <div class="mb-3">
             <label for="exampleFormControlInput5">Confirmation Mot de passe</label>
             <input class="form-control" id="exampleFormControlInput5" required type="password" name="mdp_confirm">
         </div>
-        <div>
+        <div class="mb-3">
+            <label for="exampleFormControlInput6">Téléphone</label>
+            <input class="form-control" id="exampleFormControlInput6" required type="tel" name="telephone">
+        </div>
+        <div class="mb-3">
             <label for="exampleFormControlInput6">Adresse</label>
             <input class="form-control" id="exampleFormControlInput6" required type="text" name="adresse">
         </div>                
-        <div>
+        <div class="mb-3">
             <input required type="checkbox" id="exampleFormControlInput7"> <label for="exampleFormControlInput7">J'accepte</label> 
             <a href="#">les conditions d'utilisations et politiques de confidentilité</a><br>
         </div>
-        <button type="submit" class="btn btn-outline-success col-6 m-auto d-grid">Enregistrer</button>
-        <div class="Account">
+        <button type="submit" class="btn btn-success col-6 m-auto d-grid">Enregistrer</button>
+        <div class="mb-3 text-center">
             <p>Vous avez un compte ? <a href="http://192.168.1.190/projet-DevWeb/pages/authentification/login.php">Se connecter</a></p>
         </div>
     </form>

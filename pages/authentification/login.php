@@ -1,31 +1,31 @@
 <?php 
 include '../../config/dataBase.php';
 session_start();
+if(isset($_POST["email"])){
+    $connectionEmail = $_POST["email"];
+    $connectionMdp = $_POST["mdp"];
 
-$connectionEmail = $_POST["email"];
-$connectionMdp = $_POST["mdp"];
+    $sqlSearchUser = mysqli_prepare($dataBaseConnection,"SELECT * from users where email = ?");
+    mysqli_stmt_bind_param($sqlSearchUser,"s",$connectionEmail);
+    mysqli_stmt_execute($sqlSearchUser);
+    $searchUserResult = mysqli_stmt_get_result($sqlSearchUser);
+    $row = mysqli_fetch_assoc($searchUserResult); var_dump($row);
 
-$sqlSearchUser = mysqli_prepare($dataBaseConnection,"SELECT * from users where email = ?");
-mysqli_stmt_bind_param($sqlSearchUser,"s",$connectionEmail);
-mysqli_stmt_execute($sqlSearchUser);
-$searchUserResult = mysqli_stmt_get_result($sqlSearchUser);
-
-$row = mysqli_fetch_assoc($searchUserResult); var_dump($row);
-
-if($row && password_verify($connectionMdp, $row["mdp"]) && $connectionEmail == $row["email"]){
-    $_SESSION["nom"] = $row["nom"];
-    $_SESSION["prenom"] = $row["prenom"];
-    $_SESSION["email"] = $row["email"];
-    $_SESSION["adresse"] = $row["adresse"];
-    $_SESSION["telephone"] = $row["telephone"];
-    $_SESSION["id_users"] = $row["id_users"];
-    $_SESSION['login'] = TRUE;
-    header('location: http://192.168.1.190/projet-DevWeb/index.php');
-}elseif($connectionEmail !== $row["email"]){
-    echo"E-mail incorrect !";
-}else{
-    echo"Mot de passe incorrect !";
-}
+    if($row && password_verify($connectionMdp, $row["mdp"]) && $connectionEmail == $row["email"]){
+        $_SESSION["nom"] = $row["nom"];
+        $_SESSION["prenom"] = $row["prenom"];
+        $_SESSION["email"] = $row["email"];
+        $_SESSION["adresse"] = $row["adresse"];
+        $_SESSION["telephone"] = $row["telephone"];
+        $_SESSION["id_users"] = $row["id_users"];
+        $_SESSION['login'] = TRUE;
+        header('location: http://192.168.1.190/projet-DevWeb/index.php');
+    }elseif($connectionEmail !== $row["email"]){
+        echo"E-mail incorrect !";
+    }else{
+        echo"Mot de passe incorrect !";
+    }
+}    
 
 ?>
 
@@ -43,7 +43,7 @@ if($row && password_verify($connectionMdp, $row["mdp"]) && $connectionEmail == $
 
 <body class="body bg-secondary" id="bodyLogin">
 
-    <form action="login.php" method="POST" class="divRegister shadow-lg p-5 mb-5 border row g-3">
+    <form action="login.php" method="POST" class="mx-auto divRegister shadow-lg p-3 p-md-5 mb-5 border rounded-4 row g-3">
         <a class="btn col-3" href="http://192.168.1.190/projet-DevWeb/index.php"><i class="fa-regular fa-circle-left"></i> Acceuil</a>
         <h1 class="text-center">Connexion</h1><br>
         <label for="emailEntry"><i class="fa-solid fa-envelope"></i> E-mail</label>
@@ -53,7 +53,7 @@ if($row && password_verify($connectionMdp, $row["mdp"]) && $connectionEmail == $
         <div>
             <input required type="checkbox" id="remember"> <label for="remember">Se souvenir de moi</label><br><br>
         </div>
-        <button type="submit" class="btn btn-outline-primary col-6 m-auto d-grid">Se connecter</button>
+        <button type="submit" class="btn btn-primary col-6 m-auto d-grid">Se connecter</button>
         <div class="text-center">
             <p>Vous n'avez pas de compte ? <a href="http://192.168.1.190/projet-DevWeb/pages/authentification/register.php">S'inscrire</a></p>
         </div>

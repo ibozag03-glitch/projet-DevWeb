@@ -3,6 +3,7 @@
 session_start();
 
 include '../../config/dataBase.php';
+include '../../includes/header.php';
 
 /* Vérification admin (à activer plus tard) */
 

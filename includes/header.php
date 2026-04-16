@@ -33,7 +33,7 @@
             </form>
             <div class="dropdown-center text-center ms-auto ms-lg-3">
                 <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="fa-solid fa-circle-user"></i> <?php  ?>
+                    <i class="fa-solid fa-circle-user"></i> <?php echo $_SESSION["prenom"]; ?>
                 </button>
                 <ul class="dropdown-menu">
                     <li><a class="dropdown-item" href="http://192.168.1.190/projet-DevWeb/pages/user/profil.php">Profil</a></li>

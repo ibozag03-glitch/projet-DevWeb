@@ -1,5 +1,6 @@
 <?php
 include '../../config/dataBase.php';
+include '../../includes/header.php';
 
 // require_once 'protectionmessage.php';
 
@@ -21,26 +22,22 @@ include '../../config/dataBase.php';
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-      <title>Chat public</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat public</title>
 </head>
 <body>
-    <h1>Chat public</h1>
-    <p><a href="index.php">Retour aux discussions</a></p>
+    <div class="container mt-5">
+        <h1>Chat public</h1>
+        <p><a href="index.php" class="btn btn-secondary">Retour aux discussions</a></p>
 
-    <div style="border:1px solid #000; padding:10px; margin-bottom:20px;">
-        <!-- <?php while ($msg = mysqli_fetch_assoc($messages)) : ?> -->
-            <div style="margin-bottom:10px;">
-                <strong><?php echo htmlspecialchars($msg['username']); ?></strong><br>
-                <span><?php echo nl2br(htmlspecialchars($msg['contenu'])); ?></span><br>
-                <small><?php echo htmlspecialchars($msg['dat_envoi']); ?></small>
-            </div>
-        <!-- <?php endwhile; ?> -->
+        <div style="border:1px solid #000; padding:10px; margin-bottom:20px;">
+            <!-- Chat messages here -->
+        </div>
+
+        <form action="send_message.php" method="POST">
+            <textarea name="contenu" class="form-control" required></textarea><br>
+            <button type="submit" class="btn btn-primary mt-2">Envoyer</button>
+        </form>
     </div>
-
-    <form action="send_message.php" method="POST">
-        <input type="hidden" name="id_discussion" value="<?php echo $public_discussion_id; ?>">
-        <textarea name="contenu" required></textarea><br>
-        <button type="submit">Envoyer</button>
-    </form>
 </body>
 </html>

@@ -281,7 +281,7 @@ $annonce = $annoncesById[$id] ?? null;
             <form method="get" class="flex-grow-1">
                 <input type="text" name="search" value="<?php echo htmlspecialchars($_GET['search'] ?? '') ?>" class="form-control rounded-pill" placeholder="🔍 Rechercher une annonce...">
             </form>
-            <a href="create.php" class="btn btn-dark rounded-pill px-4">+ Publier une annonce</a>
+            <a href="../annonces/create.php" class="btn btn-dark rounded-pill px-4">+ Publier une annonce</a>
         </div>
 
         <div class="row g-4">

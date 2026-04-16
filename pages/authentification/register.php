@@ -2,6 +2,7 @@
 include '../../config/dataBase.php'; 
 
 session_start();
+include '../../includes/header.php';
 
 
 if(isset($_POST["email"])){

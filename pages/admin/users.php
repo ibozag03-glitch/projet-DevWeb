@@ -1,6 +1,7 @@
 <?php 
 session_start();
 include '../../config/dataBase.php';
+include '../../includes/header.php';
 
 /* Requête SQL pour récupérer les utilisateurs connecté*/
 

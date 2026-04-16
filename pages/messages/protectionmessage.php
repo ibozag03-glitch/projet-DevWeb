@@ -1,10 +1,11 @@
 <?php
-// include '../../config/dataBase.php';
+// Protection des pages messages
+session_start();
 
-// if (!isset($_SESSION['user_id'])) {
-//     header('Location: ../login.php');
-//     exit();
-// }
+if (!isset($_SESSION['id_users'])) {
+    header('Location: ../authentification/login.php');
+    exit();
+}
 
-// $current_user_id = (int) $_SESSION['user_id'];
+$current_user_id = (int) $_SESSION['id_users'];
 ?>

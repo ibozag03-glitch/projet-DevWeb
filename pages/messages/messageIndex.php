@@ -9,7 +9,8 @@ if (!isset($_SESSION['id_users'])) {
 
 $current_user_id = (int) $_SESSION['id_users'];
 
-$sql = "SELECT
+$sql = "
+SELECT
     d.id_discussion,
     d.titre,
     d.type_discussion,
@@ -80,7 +81,7 @@ setInterval(function () {
                     alert('Nouveau message de ' + notif.username + ' dans ' + notif.titre + ' : ' + notif.contenu);
                 });
 
-                lastCheck = data.notifications[data.notifications.length - 1].date_envoi;
+                lastCheck = data.notifications[data.notifications.length - 1].dat_envoi;
             }
         })
         .catch(error => {

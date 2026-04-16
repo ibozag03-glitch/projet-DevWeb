@@ -333,9 +333,12 @@ $annonce = $annoncesById[$id] ?? null;
                             </button>
                         <?php endif; ?>
 
-                        <span class="favoris-badge" id="favoris-<?php echo $annonce['id_annonce']; ?>">
-                            Favoris <span class="heart"></span>
-                        </span>
+                        <form action="../user/mes-favoris.php" method="POST">
+                            <input type="hidden" name="id_annonce" value="<?php echo $annonce['id_annonce']; ?>">
+                            <button class="btn btn-outline-danger favoris-badge" type="submit" id="favoris-<?php echo $annonce['id_annonce']; ?>">
+                                Favoris <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </form>
 
                         <a href="index.php" class="btn btn-sm btn-secondary">Retour aux annonces</a>
                     </div>
@@ -348,7 +351,7 @@ $annonce = $annoncesById[$id] ?? null;
     <script>
         function showError(){
             const toast = document.getElementById("toast");
-            toast.innerText = "Vous ne pouvez pas modifier cette annonce, elle n’est pas la vôtre.";
+            toast.innerText = "Vous ne pouvez pas modifier cette annonce, elle n'est pas la vôtre.";
             toast.style.display = "block";
 
             setTimeout(() => {

@@ -99,7 +99,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
             background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
             font-family: 'Segoe UI', sans-serif;
         }
-    <style>
         body {
             min-height: 100vh;
             background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);

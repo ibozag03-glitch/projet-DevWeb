@@ -1,7 +1,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="http://10.5.30.154/projet-DevWeb/assets/css/style.css">
+<link rel="stylesheet" href="http://localhost/projet-DevWeb/assets/css/style.css">
 
 <!-- <?php //session_start(); ?> -->
 
@@ -15,19 +15,19 @@
         <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
             <ul class="navbar-nav mb-2 mb-lg-0 flex-grow-1">
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="http://10.5.30.154/projet-DevWeb/index.php">Home</a>
+                    <a class="nav-link active" aria-current="page" href="http://localhost/projet-DevWeb/index.php">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="http://10.5.30.154/projet-DevWeb/pages/annonces/index.php">Annonces</a>
+                    <a class="nav-link" href="http://localhost/projet-DevWeb/pages/annonces/index.php">Annonces</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="http://10.5.30.154/projet-DevWeb/pages/messages/index.php">Messages</a>
+                    <a class="nav-link" href="http://localhost/projet-DevWeb/pages/messages/index.php">Messages</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#">Àpropos</a>
                 </li>
             </ul>
-            <form class="d-flex flex-grow-1 flex-lg-grow-0 ms-2 ms-lg-3 me-2 me-lg-3" method="GET" action="http://10.5.30.154/projet-DevWeb/pages/annonces/index.php">
+            <form class="d-flex flex-grow-1 flex-lg-grow-0 ms-2 ms-lg-3 me-2 me-lg-3" method="GET" action="http://localhost/projet-DevWeb/pages/annonces/index.php">
                 <input type="text" name="search" value="<?php echo htmlspecialchars($_GET['search'] ?? '') ?>" class="form-control rounded" placeholder="Recherche" style="min-width: 150px;">
                 <button class="btn btn-outline-success" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
             </form>
@@ -36,10 +36,10 @@
                     <i class="fa-solid fa-circle-user"></i> <?php echo $_SESSION["prenom"]; ?>
                 </button>
                 <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="http://10.5.30.154/projet-DevWeb/pages/user/profil.php">Profil</a></li>
-                    <li><a class="dropdown-item" href="http://10.5.30.154/projet-DevWeb/pages/user/mes-favoris.php">Favoris</a></li>
-                    <li><a class="dropdown-item" href="http://10.5.30.154/projet-DevWeb/pages/user/mes-annonces.php">Mes annonces</a></li>
-                    <li><a class="dropdown-item" href="http://10.5.30.154/projet-DevWeb/logout.php">Déconnexion</a></li>
+                    <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/pages/user/profil.php">Profil</a></li>
+                    <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/pages/user/mes-favoris.php">Favoris</a></li>
+                    <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/pages/user/mes-annonces.php">Mes annonces</a></li>
+                    <li><a class="dropdown-item" href="http://localhost/projet-DevWeb/logout.php">Déconnexion</a></li>
                 </ul>
             </div>
         </div>

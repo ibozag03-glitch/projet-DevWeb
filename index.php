@@ -251,8 +251,8 @@ $annonces = $allAnnonces;
                     <h1 class="display-4">Bienvenue sur FindIt</h1>
                     <p class="lead">Publiez, découvrez et échangez des annonces facilement</p>
                     <div>
-                        <a class="btn btn-success" href="http://10.5.30.154/projet-DevWeb/pages/authentification/register.php">Inscription</a>
-                        <a class="btn btn-outline-primary" href="http://10.5.30.154/projet-DevWeb/pages/authentification/login.php">Connexion</a>
+                        <a class="btn btn-success" href="http://localhost/projet-DevWeb/pages/authentification/register.php">Inscription</a>
+                        <a class="btn btn-outline-primary" href="http://localhost/projet-DevWeb/pages/authentification/login.php">Connexion</a>
                     </div>
                 </div>
             </section>
@@ -261,7 +261,7 @@ $annonces = $allAnnonces;
         <?php if(isset($_SESSION["login"])): ?>
             <section class="d-grid">
                 <div class="border border-dark overflow-hidden text-center" style="width:10%; height:auto;">
-                    <img src="http://10.5.30.154/projet-DevWeb/assets/images/logo.png" alt="Logo" title="Logo FindIt" style="width:100%;">
+                    <img src="http://localhost/projet-DevWeb/assets/images/logo.png" alt="Logo" title="Logo FindIt" style="width:100%;">
                 </div>
             </section>
         <?php endif; ?>
@@ -338,7 +338,7 @@ $annonces = $allAnnonces;
                             <button class="btn btn-sm btn-outline-primary">
                                 <?php echo $a['contact_label'] ?? 'Contacter'; ?>
                             </button>
-                            <a href="http://10.5.30.154/projet-DevWeb/pages/annonces/view.php?id=<?php echo $a['id_annonce']; ?>" class="btn btn-sm btn-outline-dark">Voir</a>
+                            <a href="http://localhost/projet-DevWeb/pages/annonces/view.php?id=<?php echo $a['id_annonce']; ?>" class="btn btn-sm btn-outline-dark">Voir</a>
                         </div>
                     </div>
                 </div>
@@ -365,7 +365,7 @@ $annonces = $allAnnonces;
                     <a class="btn btn-outline-dark text-start mb-2" href="#">Découvrir nos services</a>
                 </div>
                 <div class="">
-                    <img class="col-5 card mx-auto shadow rounded"  src="http://10.5.30.154/projet-DevWeb/assets/images/FindIt.-logo.png">
+                    <img class="col-5 card mx-auto shadow rounded"  src="http://localhost/projet-DevWeb/assets/images/FindIt.-logo.png">
                 </div>
             </div> 
         </section>

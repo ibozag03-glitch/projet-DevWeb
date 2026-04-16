@@ -15,7 +15,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST["id_annonce"])){
     //Requète d'insertion dans la table favoris
     $sqlInsertionFavoris = "INSERT IGNORE INTO favoris (id_users, id_annonce) VALUES ($userId, $id_annoce)";
     mysqli_query($dataBaseConnection, $sqlInsertionFavoris);
-    echo'Ok !!';
 }
 
 //Suppression de l'annonce de la table des favoris
@@ -57,7 +56,7 @@ if ($search !== '') {
 </head>
 <body>
     
-    <div class="container py-5">
+    <div class="container p-5">
         
         <div class="mb-4">
             <h1>Mes Favoris</h1>
@@ -65,8 +64,9 @@ if ($search !== '') {
         </div>
     
         <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
-            <form method="GET" action="mes-favoris.php" class="flex-grow-1">
+            <form method="GET" action="mes-favoris.php" class="flex-grow-1 col d-flex gap-3">
                 <input type="text" name="search" value="<?php echo htmlspecialchars($_GET['search'] ?? '') ?>" class="form-control rounded-pill" placeholder="🔍 Rechercher dans mes favoris...">
+                <button class="btn btn-outline-success rounded-pill" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button> 
             </form>
             <!-- <a href="../annonces/create.php" class="btn btn-dark rounded-pill px-4">+ Publier une annonce</a> -->
         </div>

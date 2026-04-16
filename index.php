@@ -211,7 +211,6 @@ $annonces = $allAnnonces;
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <title>Page d'acceuil</title>
 </head>
-<body class="bodyIndex">
 <!-- Contenu header -->
     <header class="sticky-top">
         <?php if(!isset($_SESSION["login"])):?>
@@ -242,6 +241,8 @@ $annonces = $allAnnonces;
         <?php endif; ?>
     </header>
     <?php  if(isset($_SESSION["login"])){ include 'includes/header.php';} ?>
+<body class="bodyIndex">
+
 <!-- Contenue principale -->
     <main style="width: 80%; margin:auto;">
     <!-- Section Présentation !login -->

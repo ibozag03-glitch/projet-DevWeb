@@ -128,7 +128,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
             color: #ffd700;
             font-weight: bold;
         }
-    </style>
         /* titre jaune */
         .title-yellow {
             color: #ffd700;

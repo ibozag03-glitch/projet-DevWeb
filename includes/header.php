@@ -6,14 +6,14 @@
 <!-- <?php //session_start(); ?> -->
 
 <header class="border sticky-top" data-bs-theme="dark">
-<nav class="navbar navbar-expand-lg bg-body-tertiary px-5">
-    <div class="container-fluid mx-5">
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid px-2 px-md-4">
         <a class="navbar-brand" href="#">FindIt</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse d-flex justify-content-evenly" id="navbarTogglerDemo02">
-            <ul class="navbar-nav mb-2 mb-lg-0">
+        <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+            <ul class="navbar-nav mb-2 mb-lg-0 flex-grow-1">
                 <li class="nav-item">
                     <a class="nav-link active" aria-current="page" href="http://192.168.1.190/projet-DevWeb/index.php">Home</a>
                 </li>
@@ -27,11 +27,11 @@
                     <a class="nav-link" href="#">Àpropos</a>
                 </li>
             </ul>
-            <form class="d-flex justify-content-center" method="GET" action="http://192.168.1.190/projet-DevWeb/pages/annonces/index.php">
-                <input type="text" name="search" value="<?php echo htmlspecialchars($_GET['search'] ?? '') ?>" class="form-control rounded" placeholder="Recherche">
+            <form class="d-flex flex-grow-1 flex-lg-grow-0 ms-2 ms-lg-3 me-2 me-lg-3" method="GET" action="http://192.168.1.190/projet-DevWeb/pages/annonces/index.php">
+                <input type="text" name="search" value="<?php echo htmlspecialchars($_GET['search'] ?? '') ?>" class="form-control rounded" placeholder="Recherche" style="min-width: 150px;">
                 <button class="btn btn-outline-success" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
             </form>
-            <div class="dropdown-center text-center mx-5">
+            <div class="dropdown-center text-center ms-auto ms-lg-3">
                 <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="fa-solid fa-circle-user"></i> <?php  ?>
                 </button>

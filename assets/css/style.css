@@ -1,6 +1,69 @@
 /*--CSS Variables--*/
 
 /*-- CSS navBar --*/
+.navbar {
+    padding: 0.5rem 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* Responsive navbar search form */
+@media (max-width: 992px) {
+    .navbar-collapse {
+        margin-top: 1rem;
+    }
+    
+    .navbar-nav {
+        margin-bottom: 1rem;
+    }
+    
+    .navbar-nav .nav-link {
+        padding: 0.5rem 0;
+    }
+    
+    form[method="GET"] {
+        width: 100% !important;
+        margin: 1rem 0 !important;
+    }
+    
+    form[method="GET"] input {
+        width: 100% !important;
+        min-width: 100px !important;
+    }
+    
+    .dropdown-center {
+        margin-top: 1rem;
+    }
+}
+
+/* Extra small screens (< 576px) */
+@media (max-width: 575px) {
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .container-fluid {
+        padding: 0.5rem 0.75rem;
+    }
+    
+    .navbar-toggler {
+        padding: 0.25rem 0.5rem;
+    }
+    
+    form[method="GET"] input,
+    form[method="GET"] button {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.5rem;
+    }
+    
+    .btn-secondary {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.6rem;
+    }
+}
 
 /*-- Fin navBar --*/
 

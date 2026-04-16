@@ -1,8 +1,8 @@
 <?php
-session_start(); echo"SESSION: ";var_dump($_SESSION);echo"<br>";
+session_start();// echo"SESSION: ";var_dump($_SESSION);echo"<br>";
 include '../../config/database.php';
 
-$userId = $_SESSION["id_users"]; echo"userId: ";var_dump($userId);echo"<br>";
+$userId = $_SESSION["id_users"]; //echo"userId: ";var_dump($userId);echo"<br>";
 
 // Requète pour Récupérer toutes les colonnes de la tables annonces
 $sqlRecuperationAnnonces = "SELECT * FROM annonce ORDER BY date_creation DESC";

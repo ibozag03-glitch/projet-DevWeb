@@ -44,7 +44,7 @@ if(isset($_POST["email"])){
             $_SESSION["adresse"] = $user["adresse"];
             $_SESSION["id_users"] = $user["id_users"];
 
-            header("location: http://192.168.1.190/projet-DevWeb/index.php");
+            header("location: http://localhost/projet-DevWeb/index.php");
         }
        
     }
@@ -62,12 +62,12 @@ if(isset($_POST["email"])){
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="http://192.168.1.190/projet-DevWeb/assets/css/style.css">
+    <link rel="stylesheet" href="http://localhost/projet-DevWeb/assets/css/style.css">
     <title>Register</title>
 </head>
 <body class="body bg-secondary" id="bodyRegister">
     <form action="register.php" method="POST" class="mx-auto divRegister shadow-lg p-3 p-md-5 border rounded-4 row g-3" >
-        <a class="btn btn-sm col-3 col-md-3 mb-3" href="http://192.168.1.190/projet-DevWeb/index.php"><i class="fa-regular fa-circle-left"></i> Retour</a>
+        <a class="btn btn-sm col-3 col-md-3 mb-3" href="http://localhost/projet-DevWeb/index.php"><i class="fa-regular fa-circle-left"></i> Retour</a>
         <h1 class="text-center mb-4">Créer un compte</h1>
         <div class="row g-2 mb-3 nomPrenom">
             <div class="col-12 col-md-6" id="nom">
@@ -105,7 +105,7 @@ if(isset($_POST["email"])){
         </div>
         <button type="submit" class="btn btn-success col-6 m-auto d-grid">Enregistrer</button>
         <div class="mb-3 text-center">
-            <p>Vous avez un compte ? <a href="http://192.168.1.190/projet-DevWeb/pages/authentification/login.php">Se connecter</a></p>
+            <p>Vous avez un compte ? <a href="http://localhost/projet-DevWeb/pages/authentification/login.php">Se connecter</a></p>
         </div>
     </form>
 </body>

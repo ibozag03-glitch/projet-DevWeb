@@ -3,7 +3,7 @@ session_start();
 include '../../config/dataBase.php';
 include '../../includes/header.php';
 
-$bdd = new PDO('mysql:host=192.168.1.190;dbname=findit;charset=utf8;', 'root', 'root');
+$bdd = new PDO('mysql:host=localhost;dbname=findit;charset=utf8;', 'root', 'root');
 $recupMessage = $bdd->query('SELECT * FROM message');
 
 ?>

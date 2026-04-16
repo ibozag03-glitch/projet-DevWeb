@@ -10,6 +10,7 @@ $success = '';
 
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
+
     $categorie = $_POST['categorie'] ?? '';
     $type_transaction = $_POST['type_transaction'] ?? '';
     $sous_categorie = $_POST['sous_categorie'] ?? '';
@@ -63,7 +64,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
             $errors[] = "Utilisateur non connecté!!!!.";
         } else {
 
-            $sql = mysqli_prepare($dataBaseConnection, "INSERT INTO annonce 
+            $sql = mysqli_prepare($dataBaseConnection, "INSERT IGNORE INTO annonce 
                 (titre, description, prix, categorie, image, type_transaction, etat, vendeur, matiere, niveau, id_users, date_creation)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
             ");
@@ -71,7 +72,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
             mysqli_stmt_bind_param($sql,"ssdsssssssi",$titre,$description,$prix,$categorie,$imagePath,$type_transaction,$etat,$vendeur,$matiere,$niveau,$userId);
 
             if(mysqli_stmt_execute($sql)){
-                header("Location: ../../pages/annonces/index.php");
+                header("Location: ../../index.php");
                 exit;
             } else {
                 $errors[] = "Erreur SQL : " . mysqli_stmt_error($sql);
@@ -204,10 +205,14 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
             <label>Image *</label>
             <input type="file" name="image" class="form-control" required>
         </div>
+        <form action="../user/mes-annonces.php" method="POST">
+            <input type="hidden" name="id_annonce" value="<?php echo $annonce['id_annonce'];echo"<br>".var_dump($annonce); ?>">
+            <button type="submit" class="btn btn-primary w-100">
+                Publier
+            </button>
 
-        <button type="submit" class="btn btn-primary w-100">
-            Publier
-        </button>
+        </form>
+        
 
     </form>
 

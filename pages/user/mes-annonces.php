@@ -20,11 +20,11 @@ $userId = $_SESSION["id_users"];
 // }
 
 //Suppression de l'annonce de la table des annonces personnelles
-// if(isset($_GET["id_annonce"])){
-//     $id_annonce = $_GET["id_annonce"];
-//     $sqlDeleteMyAnnonce = "DELETE FROM annonce WHERE id_annonce = $id_annonce AND id_users = $userId";
-//     mysqli_query($dataBaseConnection, $sqlDeleteMyAnnonce);
-// }
+if(isset($_GET["id_annonce"])){
+    $id_annonce = $_GET["id_annonce"];
+    $sqlDeleteMyAnnonce = "DELETE FROM annonce WHERE id_annonce = $id_annonce AND id_users = $userId";
+    mysqli_query($dataBaseConnection, $sqlDeleteMyAnnonce);
+}
 
 //Récupration des caractéristiques de l'annonces selon l'utilisateur qui demande l'ajout
 $sqlRecuperationMyAnnonce = "SELECT a.id_annonce, a.titre, a.prix, a.etat, a.description, a.image, a.id_users, 
@@ -131,7 +131,7 @@ if ($search !== '') {
                                     <button class="btn btn-sm btn-outline-primary">
                                         <?php echo $annonce['contact_label'] ?? 'Contacter'; ?>
                                     </button>
-                                    <a href="mes-annonce.php?id_annonce=<?php echo $annonce['id_annonce']; ?>" class="btn btn-sm btn-outline-danger">Supprimer</a>
+                                    <a href="mes-annonces.php?id_annonce=<?php echo $annonce['id_annonce']; ?>" class="btn btn-sm btn-outline-danger">Supprimer</a>
                                     <a href="../annonces/view.php?id=<?php echo $annonce['id_annonce']; ?>" class="btn btn-sm btn-outline-dark">Voir</a>
                                 </div>
 

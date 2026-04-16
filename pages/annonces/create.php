@@ -84,36 +84,37 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<?php include '../../includes/header.php'; ?>
-<title>Publier une annonce</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php include '../../includes/header.php'; ?>
+    <title>Publier une annonce</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<style>
-body {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-    font-family: 'Segoe UI', sans-serif;
-}
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            font-family: 'Segoe UI', sans-serif;
+        }
 
-.glass-card {
-    backdrop-filter: blur(15px);
-    background: rgba(17, 25, 40, 0.7);
-    border-radius: 20px;
-    padding: 2rem;
-    color: white;
-}
+        .glass-card {
+            backdrop-filter: blur(15px);
+            background: rgba(17, 25, 40, 0.7);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+        }
 
-.hidden { display: none; }
+        .hidden { display: none; }
 
-/* titre jaune */
-.title-yellow {
-    color: #ffd700;
-    font-weight: bold;
-}
-</style>
+        /* titre jaune */
+        .title-yellow {
+            color: #ffd700;
+            font-weight: bold;
+        }
+    </style>
 </head>
 
 <body>

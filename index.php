@@ -207,17 +207,16 @@ $annonces = $allAnnonces;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="http://192.168.1.190/projet-DevWeb/assets/css/style.css">
     <title>Page d'acceuil</title>
 </head>
 <body class="bodyIndex">
 <!-- Contenu header -->
     <header class="sticky-top">
         <?php if(!isset($_SESSION["login"])):?>
-            <nav class="navbar navbar-expand-lg bg-body-tertiary px-5 sticky-top" data-bs-theme="dark"">
-                <div class="container-fluid mx-5">
+            <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+                <div class="container-fluid px-2 px-md-4">
                     <a class="navbar-brand" href="#">FindIt</a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
@@ -241,8 +240,8 @@ $annonces = $allAnnonces;
                 </div>
             </nav>
         <?php endif; ?>
-        <?php  if(isset($_SESSION["login"])){ include 'includes/header.php';} ?>
-    </header><br>
+    </header>
+    <?php  if(isset($_SESSION["login"])){ include 'includes/header.php';} ?>
 <!-- Contenue principale -->
     <main style="width: 80%; margin:auto;">
     <!-- Section Présentation !login -->

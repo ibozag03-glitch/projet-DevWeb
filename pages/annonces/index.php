@@ -339,9 +339,13 @@ if($search){
                         </div>
 
                         <div class="mt-auto d-flex justify-content-between align-items-center">
-                            <button class="btn btn-sm btn-outline-primary">
-                                <?php echo $a['contact_label'] ?? 'Contacter'; ?>
-                            </button>
+                            <form action="../messages/start.php" method="POST">
+                                <input type="hidden" name="id_annonce" value="<?php echo $a['id_annonce']; ?>">
+                                <input type="hidden" name="vendeur_id" value="<?php echo $a['id_users']; ?>">
+                                <button type="submit" class="btn btn-sm btn-outline-primary">
+                                    <?php echo $a['contact_label'] ?? 'Contacter'; ?>
+                                </button>
+                            </form>
                             <a href="view.php?id=<?php echo $a['id_annonce']; ?>" class="btn btn-sm btn-outline-dark">Voir</a>
                         </div>
 

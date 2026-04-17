@@ -8,30 +8,28 @@ if (!isset($_SESSION['id_users'])) {
     exit();
 }
 
-$current_user_id = (int) $_SESSION['id_users'];
+$currentUserId = (int) $_SESSION['id_users'];
 
 $sql = "SELECT
     d.id_discussion,
-    d.titre,
-    d.type_discussion,
-    MAX(m.dat_envoi) AS last_date,
+    MAX(m.date_envoi) AS last_date,
     (
         SELECT m2.contenu
         FROM message m2
         WHERE m2.id_discussion = d.id_discussion
-        ORDER BY m2.dat_envoi DESC
+        ORDER BY m2.date_envoi DESC
         LIMIT 1
     ) AS last_message
 FROM discussion d
 INNER JOIN discussion_user du ON du.id_discussion = d.id_discussion
 LEFT JOIN message m ON m.id_discussion = d.id_discussion
-WHERE du.id_user = ?
-GROUP BY d.id_discussion, d.titre, d.type_discussion
+WHERE du.id_users = ?
+GROUP BY d.id_discussion
 ORDER BY last_date DESC
 ";
 
 $stmt = mysqli_prepare($dataBaseConnection, $sql);
-mysqli_stmt_bind_param($stmt, "i", $current_user_id);
+mysqli_stmt_bind_param($stmt, "i", $currentUserId);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 ?>
@@ -46,7 +44,7 @@ $result = mysqli_stmt_get_result($stmt);
 <body>
     <div class="container mt-5">
         <h1>Mes discussions</h1>
-        <a href="creatediscussion.php" class="btn btn-success mb-3">Nouvelle discussion</a>
+        <a href="conversation.php" class="btn btn-success mb-3">Nouvelle discussion</a>
         <div class="row">
             <?php while($discussion = mysqli_fetch_assoc($result)): ?>
                 <div class="col-md-6 mb-3">

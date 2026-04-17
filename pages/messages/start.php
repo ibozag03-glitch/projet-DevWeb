@@ -48,19 +48,6 @@ if($_SERVER["REQUEST_METHOD"] === 'POST'){
 
 }
 
-// // Récupérer les notifications (messages non lus)
-// $notifSql = "SELECT COUNT(*) as unread_count
-// FROM message m
-// WHERE m.id_user != ? AND m.id_discussion IN (
-//     SELECT id_discussion FROM discussion_user WHERE id_user = ?
-// )";
-
-// $notifStmt = mysqli_prepare($dataBaseConnection, $notifSql);
-// mysqli_stmt_bind_param($notifStmt, "ii", $current_user_id, $current_user_id);
-// mysqli_stmt_execute($notifStmt);
-// $notifResult = mysqli_stmt_get_result($notifStmt);
-// $notif = mysqli_fetch_assoc($notifResult);
-
 ?>
 
 <!DOCTYPE html>

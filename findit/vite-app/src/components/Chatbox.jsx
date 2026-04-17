@@ -9,7 +9,7 @@ export default function ChatBox({ chat }) {
   useEffect(() => {
     if (!chat) return;
 
-    fetch("http://localhost/projet-DevWeb/FindIt/api/getMessages.php")
+    fetch("http://10.5.22.194/projet-DevWeb/FindIt/api/getMessages.php")
       .then(res => res.json())
       .then(data => setMessages(data))
       .catch(err => console.error(err));
@@ -19,7 +19,7 @@ export default function ChatBox({ chat }) {
   const sendMessage = () => {
     if (!input.trim()) return;
 
-    fetch("http://localhost/projet-DevWeb/FindIt/api/sendMessage.php", {
+    fetch("http://10.5.22.194/projet-DevWeb/FindIt/api/sendMessage.php", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -31,7 +31,7 @@ export default function ChatBox({ chat }) {
     })
     .then(res => res.json())
     .then(() => {
-      return fetch("http://localhost/projet-DevWeb/FindIt/api/getMessages.php");
+      return fetch("http://10.5.22.194/projet-DevWeb/FindIt/api/getMessages.php");
     })
     .then(res => res.json())
     .then(data => {

@@ -19,7 +19,7 @@ if(isset($_POST["email"])){
         $_SESSION["telephone"] = $row["telephone"];
         $_SESSION["id_users"] = $row["id_users"];
         $_SESSION['login'] = TRUE;
-        header('location: http://localhost/projet-DevWeb/index.php');
+        header('location: http://10.5.22.194/projet-DevWeb/index.php');
     }elseif($connectionEmail !== $row["email"]){
         echo"E-mail incorrect !";
     }else{
@@ -36,7 +36,7 @@ if(isset($_POST["email"])){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="http://localhost/projet-DevWeb/assets/css/style.css">
+    <link rel="stylesheet" href="http://10.5.22.194/projet-DevWeb/assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <title>Login</title>
 </head>    
@@ -44,7 +44,7 @@ if(isset($_POST["email"])){
 <body class="body bg-secondary" id="bodyLogin">
 
     <form action="login.php" method="POST" class="mx-auto divRegister shadow-lg p-3 p-md-5 mb-5 border rounded-4 row g-3">
-        <a class="btn col-3" href="http://localhost/projet-DevWeb/index.php"><i class="fa-regular fa-circle-left"></i> Acceuil</a>
+        <a class="btn col-3" href="http://10.5.22.194/projet-DevWeb/index.php"><i class="fa-regular fa-circle-left"></i> Acceuil</a>
         <h1 class="text-center">Connexion</h1><br>
         <label for="emailEntry"><i class="fa-solid fa-envelope"></i> E-mail</label>
         <input class="form-control" id="emailEntry" required type="email" name="email"><br>
@@ -55,7 +55,7 @@ if(isset($_POST["email"])){
         </div>
         <button type="submit" class="btn btn-primary col-6 m-auto d-grid">Se connecter</button>
         <div class="text-center">
-            <p>Vous n'avez pas de compte ? <a href="http://localhost/projet-DevWeb/pages/authentification/register.php">S'inscrire</a></p>
+            <p>Vous n'avez pas de compte ? <a href="http://10.5.22.194/projet-DevWeb/pages/authentification/register.php">S'inscrire</a></p>
         </div>
     </form>
     

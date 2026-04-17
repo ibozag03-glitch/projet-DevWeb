@@ -10,18 +10,12 @@ export default function Homepage () {
                 Dans cette partie vous pouvez chatter avec des utilisateurs du monde entier.
                 </p>
                 {/* ici les boutons pour se connecter ou s'inscrire */}
-                <div className="flex gap-4">
-                <Link to="/login">
-                    <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                        Se connecter
-                    </button>
-                </Link>
+                <div className="flex items-center justify-center h-screen bg-black">
+                    <Link to="chat">
+                    <button className="bg-green-500 px-6 rounded-lg text-white text-lg">
+                        Message</button>
+                        </Link>
                 
-                    <Link to="/register">
-                        <button className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
-                            S'inscrire
-                        </button>
-                    </Link>
                     </div>
         </div>
     )

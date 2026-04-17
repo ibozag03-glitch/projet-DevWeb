@@ -32,9 +32,9 @@ exit();
 <body class="bg-light">
     <div class="container mt-5">
         <a href="../authentification/logout.php" 
-   class="btn btn-danger float-end">
-   Déconnexion
-</a>
+            class="btn btn-danger float-end">
+            Déconnexion
+        </a>
         <h2 class="text-center mb-4">
         Dashboard Administrateur
         </h2>
@@ -70,7 +70,7 @@ exit();
                         </a>
                     </div>
                 </div>
-            </div>J          
+            </div>      
         </div>
     </div>
 </body>

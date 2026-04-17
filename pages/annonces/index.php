@@ -29,10 +29,11 @@ $dbFormatted = array_map(function($a){
         'matiere' => $a['matiere'] ?? null,
         'niveau' => $a['niveau'] ?? null,
         'contact_label' => 'Contacter',
-        'prix_label' => $a['prix'] ? $a['prix'].' €' : 'Gratuit'
+        'prix_label' => $a['prix'] ? $a['prix'].' €' : 'Gratuit',
+        'id_users' => $a['id_users']
     ];
 }, $dbAnnonces);
-
+   
 // Tableau pour récuperer des annonces hardcodées par nous meme juste pour un visuel 
 $mockAnnonces = [
     // ------------------- MATERIEL -------------------
@@ -47,7 +48,8 @@ $mockAnnonces = [
         'etat' => 'Très bon état',
         'vendeur' => 'Kevin R.',
         'contact_label' => 'Contacter',
-        'prix_label' => '460 €'
+        'prix_label' => '460 €',
+        'id_users' => 1
     ],
     [
         'id_annonce' => 2,
@@ -60,7 +62,8 @@ $mockAnnonces = [
         'etat' => 'Bon état',
         'vendeur' => 'Nathan P',
         'contact_label' => 'Contacter',
-        'prix_label' => 'Échange'
+        'prix_label' => 'Échange',
+        'id_users' => 2
     ],
     [
         'id_annonce' => 3,
@@ -73,7 +76,8 @@ $mockAnnonces = [
         'etat' => 'Excellent',
         'vendeur' => 'Julie B',
         'contact_label' => 'Contacter',
-        'prix_label' => '120 €'
+        'prix_label' => '120 €',
+        'id_users' => 3
     ],
 
     // ------------------- SERVICES -------------------
@@ -89,7 +93,8 @@ $mockAnnonces = [
         'matiere' => 'Langue',
         'niveau' => 'Tous niveaux',
         'contact_label' => 'Contacter',
-        'prix_label' => '20 €/h'
+        'prix_label' => '20 €/h',
+        'id_users' => 4
     ],
     [
         'id_annonce' => 5,
@@ -103,7 +108,8 @@ $mockAnnonces = [
         'matiere' => 'Physique',
         'niveau' => 'L3',
         'contact_label' => 'Contacter',
-        'prix_label' => 'Négociable'
+        'prix_label' => 'Négociable',
+        'id_users' => 5
     ],
 
     // ------------------- DONS -------------------
@@ -117,7 +123,8 @@ $mockAnnonces = [
         'type_transaction' => 'don',
         'vendeur' => 'Dominique R.',
         'contact_label' => 'Contacter',
-        'prix_label' => 'Gratuit'
+        'prix_label' => 'Gratuit',
+        'id_users' => 6
     ],
     [
         'id_annonce' => 7,
@@ -129,7 +136,8 @@ $mockAnnonces = [
         'type_transaction' => 'don',
         'vendeur' => 'Yann C.',
         'contact_label' => 'Contacter',
-        'prix_label' => 'Gratuit'
+        'prix_label' => 'Gratuit',
+        'id_users' => 7
     ],
     [
         'id_annonce' => 8,
@@ -141,7 +149,8 @@ $mockAnnonces = [
         'type_transaction' => 'don',
         'vendeur' => 'Ismael G.',
         'contact_label' => 'Je suis intéressé',
-        'prix_label' => 'Gratuit'
+        'prix_label' => 'Gratuit',
+        'id_users' => 8
     ],
 
     // ------------------- COIFFURE -------------------
@@ -155,7 +164,8 @@ $mockAnnonces = [
         'type_transaction' => 'offre',
         'vendeur' => 'Aminata S',
         'contact_label' => 'Contacter',
-        'prix_label' => 'À partir de 40 €'
+        'prix_label' => 'À partir de 40 €',
+        'id_users' => 9
     ],
     [
         'id_annonce' => 10,
@@ -167,7 +177,8 @@ $mockAnnonces = [
         'type_transaction' => 'demande',
         'vendeur' => 'Yasmine B',
         'contact_label' => 'Contacter',
-        'prix_label' => 'Budget 50 €'
+        'prix_label' => 'Budget 50 €',
+        'id_users' => 10
     ],
     [
         'id_annonce' => 11,
@@ -179,7 +190,8 @@ $mockAnnonces = [
         'type_transaction' => 'offre',
         'vendeur' => 'Ilia M',
         'contact_label' => 'Contacter',
-        'prix_label' => '25 € à 60 €'
+        'prix_label' => '25 € à 60 €',
+        'id_users' => 11
     ]
 ];
 

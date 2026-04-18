@@ -39,6 +39,9 @@
                     <li><a class="dropdown-item" href="http://10.5.22.194/projet-DevWeb/pages/user/profil.php">Profil</a></li>
                     <li><a class="dropdown-item" href="http://10.5.22.194/projet-DevWeb/pages/user/mes-favoris.php">Favoris</a></li>
                     <li><a class="dropdown-item" href="http://10.5.22.194/projet-DevWeb/pages/user/mes-annonces.php">Mes annonces</a></li>
+                    <?php  ?>
+                    <li><a class="dropdown-item" href="http://10.5.22.194/projet-DevWeb/pages/admin/dashbord.php">Dashboard</a></li>
+                    <?php  ?>
                     <li><a class="dropdown-item" href="http://10.5.22.194/projet-DevWeb/logout.php">Déconnexion</a></li>
                 </ul>
             </div>

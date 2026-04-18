@@ -2,15 +2,23 @@
 
 session_start();
 
-include '../../config/dataBase.php';
-include '../../includes/header.php';
+/* Vérifier si connecté */
 
-/* Vérification admin (à activer plus tard) */
+if(!isset($_SESSION['login'])){
 
-// if(!isset($_SESSION['role']) || $_SESSION['role'] != 'admin'){
-//     header("Location: ../index.php");
-//     exit();
-// }
+header("Location: ../../pages/authentification/login.php");
+exit();
+
+}
+
+/* Vérifier si admin */
+
+if($_SESSION['role'] != 'admin'){
+
+echo "⛔ Accès refusé : vous n'êtes pas administrateur.";
+exit();
+
+}
 
 ?>
 
@@ -23,6 +31,10 @@ include '../../includes/header.php';
 </head>
 <body class="bg-light">
     <div class="container mt-5">
+        <a href="../authentification/logout.php" 
+            class="btn btn-danger float-end">
+            Déconnexion
+        </a>
         <h2 class="text-center mb-4">
         Dashboard Administrateur
         </h2>
@@ -58,23 +70,7 @@ include '../../includes/header.php';
                         </a>
                     </div>
                 </div>
-            </div>
-            <!-- Gestion produits (plus tard) -->
-            <div class="col-md-4 mb-3">
-                <div class="card shadow">
-                    <div class="card-body text-center">
-                        <h5 class="card-title">
-                            Gestion des produits
-                        </h5>
-                        <p class="card-text">
-                            Voir les produits disponibles.
-                        </p>
-                        <a href="#" class="btn btn-secondary">
-                            Bientôt disponible
-                        </a>
-                    </div>
-                </div>
-            </div>
+            </div>      
         </div>
     </div>
 </body>

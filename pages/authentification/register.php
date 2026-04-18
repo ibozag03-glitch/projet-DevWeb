@@ -13,7 +13,7 @@ if(isset($_POST["email"])){
     $mdp_confirm = $_POST["mdp_confirm"];
     $adresse = $_POST["adresse"];
     $telephone = $_POST["telephone"];
-    $created_at = time();
+    
 
     if(strlen($mdp)<8){
 
@@ -24,8 +24,8 @@ if(isset($_POST["email"])){
     }else{
 
         $mdp_hash = password_hash($mdp, PASSWORD_DEFAULT);
-        $sqlInsertionUser = "INSERT INTO users ( nom, prenom, email, mdp, telephone, adresse, role ,created_at) 
-        VALUES ( '$nom','$prenom','$email','$mdp_hash','$telephone','$adresse','user',$created_at )";
+        $sqlInsertionUser = "INSERT INTO users ( nom, prenom, email, mdp, telephone, adresse, role) 
+        VALUES ( '$nom','$prenom','$email','$mdp_hash','$telephone','$adresse','user' )";
         mysqli_query($dataBaseConnection, $sqlInsertionUser);
         
         $emailInsere = $_POST["email"];
@@ -37,6 +37,7 @@ if(isset($_POST["email"])){
         $_SESSION["prenom"] = $user["prenom"];
         $_SESSION["email"] = $user["email"];
         $_SESSION["adresse"] = $user["adresse"];
+        $_SESSION["role"] = $user["role"];
 
         if($emailInsere === $user["email"] ){
 
@@ -47,6 +48,7 @@ if(isset($_POST["email"])){
             $_SESSION["telephone"] = $user["telephone"];
             $_SESSION["adresse"] = $user["adresse"];
             $_SESSION["id_users"] = $user["id_users"];
+            $_SESSION["role"] = $user["role"];
 
             header("location: http://10.5.22.194/projet-DevWeb/index.php");
         }
